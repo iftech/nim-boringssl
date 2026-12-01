@@ -1,5 +1,5 @@
 packageName = "boringssl"
-version = "0.0.16"
+version = "0.0.17"
 author = "Status Research & Development GmbH"
 description = "Nim ffi bindings for boringssl"
 license = "MIT"

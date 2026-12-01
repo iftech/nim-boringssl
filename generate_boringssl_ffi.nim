@@ -71,6 +71,7 @@ importc:
   "openssl/crypto.h"
   "openssl/rand.h"
   "openssl/asn1.h"
+  "openssl/siphash.h"
 
 static:
   # Keep generated source comments independent of the checkout directory.
