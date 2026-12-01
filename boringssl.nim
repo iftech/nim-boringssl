@@ -37398,3 +37398,7 @@ proc RAND_get_rand_method*(): ptr RAND_METHOD {.cdecl, importc: "RAND_get_rand_m
 proc RAND_set_rand_method*(
   a0: ptr RAND_METHOD
 ): cint {.cdecl, importc: "RAND_set_rand_method".}
+
+proc SIPHASH_24*(
+  key: array[2'i64, uint64], input: ptr uint8, input_len: csize_t
+): uint64 {.cdecl, importc: "SIPHASH_24".}
