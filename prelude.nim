@@ -66,7 +66,6 @@ when BORINGSSL_ZERO_RECORD_BUFFERS:
 
 when BORINGSSL_USE_ASM:
   when not defined(windows):
-    {.compile("./boringssl/crypto/hrss/asm/poly_rq_mul.S", boringsslPerFileFlags).}
     {.
       compile(
         "./boringssl/third_party/fiat/asm/fiat_curve25519_adx_mul.S",
@@ -223,6 +222,11 @@ when BORINGSSL_USE_ASM:
     {.
       compile("./boringssl/gen/bcm/p256_beeu-x86_64-asm-linux.S", boringsslPerFileFlags)
     .}
+    {.compile("./boringssl/gen/bcm/p384-armv8-asm-apple.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-armv8-asm-linux.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-armv8-asm-win.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-x86_64-asm-apple.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-x86_64-asm-linux.S", boringsslPerFileFlags).}
     {.compile("./boringssl/gen/bcm/rdrand-x86_64-apple.S", boringsslPerFileFlags).}
     {.compile("./boringssl/gen/bcm/rdrand-x86_64-linux.S", boringsslPerFileFlags).}
     {.compile("./boringssl/gen/bcm/rsaz-avx2-apple.S", boringsslPerFileFlags).}
@@ -282,6 +286,7 @@ when BORINGSSL_USE_ASM:
       "./boringssl/gen/bcm/ghash-x86_64-win.asm",
       "./boringssl/gen/bcm/p256-x86_64-asm-win.asm",
       "./boringssl/gen/bcm/p256_beeu-x86_64-asm-win.asm",
+      "./boringssl/gen/bcm/p384-x86_64-asm-win.asm",
       "./boringssl/gen/bcm/rdrand-x86_64-win.asm",
       "./boringssl/gen/bcm/rsaz-avx2-win.asm",
       "./boringssl/gen/bcm/sha1-x86_64-win.asm",
@@ -375,7 +380,6 @@ when BORINGSSL_USE_ASM:
   compile("./boringssl/crypto/fipsmodule/fips_shared_support.cc", boringsslPerFileFlags)
 .}
 {.compile("./boringssl/crypto/hpke/hpke.cc", boringsslPerFileFlags).}
-{.compile("./boringssl/crypto/hrss/hrss.cc", boringsslPerFileFlags).}
 {.compile("./boringssl/crypto/lhash/lhash.cc", boringsslPerFileFlags).}
 {.compile("./boringssl/crypto/md4/md4.cc", boringsslPerFileFlags).}
 {.compile("./boringssl/crypto/md5/md5.cc", boringsslPerFileFlags).}
