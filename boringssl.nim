@@ -66,7 +66,6 @@ when BORINGSSL_ZERO_RECORD_BUFFERS:
 
 when BORINGSSL_USE_ASM:
   when not defined(windows):
-    {.compile("./boringssl/crypto/hrss/asm/poly_rq_mul.S", boringsslPerFileFlags).}
     {.
       compile(
         "./boringssl/third_party/fiat/asm/fiat_curve25519_adx_mul.S",
@@ -223,6 +222,11 @@ when BORINGSSL_USE_ASM:
     {.
       compile("./boringssl/gen/bcm/p256_beeu-x86_64-asm-linux.S", boringsslPerFileFlags)
     .}
+    {.compile("./boringssl/gen/bcm/p384-armv8-asm-apple.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-armv8-asm-linux.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-armv8-asm-win.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-x86_64-asm-apple.S", boringsslPerFileFlags).}
+    {.compile("./boringssl/gen/bcm/p384-x86_64-asm-linux.S", boringsslPerFileFlags).}
     {.compile("./boringssl/gen/bcm/rdrand-x86_64-apple.S", boringsslPerFileFlags).}
     {.compile("./boringssl/gen/bcm/rdrand-x86_64-linux.S", boringsslPerFileFlags).}
     {.compile("./boringssl/gen/bcm/rsaz-avx2-apple.S", boringsslPerFileFlags).}
@@ -282,6 +286,7 @@ when BORINGSSL_USE_ASM:
       "./boringssl/gen/bcm/ghash-x86_64-win.asm",
       "./boringssl/gen/bcm/p256-x86_64-asm-win.asm",
       "./boringssl/gen/bcm/p256_beeu-x86_64-asm-win.asm",
+      "./boringssl/gen/bcm/p384-x86_64-asm-win.asm",
       "./boringssl/gen/bcm/rdrand-x86_64-win.asm",
       "./boringssl/gen/bcm/rsaz-avx2-win.asm",
       "./boringssl/gen/bcm/sha1-x86_64-win.asm",
@@ -375,7 +380,6 @@ when BORINGSSL_USE_ASM:
   compile("./boringssl/crypto/fipsmodule/fips_shared_support.cc", boringsslPerFileFlags)
 .}
 {.compile("./boringssl/crypto/hpke/hpke.cc", boringsslPerFileFlags).}
-{.compile("./boringssl/crypto/hrss/hrss.cc", boringsslPerFileFlags).}
 {.compile("./boringssl/crypto/lhash/lhash.cc", boringsslPerFileFlags).}
 {.compile("./boringssl/crypto/md4/md4.cc", boringsslPerFileFlags).}
 {.compile("./boringssl/crypto/md5/md5.cc", boringsslPerFileFlags).}
@@ -568,22 +572,22 @@ type struct_stack_st_GENERAL_SUBTREE* = object
 type struct_stack_st_X509_INFO* = object
 type ERR_LIB_TS* = object
 type
-  ossl_ssize_t* = ptrdiff_t ## Generated based on boringssl/include/openssl/base.h:217:19
-  CBS_ASN1_TAG* = uint32 ## Generated based on boringssl/include/openssl/base.h:221:18
-  CRYPTO_THREADID* = cint ## Generated based on boringssl/include/openssl/base.h:224:13
+  ossl_ssize_t* = ptrdiff_t ## Generated based on boringssl/include/openssl/base.h:225:19
+  CBS_ASN1_TAG* = uint32 ## Generated based on boringssl/include/openssl/base.h:229:18
+  CRYPTO_THREADID* = cint ## Generated based on boringssl/include/openssl/base.h:232:13
   ASN1_NULL* = struct_asn1_null_st
-    ## Generated based on boringssl/include/openssl/base.h:228:29
+    ## Generated based on boringssl/include/openssl/base.h:236:29
   CRYPTO_MUST_BE_NULL* = struct_crypto_must_be_null_st
-    ## Generated based on boringssl/include/openssl/base.h:232:39
-  ASN1_BOOLEAN* = cint ## Generated based on boringssl/include/openssl/base.h:234:13
+    ## Generated based on boringssl/include/openssl/base.h:240:39
+  ASN1_BOOLEAN* = cint ## Generated based on boringssl/include/openssl/base.h:242:13
   ASN1_ITEM* = struct_ASN1_ITEM_st
-    ## Generated based on boringssl/include/openssl/base.h:235:29
+    ## Generated based on boringssl/include/openssl/base.h:243:29
   ASN1_OBJECT* = struct_asn1_object_st
-    ## Generated based on boringssl/include/openssl/base.h:236:31
+    ## Generated based on boringssl/include/openssl/base.h:244:31
   ASN1_PCTX* = struct_asn1_pctx_st
-    ## Generated based on boringssl/include/openssl/base.h:237:29
+    ## Generated based on boringssl/include/openssl/base.h:245:29
   ASN1_BIT_STRING* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:238:31
+    ## Generated based on boringssl/include/openssl/base.h:246:31
   struct_asn1_string_st* {.pure, inheritable, bycopy.} = object
     length*: cint ## Generated based on boringssl/include/openssl/asn1.h:485:8
     type_field*: cint
@@ -591,37 +595,37 @@ type
     flags*: clong
 
   ASN1_BMPSTRING* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:239:31
-  ASN1_ENUMERATED* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:240:31
-  ASN1_GENERALIZEDTIME* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:241:31
-  ASN1_GENERALSTRING* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:242:31
-  ASN1_IA5STRING* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:243:31
-  ASN1_INTEGER* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:244:31
-  ASN1_OCTET_STRING* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:245:31
-  ASN1_PRINTABLESTRING* = struct_asn1_string_st
-    ## Generated based on boringssl/include/openssl/base.h:246:31
-  ASN1_STRING* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:247:31
-  ASN1_T61STRING* = struct_asn1_string_st
+  ASN1_ENUMERATED* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:248:31
-  ASN1_TIME* = struct_asn1_string_st
+  ASN1_GENERALIZEDTIME* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:249:31
-  ASN1_UNIVERSALSTRING* = struct_asn1_string_st
+  ASN1_GENERALSTRING* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:250:31
-  ASN1_UTCTIME* = struct_asn1_string_st
+  ASN1_IA5STRING* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:251:31
-  ASN1_UTF8STRING* = struct_asn1_string_st
+  ASN1_INTEGER* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:252:31
-  ASN1_VISIBLESTRING* = struct_asn1_string_st
+  ASN1_OCTET_STRING* = struct_asn1_string_st
     ## Generated based on boringssl/include/openssl/base.h:253:31
+  ASN1_PRINTABLESTRING* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:254:31
+  ASN1_STRING* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:255:31
+  ASN1_T61STRING* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:256:31
+  ASN1_TIME* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:257:31
+  ASN1_UNIVERSALSTRING* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:258:31
+  ASN1_UTCTIME* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:259:31
+  ASN1_UTF8STRING* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:260:31
+  ASN1_VISIBLESTRING* = struct_asn1_string_st
+    ## Generated based on boringssl/include/openssl/base.h:261:31
   ASN1_TYPE* = struct_asn1_type_st
-    ## Generated based on boringssl/include/openssl/base.h:254:29
+    ## Generated based on boringssl/include/openssl/base.h:262:29
   struct_asn1_type_st_value_t* {.union, bycopy.} = object
     ptr_field*: cstring
     boolean*: ASN1_BOOLEAN
@@ -646,43 +650,43 @@ type
     asn1_value*: ptr ASN1_VALUE
 
   struct_asn1_type_st* {.pure, inheritable, bycopy.} = object
-    type_field*: cint ## Generated based on boringssl/include/openssl/asn1.h:1438:8
+    type_field*: cint ## Generated based on boringssl/include/openssl/asn1.h:1436:8
     value*: struct_asn1_type_st_value_t
 
   AUTHORITY_KEYID* = struct_AUTHORITY_KEYID_st
-    ## Generated based on boringssl/include/openssl/base.h:255:35
+    ## Generated based on boringssl/include/openssl/base.h:263:35
   struct_AUTHORITY_KEYID_st* {.pure, inheritable, bycopy.} = object
     keyid*: ptr ASN1_OCTET_STRING
-      ## Generated based on boringssl/include/openssl/x509.h:2207:8
+      ## Generated based on boringssl/include/openssl/x509.h:2238:8
     issuer*: ptr GENERAL_NAMES
     serial*: ptr ASN1_INTEGER
 
   BASIC_CONSTRAINTS* = struct_BASIC_CONSTRAINTS_st
-    ## Generated based on boringssl/include/openssl/base.h:256:37
+    ## Generated based on boringssl/include/openssl/base.h:264:37
   struct_BASIC_CONSTRAINTS_st* {.pure, inheritable, bycopy.} = object
-    ca*: ASN1_BOOLEAN ## Generated based on boringssl/include/openssl/x509.h:1974:8
+    ca*: ASN1_BOOLEAN ## Generated based on boringssl/include/openssl/x509.h:2005:8
     pathlen*: ptr ASN1_INTEGER
 
   CMS_ContentInfo* = struct_CMS_ContentInfo_st
-    ## Generated based on boringssl/include/openssl/base.h:257:35
+    ## Generated based on boringssl/include/openssl/base.h:265:35
   CMS_SignerInfo* = struct_CMS_SignerInfo_st
-    ## Generated based on boringssl/include/openssl/base.h:258:34
+    ## Generated based on boringssl/include/openssl/base.h:266:34
   DIST_POINT* = struct_DIST_POINT_st
-    ## Generated based on boringssl/include/openssl/base.h:259:30
+    ## Generated based on boringssl/include/openssl/base.h:267:30
   struct_DIST_POINT_st* {.pure, inheritable, bycopy.} = object
     distpoint*: ptr DIST_POINT_NAME
-      ## Generated based on boringssl/include/openssl/x509.h:2357:8
+      ## Generated based on boringssl/include/openssl/x509.h:2388:8
     reasons*: ptr ASN1_BIT_STRING
     CRLissuer*: ptr GENERAL_NAMES
 
   DSA_SIG* = struct_DSA_SIG_st
-    ## Generated based on boringssl/include/openssl/base.h:260:27
+    ## Generated based on boringssl/include/openssl/base.h:268:27
   struct_DSA_SIG_st* {.pure, inheritable, bycopy.} = object
     r*: ptr BIGNUM ## Generated based on boringssl/include/openssl/dsa.h:153:8
     s*: ptr BIGNUM
 
   GENERAL_NAME* = struct_GENERAL_NAME_st
-    ## Generated based on boringssl/include/openssl/base.h:261:32
+    ## Generated based on boringssl/include/openssl/base.h:269:32
   struct_GENERAL_NAME_st_d_t* {.union, bycopy.} = object
     ptr_field*: cstring
     otherName*: ptr OTHERNAME
@@ -700,14 +704,14 @@ type
     rid*: ptr ASN1_OBJECT
 
   struct_GENERAL_NAME_st* {.pure, inheritable, bycopy.} = object
-    type_field*: cint ## Generated based on boringssl/include/openssl/x509.h:2073:8
+    type_field*: cint ## Generated based on boringssl/include/openssl/x509.h:2104:8
     d*: struct_GENERAL_NAME_st_d_t
 
   ISSUING_DIST_POINT* = struct_ISSUING_DIST_POINT_st
-    ## Generated based on boringssl/include/openssl/base.h:262:38
+    ## Generated based on boringssl/include/openssl/base.h:270:38
   struct_ISSUING_DIST_POINT_st* {.pure, inheritable, bycopy.} = object
     distpoint*: ptr DIST_POINT_NAME
-      ## Generated based on boringssl/include/openssl/x509.h:2398:8
+      ## Generated based on boringssl/include/openssl/x509.h:2429:8
     onlyuser*: ASN1_BOOLEAN
     onlyCA*: ASN1_BOOLEAN
     onlysomereasons*: ptr ASN1_BIT_STRING
@@ -715,46 +719,46 @@ type
     onlyattr*: ASN1_BOOLEAN
 
   NAME_CONSTRAINTS* = struct_NAME_CONSTRAINTS_st
-    ## Generated based on boringssl/include/openssl/base.h:263:36
+    ## Generated based on boringssl/include/openssl/base.h:271:36
   struct_NAME_CONSTRAINTS_st* {.pure, inheritable, bycopy.} = object
     permittedSubtrees*: ptr struct_stack_st_GENERAL_SUBTREE
-      ## Generated based on boringssl/include/openssl/x509.h:2261:8
+      ## Generated based on boringssl/include/openssl/x509.h:2292:8
     excludedSubtrees*: ptr struct_stack_st_GENERAL_SUBTREE
 
   NETSCAPE_SPKAC* = struct_Netscape_spkac_st
-    ## Generated based on boringssl/include/openssl/base.h:264:34
+    ## Generated based on boringssl/include/openssl/base.h:272:34
   struct_Netscape_spkac_st* {.pure, inheritable, bycopy.} = object
     pubkey*: ptr X509_PUBKEY
-      ## Generated based on boringssl/include/openssl/x509.h:3835:8
+      ## Generated based on boringssl/include/openssl/x509.h:3869:8
     challenge*: ptr ASN1_IA5STRING
 
   NETSCAPE_SPKI* = struct_Netscape_spki_st
-    ## Generated based on boringssl/include/openssl/base.h:265:33
+    ## Generated based on boringssl/include/openssl/base.h:273:33
   struct_Netscape_spki_st* {.pure, inheritable, bycopy.} = object
     spkac*: ptr NETSCAPE_SPKAC
-      ## Generated based on boringssl/include/openssl/x509.h:3774:8
+      ## Generated based on boringssl/include/openssl/x509.h:3808:8
     sig_algor*: ptr X509_ALGOR
     signature*: ptr ASN1_BIT_STRING
 
   RIPEMD160_CTX* = struct_RIPEMD160state_st
-    ## Generated based on boringssl/include/openssl/base.h:266:34
+    ## Generated based on boringssl/include/openssl/base.h:274:34
   X509_VERIFY_PARAM* = struct_X509_VERIFY_PARAM_st
-    ## Generated based on boringssl/include/openssl/base.h:267:37
+    ## Generated based on boringssl/include/openssl/base.h:275:37
   X509_ALGOR* = struct_X509_algor_st
-    ## Generated based on boringssl/include/openssl/base.h:268:30
+    ## Generated based on boringssl/include/openssl/base.h:276:30
   struct_X509_algor_st* {.pure, inheritable, bycopy.} = object
     algorithm*: ptr ASN1_OBJECT
-      ## Generated based on boringssl/include/openssl/x509.h:5347:8
+      ## Generated based on boringssl/include/openssl/x509.h:5354:8
     parameter*: ptr ASN1_TYPE
 
   X509_CRL* = struct_X509_crl_st
-    ## Generated based on boringssl/include/openssl/base.h:269:28
+    ## Generated based on boringssl/include/openssl/base.h:277:28
   X509_EXTENSION* = struct_X509_extension_st
-    ## Generated based on boringssl/include/openssl/base.h:270:34
+    ## Generated based on boringssl/include/openssl/base.h:278:34
   X509_INFO* = struct_X509_info_st
-    ## Generated based on boringssl/include/openssl/base.h:271:29
+    ## Generated based on boringssl/include/openssl/base.h:279:29
   struct_X509_info_st* {.pure, inheritable, bycopy.} = object
-    x509*: ptr X509 ## Generated based on boringssl/include/openssl/x509.h:4775:8
+    x509*: ptr X509 ## Generated based on boringssl/include/openssl/x509.h:4797:8
     crl*: ptr X509_CRL
     x_pkey*: ptr X509_PKEY
     enc_cipher*: EVP_CIPHER_INFO
@@ -762,19 +766,19 @@ type
     enc_data*: cstring
 
   X509_NAME_ENTRY* = struct_X509_name_entry_st
-    ## Generated based on boringssl/include/openssl/base.h:272:35
+    ## Generated based on boringssl/include/openssl/base.h:280:35
   X509_NAME* = struct_X509_name_st
-    ## Generated based on boringssl/include/openssl/base.h:273:29
+    ## Generated based on boringssl/include/openssl/base.h:281:29
   X509_PUBKEY* = struct_X509_pubkey_st
-    ## Generated based on boringssl/include/openssl/base.h:274:31
+    ## Generated based on boringssl/include/openssl/base.h:282:31
   X509_REQ* = struct_X509_req_st
-    ## Generated based on boringssl/include/openssl/base.h:275:28
+    ## Generated based on boringssl/include/openssl/base.h:283:28
   X509_SIG* = struct_X509_sig_st
-    ## Generated based on boringssl/include/openssl/base.h:276:28
+    ## Generated based on boringssl/include/openssl/base.h:284:28
   BN_CTX* = struct_bignum_ctx
-    ## Generated based on boringssl/include/openssl/base.h:277:27
+    ## Generated based on boringssl/include/openssl/base.h:285:27
   BIGNUM* = struct_bignum_st
-    ## Generated based on boringssl/include/openssl/base.h:278:26
+    ## Generated based on boringssl/include/openssl/base.h:286:26
   struct_bignum_st* {.pure, inheritable, bycopy.} = object
     d*: ptr BN_ULONG ## Generated based on boringssl/include/openssl/bn.h:898:8
     width*: cint
@@ -783,26 +787,26 @@ type
     flags*: cint
 
   BIO_METHOD* = struct_bio_method_st
-    ## Generated based on boringssl/include/openssl/base.h:279:30
-  BIO* = struct_bio_st ## Generated based on boringssl/include/openssl/base.h:280:23
+    ## Generated based on boringssl/include/openssl/base.h:287:30
+  BIO* = struct_bio_st ## Generated based on boringssl/include/openssl/base.h:288:23
   BLAKE2B_CTX* = struct_blake2b_state_st
-    ## Generated based on boringssl/include/openssl/base.h:281:33
+    ## Generated based on boringssl/include/openssl/base.h:289:33
   BN_GENCB* = struct_bn_gencb_st
-    ## Generated based on boringssl/include/openssl/base.h:282:28
+    ## Generated based on boringssl/include/openssl/base.h:290:28
   struct_bn_gencb_st* {.pure, inheritable, bycopy.} = object
     arg*: pointer ## Generated based on boringssl/include/openssl/bn.h:582:8
     callback*: proc(a0: cint, a1: cint, a2: ptr struct_bn_gencb_st): cint {.cdecl.}
 
   BN_MONT_CTX* = struct_bn_mont_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:283:31
+    ## Generated based on boringssl/include/openssl/base.h:291:31
   BUF_MEM* = struct_buf_mem_st
-    ## Generated based on boringssl/include/openssl/base.h:284:27
+    ## Generated based on boringssl/include/openssl/base.h:292:27
   struct_buf_mem_st* {.pure, inheritable, bycopy.} = object
     length*: csize_t ## Generated based on boringssl/include/openssl/buf.h:29:8
     data*: cstring
     max*: csize_t
 
-  CBB* = struct_cbb_st ## Generated based on boringssl/include/openssl/base.h:285:23
+  CBB* = struct_cbb_st ## Generated based on boringssl/include/openssl/base.h:293:23
   struct_cbb_st_u_t* {.union, bycopy.} = object
     base*: struct_cbb_buffer_st
     child*: struct_cbb_child_st
@@ -812,52 +816,52 @@ type
     is_child*: cschar
     u*: struct_cbb_st_u_t
 
-  CBS* = struct_cbs_st ## Generated based on boringssl/include/openssl/base.h:286:23
+  CBS* = struct_cbs_st ## Generated based on boringssl/include/openssl/base.h:294:23
   struct_cbs_st* {.pure, inheritable, bycopy.} = object
     data*: ptr uint8 ## Generated based on boringssl/include/openssl/bytestring.h:40:8
     len*: csize_t
 
   CMAC_CTX* = struct_cmac_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:287:28
-  CONF* = struct_conf_st ## Generated based on boringssl/include/openssl/base.h:288:24
+    ## Generated based on boringssl/include/openssl/base.h:295:28
+  CONF* = struct_conf_st ## Generated based on boringssl/include/openssl/base.h:296:24
   CONF_VALUE* = struct_conf_value_st
-    ## Generated based on boringssl/include/openssl/base.h:289:30
+    ## Generated based on boringssl/include/openssl/base.h:297:30
   struct_conf_value_st* {.pure, inheritable, bycopy.} = object
     section*: cstring ## Generated based on boringssl/include/openssl/conf.h:45:8
     name*: cstring
     value*: cstring
 
   CPACE_CTX* = struct_cpace_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:290:29
+    ## Generated based on boringssl/include/openssl/base.h:298:29
   CRYPTO_BUFFER_POOL* = struct_crypto_buffer_pool_st
-    ## Generated based on boringssl/include/openssl/base.h:291:38
+    ## Generated based on boringssl/include/openssl/base.h:299:38
   CRYPTO_BUFFER* = struct_crypto_buffer_st
-    ## Generated based on boringssl/include/openssl/base.h:292:33
+    ## Generated based on boringssl/include/openssl/base.h:300:33
   CRYPTO_IVEC* = struct_crypto_ivec_st
-    ## Generated based on boringssl/include/openssl/base.h:293:31
+    ## Generated based on boringssl/include/openssl/base.h:301:31
   struct_crypto_ivec_st* {.pure, inheritable, bycopy.} = object
     in_field*: ptr uint8 ## Generated based on boringssl/include/openssl/aead.h:402:8
     len*: csize_t
 
   CRYPTO_IOVEC* = struct_crypto_iovec_st
-    ## Generated based on boringssl/include/openssl/base.h:294:32
+    ## Generated based on boringssl/include/openssl/base.h:302:32
   struct_crypto_iovec_st* {.pure, inheritable, bycopy.} = object
     out_field*: ptr uint8 ## Generated based on boringssl/include/openssl/aead.h:409:8
     in_field*: ptr uint8
     len*: csize_t
 
   CTR_DRBG_STATE* = struct_ctr_drbg_state_st
-    ## Generated based on boringssl/include/openssl/base.h:295:34
-  DH* = struct_dh_st ## Generated based on boringssl/include/openssl/base.h:296:22
-  DSA* = struct_dsa_st ## Generated based on boringssl/include/openssl/base.h:297:23
+    ## Generated based on boringssl/include/openssl/base.h:303:34
+  DH* = struct_dh_st ## Generated based on boringssl/include/openssl/base.h:304:22
+  DSA* = struct_dsa_st ## Generated based on boringssl/include/openssl/base.h:305:23
   EC_GROUP* = struct_ec_group_st
-    ## Generated based on boringssl/include/openssl/base.h:298:28
+    ## Generated based on boringssl/include/openssl/base.h:306:28
   EC_KEY* = struct_ec_key_st
-    ## Generated based on boringssl/include/openssl/base.h:299:26
+    ## Generated based on boringssl/include/openssl/base.h:307:26
   EC_POINT* = struct_ec_point_st
-    ## Generated based on boringssl/include/openssl/base.h:300:28
+    ## Generated based on boringssl/include/openssl/base.h:308:28
   ECDSA_METHOD* = struct_ecdsa_method_st
-    ## Generated based on boringssl/include/openssl/base.h:301:32
+    ## Generated based on boringssl/include/openssl/base.h:309:32
   struct_ecdsa_method_st* {.pure, inheritable, bycopy.} = object
     common*: struct_openssl_method_common_st
       ## Generated based on boringssl/include/openssl/ec_key.h:266:8
@@ -870,39 +874,39 @@ type
     flags*: cint
 
   ECDSA_SIG* = struct_ecdsa_sig_st
-    ## Generated based on boringssl/include/openssl/base.h:302:29
+    ## Generated based on boringssl/include/openssl/base.h:310:29
   struct_ecdsa_sig_st* {.pure, inheritable, bycopy.} = object
     r*: ptr BIGNUM ## Generated based on boringssl/include/openssl/ecdsa.h:73:8
     s*: ptr BIGNUM
 
   ENGINE* = struct_engine_st
-    ## Generated based on boringssl/include/openssl/base.h:303:26
+    ## Generated based on boringssl/include/openssl/base.h:311:26
   EVP_MD_CTX* = struct_env_md_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:304:30
+    ## Generated based on boringssl/include/openssl/base.h:312:30
   struct_env_md_ctx_st_anon0_t* {.union, bycopy.} = object
     md_data*: array[240'i64, uint8]
     alignment*: uint64
 
   struct_env_md_ctx_st* {.pure, inheritable, bycopy.} = object
     anon0*: struct_env_md_ctx_st_anon0_t
-      ## Generated based on boringssl/include/openssl/digest.h:391:8
+      ## Generated based on boringssl/include/openssl/digest.h:394:8
     digest*: ptr EVP_MD
     pctx*: ptr EVP_PKEY_CTX
     pctx_ops*: ptr struct_evp_md_pctx_ops
 
   EVP_MD* = struct_env_md_st
-    ## Generated based on boringssl/include/openssl/base.h:305:26
+    ## Generated based on boringssl/include/openssl/base.h:313:26
   EVP_AEAD* = struct_evp_aead_st
-    ## Generated based on boringssl/include/openssl/base.h:306:28
+    ## Generated based on boringssl/include/openssl/base.h:314:28
   EVP_AEAD_CTX* = struct_evp_aead_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:307:32
+    ## Generated based on boringssl/include/openssl/base.h:315:32
   struct_evp_aead_ctx_st* {.pure, inheritable, bycopy.} = object
     aead*: ptr EVP_AEAD ## Generated based on boringssl/include/openssl/aead.h:229:8
     state*: union_evp_aead_ctx_st_state
     tag_len*: uint8
 
   EVP_CIPHER_CTX* = struct_evp_cipher_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:308:34
+    ## Generated based on boringssl/include/openssl/base.h:316:34
   struct_evp_cipher_ctx_st* {.pure, inheritable, bycopy.} = object
     cipher*: ptr EVP_CIPHER
       ## Generated based on boringssl/include/openssl/cipher.h:721:8
@@ -920,56 +924,56 @@ type
     final*: array[32'i64, uint8]
 
   EVP_CIPHER* = struct_evp_cipher_st
-    ## Generated based on boringssl/include/openssl/base.h:309:30
+    ## Generated based on boringssl/include/openssl/base.h:317:30
   EVP_ENCODE_CTX* = struct_evp_encode_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:310:34
+    ## Generated based on boringssl/include/openssl/base.h:318:34
   struct_evp_encode_ctx_st* {.pure, inheritable, bycopy.} = object
-    data_used*: cuint ## Generated based on boringssl/include/openssl/base64.h:135:8
+    data_used*: cuint ## Generated based on boringssl/include/openssl/base64.h:134:8
     data*: array[48'i64, uint8]
     eof_seen*: cschar
     error_encountered*: cschar
 
   EVP_HPKE_AEAD* = struct_evp_hpke_aead_st
-    ## Generated based on boringssl/include/openssl/base.h:311:33
+    ## Generated based on boringssl/include/openssl/base.h:319:33
   EVP_HPKE_CTX* = struct_evp_hpke_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:312:32
+    ## Generated based on boringssl/include/openssl/base.h:320:32
   EVP_HPKE_KDF* = struct_evp_hpke_kdf_st
-    ## Generated based on boringssl/include/openssl/base.h:313:32
+    ## Generated based on boringssl/include/openssl/base.h:321:32
   EVP_HPKE_KEM* = struct_evp_hpke_kem_st
-    ## Generated based on boringssl/include/openssl/base.h:314:32
+    ## Generated based on boringssl/include/openssl/base.h:322:32
   EVP_HPKE_KEY* = struct_evp_hpke_key_st
-    ## Generated based on boringssl/include/openssl/base.h:315:32
+    ## Generated based on boringssl/include/openssl/base.h:323:32
   EVP_KEM* = struct_evp_kem_st
-    ## Generated based on boringssl/include/openssl/base.h:316:27
+    ## Generated based on boringssl/include/openssl/base.h:324:27
   EVP_PKEY_ALG* = struct_evp_pkey_alg_st
-    ## Generated based on boringssl/include/openssl/base.h:317:32
+    ## Generated based on boringssl/include/openssl/base.h:325:32
   EVP_PKEY_CTX* = struct_evp_pkey_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:318:32
+    ## Generated based on boringssl/include/openssl/base.h:326:32
   EVP_PKEY* = struct_evp_pkey_st
-    ## Generated based on boringssl/include/openssl/base.h:319:28
+    ## Generated based on boringssl/include/openssl/base.h:327:28
   HMAC_CTX* = struct_hmac_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:320:28
+    ## Generated based on boringssl/include/openssl/base.h:328:28
   MD4_CTX* = struct_md4_state_st
-    ## Generated based on boringssl/include/openssl/base.h:321:29
+    ## Generated based on boringssl/include/openssl/base.h:329:29
   MD5_CTX* = struct_md5_state_st
-    ## Generated based on boringssl/include/openssl/base.h:322:29
+    ## Generated based on boringssl/include/openssl/base.h:330:29
   OPENSSL_INIT_SETTINGS* = struct_ossl_init_settings_st
-    ## Generated based on boringssl/include/openssl/base.h:323:38
+    ## Generated based on boringssl/include/openssl/base.h:331:38
   OSSL_LIB_CTX* = struct_ossl_lib_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:324:32
+    ## Generated based on boringssl/include/openssl/base.h:332:32
   OSSL_PARAM* = struct_ossl_param_st
-    ## Generated based on boringssl/include/openssl/base.h:325:30
+    ## Generated based on boringssl/include/openssl/base.h:333:30
   PKCS12* = struct_pkcs12_st
-    ## Generated based on boringssl/include/openssl/base.h:326:26
+    ## Generated based on boringssl/include/openssl/base.h:334:26
   PKCS8_PRIV_KEY_INFO* = struct_pkcs8_priv_key_info_st
-    ## Generated based on boringssl/include/openssl/base.h:327:39
+    ## Generated based on boringssl/include/openssl/base.h:335:39
   X509_PKEY* = struct_private_key_st
-    ## Generated based on boringssl/include/openssl/base.h:328:31
+    ## Generated based on boringssl/include/openssl/base.h:336:31
   struct_private_key_st* {.pure, inheritable, bycopy.} = object
-    dec_pkey*: ptr EVP_PKEY ## Generated based on boringssl/include/openssl/x509.h:4771:8
+    dec_pkey*: ptr EVP_PKEY ## Generated based on boringssl/include/openssl/x509.h:4793:8
 
   RAND_METHOD* = struct_rand_meth_st
-    ## Generated based on boringssl/include/openssl/base.h:329:29
+    ## Generated based on boringssl/include/openssl/base.h:337:29
   struct_rand_meth_st* {.pure, inheritable, bycopy.} = object
     seed*: proc(a0: pointer, a1: cint): void {.cdecl.}
       ## Generated based on boringssl/include/openssl/rand.h:112:8
@@ -980,9 +984,9 @@ type
     status*: proc(): cint {.cdecl.}
 
   RC4_KEY* = struct_rc4_key_st
-    ## Generated based on boringssl/include/openssl/base.h:330:27
+    ## Generated based on boringssl/include/openssl/base.h:338:27
   RSA_METHOD* = struct_rsa_meth_st
-    ## Generated based on boringssl/include/openssl/base.h:331:28
+    ## Generated based on boringssl/include/openssl/base.h:339:28
   struct_rsa_meth_st* {.pure, inheritable, bycopy.} = object
     common*: struct_openssl_method_common_st
       ## Generated based on boringssl/include/openssl/rsa.h:796:8
@@ -1015,18 +1019,18 @@ type
     flags*: cint
 
   RSA_PSS_PARAMS* = struct_rsa_pss_params_st
-    ## Generated based on boringssl/include/openssl/base.h:332:34
+    ## Generated based on boringssl/include/openssl/base.h:340:34
   struct_rsa_pss_params_st* {.pure, inheritable, bycopy.} = object
     hashAlgorithm*: ptr X509_ALGOR
-      ## Generated based on boringssl/include/openssl/x509.h:3869:8
+      ## Generated based on boringssl/include/openssl/x509.h:3903:8
     maskGenAlgorithm*: ptr X509_ALGOR
     saltLength*: ptr ASN1_INTEGER
     trailerField*: ptr ASN1_INTEGER
     maskHash*: ptr X509_ALGOR
 
-  RSA* = struct_rsa_st ## Generated based on boringssl/include/openssl/base.h:333:23
+  RSA* = struct_rsa_st ## Generated based on boringssl/include/openssl/base.h:341:23
   SHA256_CTX* = struct_sha256_state_st
-    ## Generated based on boringssl/include/openssl/base.h:334:32
+    ## Generated based on boringssl/include/openssl/base.h:342:32
   struct_sha256_state_st* {.pure, inheritable, bycopy.} = object
     h*: array[8'i64, uint32] ## Generated based on boringssl/include/openssl/sha2.h:43:8
     Nl*: uint32
@@ -1036,7 +1040,7 @@ type
     md_len*: cuint
 
   SHA512_CTX* = struct_sha512_state_st
-    ## Generated based on boringssl/include/openssl/base.h:335:32
+    ## Generated based on boringssl/include/openssl/base.h:343:32
   struct_sha512_state_st* {.pure, inheritable, bycopy.} = object
     h*: array[8'i64, uint64] ## Generated based on boringssl/include/openssl/sha2.h:146:8
     num*: uint16
@@ -1046,7 +1050,7 @@ type
     p*: array[128'i64, uint8]
 
   SHA_CTX* = struct_sha_state_st
-    ## Generated based on boringssl/include/openssl/base.h:336:29
+    ## Generated based on boringssl/include/openssl/base.h:344:29
   struct_sha_state_st_anon0_t_anon0_t* {.pure, inheritable, bycopy.} = object
     h0*: uint32
     h1*: uint32
@@ -1067,23 +1071,23 @@ type
     num*: cuint
 
   SPAKE2_CTX* = struct_spake2_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:337:30
+    ## Generated based on boringssl/include/openssl/base.h:345:30
   SRTP_PROTECTION_PROFILE* = struct_srtp_protection_profile_st
-    ## Generated based on boringssl/include/openssl/base.h:338:43
+    ## Generated based on boringssl/include/openssl/base.h:346:43
   struct_srtp_protection_profile_st* {.pure, inheritable, bycopy.} = object
-    name*: cstring ## Generated based on boringssl/include/openssl/ssl.h:3878:8
+    name*: cstring ## Generated based on boringssl/include/openssl/ssl.h:3874:8
     id*: culong
 
   SSL_CIPHER* = struct_ssl_cipher_st
-    ## Generated based on boringssl/include/openssl/base.h:339:30
+    ## Generated based on boringssl/include/openssl/base.h:347:30
   SSL_CREDENTIAL* = struct_ssl_credential_st
-    ## Generated based on boringssl/include/openssl/base.h:340:34
+    ## Generated based on boringssl/include/openssl/base.h:348:34
   SSL_CTX* = struct_ssl_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:341:27
+    ## Generated based on boringssl/include/openssl/base.h:349:27
   SSL_CLIENT_HELLO* = struct_ssl_early_callback_ctx
-    ## Generated based on boringssl/include/openssl/base.h:342:39
+    ## Generated based on boringssl/include/openssl/base.h:350:39
   struct_ssl_early_callback_ctx* {.pure, inheritable, bycopy.} = object
-    ssl*: ptr SSL ## Generated based on boringssl/include/openssl/ssl.h:5447:8
+    ssl*: ptr SSL ## Generated based on boringssl/include/openssl/ssl.h:5445:8
     client_hello*: ptr uint8
     client_hello_len*: csize_t
     version*: uint16
@@ -1101,11 +1105,11 @@ type
     extensions_len*: csize_t
 
   SSL_ECH_KEYS* = struct_ssl_ech_keys_st
-    ## Generated based on boringssl/include/openssl/base.h:343:32
+    ## Generated based on boringssl/include/openssl/base.h:351:32
   SSL_METHOD* = struct_ssl_method_st
-    ## Generated based on boringssl/include/openssl/base.h:344:30
+    ## Generated based on boringssl/include/openssl/base.h:352:30
   SSL_PRIVATE_KEY_METHOD* = struct_ssl_private_key_method_st
-    ## Generated based on boringssl/include/openssl/base.h:345:42
+    ## Generated based on boringssl/include/openssl/base.h:353:42
   struct_ssl_private_key_method_st* {.pure, inheritable, bycopy.} = object
     sign*: proc(
       a0: ptr SSL,
@@ -1116,7 +1120,7 @@ type
       a5: ptr uint8,
       a6: csize_t,
     ): enum_ssl_private_key_result_t {.cdecl.}
-      ## Generated based on boringssl/include/openssl/ssl.h:1457:8
+      ## Generated based on boringssl/include/openssl/ssl.h:1453:8
     decrypt*: proc(
       a0: ptr SSL,
       a1: ptr uint8,
@@ -1130,7 +1134,7 @@ type
     ): enum_ssl_private_key_result_t {.cdecl.}
 
   SSL_QUIC_METHOD* = struct_ssl_quic_method_st
-    ## Generated based on boringssl/include/openssl/base.h:346:35
+    ## Generated based on boringssl/include/openssl/base.h:354:35
   struct_ssl_quic_method_st* {.pure, inheritable, bycopy.} = object
     set_read_secret*: proc(
       a0: ptr SSL,
@@ -1138,7 +1142,7 @@ type
       a2: ptr SSL_CIPHER,
       a3: ptr uint8,
       a4: csize_t,
-    ): cint {.cdecl.} ## Generated based on boringssl/include/openssl/ssl.h:4394:8
+    ): cint {.cdecl.} ## Generated based on boringssl/include/openssl/ssl.h:4392:8
     set_write_secret*: proc(
       a0: ptr SSL,
       a1: enum_ssl_encryption_level_t,
@@ -1154,13 +1158,13 @@ type
       proc(a0: ptr SSL, a1: enum_ssl_encryption_level_t, a2: uint8): cint {.cdecl.}
 
   SSL_SESSION* = struct_ssl_session_st
-    ## Generated based on boringssl/include/openssl/base.h:347:31
-  SSL* = struct_ssl_st ## Generated based on boringssl/include/openssl/base.h:348:23
+    ## Generated based on boringssl/include/openssl/base.h:355:31
+  SSL* = struct_ssl_st ## Generated based on boringssl/include/openssl/base.h:356:23
   SSL_TICKET_AEAD_METHOD* = struct_ssl_ticket_aead_method_st
-    ## Generated based on boringssl/include/openssl/base.h:349:42
+    ## Generated based on boringssl/include/openssl/base.h:357:42
   struct_ssl_ticket_aead_method_st* {.pure, inheritable, bycopy.} = object
     max_overhead*: proc(a0: ptr SSL): csize_t {.cdecl.}
-      ## Generated based on boringssl/include/openssl/ssl.h:2653:8
+      ## Generated based on boringssl/include/openssl/ssl.h:2649:8
     seal*: proc(
       a0: ptr SSL,
       a1: ptr uint8,
@@ -1179,19 +1183,19 @@ type
     ): enum_ssl_ticket_aead_result_t {.cdecl.}
 
   ERR_FNS* = struct_st_ERR_FNS
-    ## Generated based on boringssl/include/openssl/base.h:350:27
+    ## Generated based on boringssl/include/openssl/base.h:358:27
   TRUST_TOKEN* = struct_trust_token_st
-    ## Generated based on boringssl/include/openssl/base.h:351:31
+    ## Generated based on boringssl/include/openssl/base.h:359:31
   TRUST_TOKEN_CLIENT* = struct_trust_token_client_st
-    ## Generated based on boringssl/include/openssl/base.h:352:38
+    ## Generated based on boringssl/include/openssl/base.h:360:38
   TRUST_TOKEN_ISSUER* = struct_trust_token_issuer_st
-    ## Generated based on boringssl/include/openssl/base.h:353:38
+    ## Generated based on boringssl/include/openssl/base.h:361:38
   TRUST_TOKEN_METHOD* = struct_trust_token_method_st
-    ## Generated based on boringssl/include/openssl/base.h:354:38
+    ## Generated based on boringssl/include/openssl/base.h:362:38
   X509V3_CTX* = struct_v3_ext_ctx
-    ## Generated based on boringssl/include/openssl/base.h:355:27
+    ## Generated based on boringssl/include/openssl/base.h:363:27
   struct_v3_ext_ctx* {.pure, inheritable, bycopy.} = object
-    flags*: cint ## Generated based on boringssl/include/openssl/x509.h:4928:8
+    flags*: cint ## Generated based on boringssl/include/openssl/x509.h:4949:8
     issuer_cert*: ptr X509
     subject_cert*: ptr X509
     subject_req*: ptr X509_REQ
@@ -1199,9 +1203,9 @@ type
     db*: ptr CONF
 
   X509V3_EXT_METHOD* = struct_v3_ext_method
-    ## Generated based on boringssl/include/openssl/base.h:356:30
+    ## Generated based on boringssl/include/openssl/base.h:364:30
   struct_v3_ext_method* {.pure, inheritable, bycopy.} = object
-    ext_nid*: cint ## Generated based on boringssl/include/openssl/x509.h:4826:8
+    ext_nid*: cint ## Generated based on boringssl/include/openssl/x509.h:4848:8
     ext_flags*: cint
     it*: ptr ASN1_ITEM_EXP
     ext_new*: X509V3_EXT_NEW
@@ -1217,23 +1221,23 @@ type
     usr_data*: pointer
 
   X509_ATTRIBUTE* = struct_x509_attributes_st
-    ## Generated based on boringssl/include/openssl/base.h:357:35
+    ## Generated based on boringssl/include/openssl/base.h:365:35
   X509_LOOKUP* = struct_x509_lookup_st
-    ## Generated based on boringssl/include/openssl/base.h:358:31
+    ## Generated based on boringssl/include/openssl/base.h:366:31
   X509_LOOKUP_METHOD* = struct_x509_lookup_method_st
-    ## Generated based on boringssl/include/openssl/base.h:359:38
+    ## Generated based on boringssl/include/openssl/base.h:367:38
   X509_OBJECT* = struct_x509_object_st
-    ## Generated based on boringssl/include/openssl/base.h:360:31
+    ## Generated based on boringssl/include/openssl/base.h:368:31
   X509_PURPOSE* = struct_x509_purpose_st
-    ## Generated based on boringssl/include/openssl/base.h:361:32
+    ## Generated based on boringssl/include/openssl/base.h:369:32
   X509_REVOKED* = struct_x509_revoked_st
-    ## Generated based on boringssl/include/openssl/base.h:362:32
-  X509* = struct_x509_st ## Generated based on boringssl/include/openssl/base.h:363:24
+    ## Generated based on boringssl/include/openssl/base.h:370:32
+  X509* = struct_x509_st ## Generated based on boringssl/include/openssl/base.h:371:24
   X509_STORE_CTX* = struct_x509_store_ctx_st
-    ## Generated based on boringssl/include/openssl/base.h:364:34
+    ## Generated based on boringssl/include/openssl/base.h:372:34
   X509_STORE* = struct_x509_store_st
-    ## Generated based on boringssl/include/openssl/base.h:365:30
-  OPENSSL_BLOCK* = pointer ## Generated based on boringssl/include/openssl/base.h:367:15
+    ## Generated based on boringssl/include/openssl/base.h:373:30
+  OPENSSL_BLOCK* = pointer ## Generated based on boringssl/include/openssl/base.h:375:15
   union_evp_aead_ctx_st_state* {.union, bycopy.} = object
     opaque*: array[560'i64, uint8]
       ## Generated based on boringssl/include/openssl/aead.h:222:7
@@ -1241,7 +1245,7 @@ type
 
   ERR_print_errors_callback_t* =
     proc(a0: cstring, a1: csize_t, a2: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/err.h:160:15
+    ## Generated based on boringssl/include/openssl/err.h:164:15
   Cfile* = struct_IO_FILE
     ## Generated based on /usr/include/x86_64-linux-gnu/bits/types/FILE.h:7:25
   CRYPTO_EX_DATA* = struct_crypto_ex_data_st
@@ -1386,26 +1390,26 @@ type
   time_t* = compiler_time_t
     ## Generated based on /usr/include/x86_64-linux-gnu/bits/types/time_t.h:10:18
   sk_ASN1_OBJECT_free_func* = proc(a0: ptr ASN1_OBJECT): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1356:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1354:1
   sk_ASN1_OBJECT_copy_func* = proc(a0: ptr ASN1_OBJECT): ptr ASN1_OBJECT {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1356:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1354:1
   sk_ASN1_OBJECT_cmp_func* =
     proc(a0: ptr ptr ASN1_OBJECT, a1: ptr ptr ASN1_OBJECT): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1356:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1354:1
   sk_ASN1_OBJECT_delete_if_func* =
     proc(a0: ptr ASN1_OBJECT, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1356:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1354:1
   sk_ASN1_TYPE_free_func* = proc(a0: ptr ASN1_TYPE): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1466:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1464:1
   sk_ASN1_TYPE_copy_func* = proc(a0: ptr ASN1_TYPE): ptr ASN1_TYPE {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1466:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1464:1
   sk_ASN1_TYPE_cmp_func* =
     proc(a0: ptr ptr ASN1_TYPE, a1: ptr ptr ASN1_TYPE): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1466:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1464:1
   sk_ASN1_TYPE_delete_if_func* = proc(a0: ptr ASN1_TYPE, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/asn1.h:1466:1
+    ## Generated based on boringssl/include/openssl/asn1.h:1464:1
   ASN1_SEQUENCE_ANY* = struct_stack_st_ASN1_TYPE
-    ## Generated based on boringssl/include/openssl/asn1.h:1523:29
+    ## Generated based on boringssl/include/openssl/asn1.h:1521:29
   sk_CONF_VALUE_free_func* = proc(a0: ptr CONF_VALUE): void {.cdecl.}
     ## Generated based on boringssl/include/openssl/conf.h:51:1
   sk_CONF_VALUE_copy_func* = proc(a0: ptr CONF_VALUE): ptr CONF_VALUE {.cdecl.}
@@ -1470,159 +1474,159 @@ type
   sk_X509_delete_if_func* = proc(a0: ptr X509, a1: pointer): cint {.cdecl.}
     ## Generated based on boringssl/include/openssl/x509.h:88:1
   sk_GENERAL_NAME_free_func* = proc(a0: ptr GENERAL_NAME): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:326:1
+    ## Generated based on boringssl/include/openssl/x509.h:336:1
   sk_GENERAL_NAME_copy_func* = proc(a0: ptr GENERAL_NAME): ptr GENERAL_NAME {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:326:1
+    ## Generated based on boringssl/include/openssl/x509.h:336:1
   sk_GENERAL_NAME_cmp_func* =
     proc(a0: ptr ptr GENERAL_NAME, a1: ptr ptr GENERAL_NAME): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:326:1
+    ## Generated based on boringssl/include/openssl/x509.h:336:1
   sk_GENERAL_NAME_delete_if_func* =
     proc(a0: ptr GENERAL_NAME, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:326:1
+    ## Generated based on boringssl/include/openssl/x509.h:336:1
   GENERAL_NAMES* = struct_stack_st_GENERAL_NAME
-    ## Generated based on boringssl/include/openssl/x509.h:327:32
+    ## Generated based on boringssl/include/openssl/x509.h:337:32
   sk_X509_CRL_free_func* = proc(a0: ptr X509_CRL): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:707:1
+    ## Generated based on boringssl/include/openssl/x509.h:720:1
   sk_X509_CRL_copy_func* = proc(a0: ptr X509_CRL): ptr X509_CRL {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:707:1
+    ## Generated based on boringssl/include/openssl/x509.h:720:1
   sk_X509_CRL_cmp_func* =
     proc(a0: ptr ptr X509_CRL, a1: ptr ptr X509_CRL): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:707:1
+    ## Generated based on boringssl/include/openssl/x509.h:720:1
   sk_X509_CRL_delete_if_func* = proc(a0: ptr X509_CRL, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:707:1
+    ## Generated based on boringssl/include/openssl/x509.h:720:1
   sk_X509_REVOKED_free_func* = proc(a0: ptr X509_REVOKED): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:708:1
+    ## Generated based on boringssl/include/openssl/x509.h:721:1
   sk_X509_REVOKED_copy_func* = proc(a0: ptr X509_REVOKED): ptr X509_REVOKED {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:708:1
+    ## Generated based on boringssl/include/openssl/x509.h:721:1
   sk_X509_REVOKED_cmp_func* =
     proc(a0: ptr ptr X509_REVOKED, a1: ptr ptr X509_REVOKED): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:708:1
+    ## Generated based on boringssl/include/openssl/x509.h:721:1
   sk_X509_REVOKED_delete_if_func* =
     proc(a0: ptr X509_REVOKED, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:708:1
+    ## Generated based on boringssl/include/openssl/x509.h:721:1
   sk_X509_NAME_ENTRY_free_func* = proc(a0: ptr X509_NAME_ENTRY): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1367:1
+    ## Generated based on boringssl/include/openssl/x509.h:1388:1
   sk_X509_NAME_ENTRY_copy_func* =
     proc(a0: ptr X509_NAME_ENTRY): ptr X509_NAME_ENTRY {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1367:1
+    ## Generated based on boringssl/include/openssl/x509.h:1388:1
   sk_X509_NAME_ENTRY_cmp_func* =
     proc(a0: ptr ptr X509_NAME_ENTRY, a1: ptr ptr X509_NAME_ENTRY): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1367:1
+    ## Generated based on boringssl/include/openssl/x509.h:1388:1
   sk_X509_NAME_ENTRY_delete_if_func* =
     proc(a0: ptr X509_NAME_ENTRY, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1367:1
+    ## Generated based on boringssl/include/openssl/x509.h:1388:1
   sk_X509_NAME_free_func* = proc(a0: ptr X509_NAME): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1368:1
+    ## Generated based on boringssl/include/openssl/x509.h:1389:1
   sk_X509_NAME_copy_func* = proc(a0: ptr X509_NAME): ptr X509_NAME {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1368:1
+    ## Generated based on boringssl/include/openssl/x509.h:1389:1
   sk_X509_NAME_cmp_func* =
     proc(a0: ptr ptr X509_NAME, a1: ptr ptr X509_NAME): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1368:1
+    ## Generated based on boringssl/include/openssl/x509.h:1389:1
   sk_X509_NAME_delete_if_func* = proc(a0: ptr X509_NAME, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1368:1
+    ## Generated based on boringssl/include/openssl/x509.h:1389:1
   sk_X509_EXTENSION_free_func* = proc(a0: ptr X509_EXTENSION): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1736:1
+    ## Generated based on boringssl/include/openssl/x509.h:1765:1
   sk_X509_EXTENSION_copy_func* =
     proc(a0: ptr X509_EXTENSION): ptr X509_EXTENSION {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1736:1
+    ## Generated based on boringssl/include/openssl/x509.h:1765:1
   sk_X509_EXTENSION_cmp_func* =
     proc(a0: ptr ptr X509_EXTENSION, a1: ptr ptr X509_EXTENSION): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1736:1
+    ## Generated based on boringssl/include/openssl/x509.h:1765:1
   sk_X509_EXTENSION_delete_if_func* =
     proc(a0: ptr X509_EXTENSION, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:1736:1
+    ## Generated based on boringssl/include/openssl/x509.h:1765:1
   X509_EXTENSIONS* = struct_stack_st_X509_EXTENSION
-    ## Generated based on boringssl/include/openssl/x509.h:1737:34
+    ## Generated based on boringssl/include/openssl/x509.h:1766:34
   EXTENDED_KEY_USAGE* = struct_stack_st_ASN1_OBJECT
-    ## Generated based on boringssl/include/openssl/x509.h:2008:31
+    ## Generated based on boringssl/include/openssl/x509.h:2039:31
   struct_otherName_st* {.pure, inheritable, bycopy.} = object
     type_id*: ptr ASN1_OBJECT
-      ## Generated based on boringssl/include/openssl/x509.h:2044:16
+      ## Generated based on boringssl/include/openssl/x509.h:2075:16
     value*: ptr ASN1_TYPE
 
   OTHERNAME* = struct_otherName_st
-    ## Generated based on boringssl/include/openssl/x509.h:2047:3
+    ## Generated based on boringssl/include/openssl/x509.h:2078:3
   struct_EDIPartyName_st* {.pure, inheritable, bycopy.} = object
     nameAssigner*: ptr ASN1_STRING
-      ## Generated based on boringssl/include/openssl/x509.h:2049:16
+      ## Generated based on boringssl/include/openssl/x509.h:2080:16
     partyName*: ptr ASN1_STRING
 
   EDIPARTYNAME* = struct_EDIPartyName_st
-    ## Generated based on boringssl/include/openssl/x509.h:2052:3
+    ## Generated based on boringssl/include/openssl/x509.h:2083:3
   struct_GENERAL_SUBTREE_st* {.pure, inheritable, bycopy.} = object
     base*: ptr GENERAL_NAME
-      ## Generated based on boringssl/include/openssl/x509.h:2244:16
+      ## Generated based on boringssl/include/openssl/x509.h:2275:16
     minimum*: ptr ASN1_INTEGER
     maximum*: ptr ASN1_INTEGER
 
   GENERAL_SUBTREE* = struct_GENERAL_SUBTREE_st
-    ## Generated based on boringssl/include/openssl/x509.h:2248:3
+    ## Generated based on boringssl/include/openssl/x509.h:2279:3
   sk_GENERAL_SUBTREE_free_func* = proc(a0: ptr GENERAL_SUBTREE): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2250:1
+    ## Generated based on boringssl/include/openssl/x509.h:2281:1
   sk_GENERAL_SUBTREE_copy_func* =
     proc(a0: ptr GENERAL_SUBTREE): ptr GENERAL_SUBTREE {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2250:1
+    ## Generated based on boringssl/include/openssl/x509.h:2281:1
   sk_GENERAL_SUBTREE_cmp_func* =
     proc(a0: ptr ptr GENERAL_SUBTREE, a1: ptr ptr GENERAL_SUBTREE): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2250:1
+    ## Generated based on boringssl/include/openssl/x509.h:2281:1
   sk_GENERAL_SUBTREE_delete_if_func* =
     proc(a0: ptr GENERAL_SUBTREE, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2250:1
+    ## Generated based on boringssl/include/openssl/x509.h:2281:1
   struct_ACCESS_DESCRIPTION_st* {.pure, inheritable, bycopy.} = object
     method_field*: ptr ASN1_OBJECT
-      ## Generated based on boringssl/include/openssl/x509.h:2287:16
+      ## Generated based on boringssl/include/openssl/x509.h:2318:16
     location*: ptr GENERAL_NAME
 
   ACCESS_DESCRIPTION* = struct_ACCESS_DESCRIPTION_st
-    ## Generated based on boringssl/include/openssl/x509.h:2290:3
+    ## Generated based on boringssl/include/openssl/x509.h:2321:3
   sk_ACCESS_DESCRIPTION_free_func* = proc(a0: ptr ACCESS_DESCRIPTION): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2292:1
+    ## Generated based on boringssl/include/openssl/x509.h:2323:1
   sk_ACCESS_DESCRIPTION_copy_func* =
     proc(a0: ptr ACCESS_DESCRIPTION): ptr ACCESS_DESCRIPTION {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2292:1
+    ## Generated based on boringssl/include/openssl/x509.h:2323:1
   sk_ACCESS_DESCRIPTION_cmp_func* =
     proc(a0: ptr ptr ACCESS_DESCRIPTION, a1: ptr ptr ACCESS_DESCRIPTION): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2292:1
+    ## Generated based on boringssl/include/openssl/x509.h:2323:1
   sk_ACCESS_DESCRIPTION_delete_if_func* =
     proc(a0: ptr ACCESS_DESCRIPTION, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2292:1
+    ## Generated based on boringssl/include/openssl/x509.h:2323:1
   AUTHORITY_INFO_ACCESS* = struct_stack_st_ACCESS_DESCRIPTION
-    ## Generated based on boringssl/include/openssl/x509.h:2301:38
+    ## Generated based on boringssl/include/openssl/x509.h:2332:38
   struct_DIST_POINT_NAME_st_name_t* {.union, bycopy.} = object
     fullname*: ptr GENERAL_NAMES
     relativename*: ptr struct_stack_st_X509_NAME_ENTRY
 
   struct_DIST_POINT_NAME_st* {.pure, inheritable, bycopy.} = object
-    type_field*: cint ## Generated based on boringssl/include/openssl/x509.h:2340:16
+    type_field*: cint ## Generated based on boringssl/include/openssl/x509.h:2371:16
     name*: struct_DIST_POINT_NAME_st_name_t
 
   DIST_POINT_NAME* = struct_DIST_POINT_NAME_st
-    ## Generated based on boringssl/include/openssl/x509.h:2346:3
+    ## Generated based on boringssl/include/openssl/x509.h:2377:3
   sk_DIST_POINT_free_func* = proc(a0: ptr DIST_POINT): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2363:1
+    ## Generated based on boringssl/include/openssl/x509.h:2394:1
   sk_DIST_POINT_copy_func* = proc(a0: ptr DIST_POINT): ptr DIST_POINT {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2363:1
+    ## Generated based on boringssl/include/openssl/x509.h:2394:1
   sk_DIST_POINT_cmp_func* =
     proc(a0: ptr ptr DIST_POINT, a1: ptr ptr DIST_POINT): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2363:1
+    ## Generated based on boringssl/include/openssl/x509.h:2394:1
   sk_DIST_POINT_delete_if_func* = proc(a0: ptr DIST_POINT, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2363:1
+    ## Generated based on boringssl/include/openssl/x509.h:2394:1
   CRL_DIST_POINTS* = struct_stack_st_DIST_POINT
-    ## Generated based on boringssl/include/openssl/x509.h:2372:30
+    ## Generated based on boringssl/include/openssl/x509.h:2403:30
   struct_NOTICEREF_st* {.pure, inheritable, bycopy.} = object
     organization*: ptr ASN1_STRING
-      ## Generated based on boringssl/include/openssl/x509.h:2440:16
+      ## Generated based on boringssl/include/openssl/x509.h:2471:16
     noticenos*: ptr struct_stack_st_ASN1_INTEGER
 
   NOTICEREF* = struct_NOTICEREF_st
-    ## Generated based on boringssl/include/openssl/x509.h:2443:3
+    ## Generated based on boringssl/include/openssl/x509.h:2474:3
   struct_USERNOTICE_st* {.pure, inheritable, bycopy.} = object
     noticeref*: ptr NOTICEREF
-      ## Generated based on boringssl/include/openssl/x509.h:2453:16
+      ## Generated based on boringssl/include/openssl/x509.h:2484:16
     exptext*: ptr ASN1_STRING
 
   USERNOTICE* = struct_USERNOTICE_st
-    ## Generated based on boringssl/include/openssl/x509.h:2456:3
+    ## Generated based on boringssl/include/openssl/x509.h:2487:3
   struct_POLICYQUALINFO_st_d_t* {.union, bycopy.} = object
     cpsuri*: ptr ASN1_IA5STRING
     usernotice*: ptr USERNOTICE
@@ -1630,135 +1634,135 @@ type
 
   struct_POLICYQUALINFO_st* {.pure, inheritable, bycopy.} = object
     pqualid*: ptr ASN1_OBJECT
-      ## Generated based on boringssl/include/openssl/x509.h:2473:16
+      ## Generated based on boringssl/include/openssl/x509.h:2504:16
     d*: struct_POLICYQUALINFO_st_d_t
 
   POLICYQUALINFO* = struct_POLICYQUALINFO_st
-    ## Generated based on boringssl/include/openssl/x509.h:2480:3
+    ## Generated based on boringssl/include/openssl/x509.h:2511:3
   sk_POLICYQUALINFO_free_func* = proc(a0: ptr POLICYQUALINFO): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2482:1
+    ## Generated based on boringssl/include/openssl/x509.h:2513:1
   sk_POLICYQUALINFO_copy_func* =
     proc(a0: ptr POLICYQUALINFO): ptr POLICYQUALINFO {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2482:1
+    ## Generated based on boringssl/include/openssl/x509.h:2513:1
   sk_POLICYQUALINFO_cmp_func* =
     proc(a0: ptr ptr POLICYQUALINFO, a1: ptr ptr POLICYQUALINFO): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2482:1
+    ## Generated based on boringssl/include/openssl/x509.h:2513:1
   sk_POLICYQUALINFO_delete_if_func* =
     proc(a0: ptr POLICYQUALINFO, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2482:1
+    ## Generated based on boringssl/include/openssl/x509.h:2513:1
   struct_POLICYINFO_st* {.pure, inheritable, bycopy.} = object
     policyid*: ptr ASN1_OBJECT
-      ## Generated based on boringssl/include/openssl/x509.h:2492:16
+      ## Generated based on boringssl/include/openssl/x509.h:2523:16
     qualifiers*: ptr struct_stack_st_POLICYQUALINFO
 
   POLICYINFO* = struct_POLICYINFO_st
-    ## Generated based on boringssl/include/openssl/x509.h:2495:3
+    ## Generated based on boringssl/include/openssl/x509.h:2526:3
   sk_POLICYINFO_free_func* = proc(a0: ptr POLICYINFO): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2497:1
+    ## Generated based on boringssl/include/openssl/x509.h:2528:1
   sk_POLICYINFO_copy_func* = proc(a0: ptr POLICYINFO): ptr POLICYINFO {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2497:1
+    ## Generated based on boringssl/include/openssl/x509.h:2528:1
   sk_POLICYINFO_cmp_func* =
     proc(a0: ptr ptr POLICYINFO, a1: ptr ptr POLICYINFO): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2497:1
+    ## Generated based on boringssl/include/openssl/x509.h:2528:1
   sk_POLICYINFO_delete_if_func* = proc(a0: ptr POLICYINFO, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2497:1
+    ## Generated based on boringssl/include/openssl/x509.h:2528:1
   CERTIFICATEPOLICIES* = struct_stack_st_POLICYINFO
-    ## Generated based on boringssl/include/openssl/x509.h:2506:30
+    ## Generated based on boringssl/include/openssl/x509.h:2537:30
   struct_POLICY_MAPPING_st* {.pure, inheritable, bycopy.} = object
     issuerDomainPolicy*: ptr ASN1_OBJECT
-      ## Generated based on boringssl/include/openssl/x509.h:2531:16
+      ## Generated based on boringssl/include/openssl/x509.h:2562:16
     subjectDomainPolicy*: ptr ASN1_OBJECT
 
   POLICY_MAPPING* = struct_POLICY_MAPPING_st
-    ## Generated based on boringssl/include/openssl/x509.h:2534:3
+    ## Generated based on boringssl/include/openssl/x509.h:2565:3
   sk_POLICY_MAPPING_free_func* = proc(a0: ptr POLICY_MAPPING): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2536:1
+    ## Generated based on boringssl/include/openssl/x509.h:2567:1
   sk_POLICY_MAPPING_copy_func* =
     proc(a0: ptr POLICY_MAPPING): ptr POLICY_MAPPING {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2536:1
+    ## Generated based on boringssl/include/openssl/x509.h:2567:1
   sk_POLICY_MAPPING_cmp_func* =
     proc(a0: ptr ptr POLICY_MAPPING, a1: ptr ptr POLICY_MAPPING): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2536:1
+    ## Generated based on boringssl/include/openssl/x509.h:2567:1
   sk_POLICY_MAPPING_delete_if_func* =
     proc(a0: ptr POLICY_MAPPING, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2536:1
+    ## Generated based on boringssl/include/openssl/x509.h:2567:1
   POLICY_MAPPINGS* = struct_stack_st_POLICY_MAPPING
-    ## Generated based on boringssl/include/openssl/x509.h:2545:34
+    ## Generated based on boringssl/include/openssl/x509.h:2576:34
   struct_POLICY_CONSTRAINTS_st* {.pure, inheritable, bycopy.} = object
     requireExplicitPolicy*: ptr ASN1_INTEGER
-      ## Generated based on boringssl/include/openssl/x509.h:2552:16
+      ## Generated based on boringssl/include/openssl/x509.h:2583:16
     inhibitPolicyMapping*: ptr ASN1_INTEGER
 
   POLICY_CONSTRAINTS* = struct_POLICY_CONSTRAINTS_st
-    ## Generated based on boringssl/include/openssl/x509.h:2555:3
+    ## Generated based on boringssl/include/openssl/x509.h:2586:3
   sk_X509_ALGOR_free_func* = proc(a0: ptr X509_ALGOR): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2574:1
+    ## Generated based on boringssl/include/openssl/x509.h:2605:1
   sk_X509_ALGOR_copy_func* = proc(a0: ptr X509_ALGOR): ptr X509_ALGOR {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2574:1
+    ## Generated based on boringssl/include/openssl/x509.h:2605:1
   sk_X509_ALGOR_cmp_func* =
     proc(a0: ptr ptr X509_ALGOR, a1: ptr ptr X509_ALGOR): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2574:1
+    ## Generated based on boringssl/include/openssl/x509.h:2605:1
   sk_X509_ALGOR_delete_if_func* = proc(a0: ptr X509_ALGOR, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2574:1
+    ## Generated based on boringssl/include/openssl/x509.h:2605:1
   sk_X509_ATTRIBUTE_free_func* = proc(a0: ptr X509_ATTRIBUTE): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2673:1
+    ## Generated based on boringssl/include/openssl/x509.h:2704:1
   sk_X509_ATTRIBUTE_copy_func* =
     proc(a0: ptr X509_ATTRIBUTE): ptr X509_ATTRIBUTE {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2673:1
+    ## Generated based on boringssl/include/openssl/x509.h:2704:1
   sk_X509_ATTRIBUTE_cmp_func* =
     proc(a0: ptr ptr X509_ATTRIBUTE, a1: ptr ptr X509_ATTRIBUTE): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2673:1
+    ## Generated based on boringssl/include/openssl/x509.h:2704:1
   sk_X509_ATTRIBUTE_delete_if_func* =
     proc(a0: ptr X509_ATTRIBUTE, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2673:1
+    ## Generated based on boringssl/include/openssl/x509.h:2704:1
   sk_X509_OBJECT_free_func* = proc(a0: ptr X509_OBJECT): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2931:1
+    ## Generated based on boringssl/include/openssl/x509.h:2971:1
   sk_X509_OBJECT_copy_func* = proc(a0: ptr X509_OBJECT): ptr X509_OBJECT {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2931:1
+    ## Generated based on boringssl/include/openssl/x509.h:2971:1
   sk_X509_OBJECT_cmp_func* =
     proc(a0: ptr ptr X509_OBJECT, a1: ptr ptr X509_OBJECT): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2931:1
+    ## Generated based on boringssl/include/openssl/x509.h:2971:1
   sk_X509_OBJECT_delete_if_func* =
     proc(a0: ptr X509_OBJECT, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:2931:1
+    ## Generated based on boringssl/include/openssl/x509.h:2971:1
   sk_X509_INFO_free_func* = proc(a0: ptr X509_INFO): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4785:1
+    ## Generated based on boringssl/include/openssl/x509.h:4807:1
   sk_X509_INFO_copy_func* = proc(a0: ptr X509_INFO): ptr X509_INFO {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4785:1
+    ## Generated based on boringssl/include/openssl/x509.h:4807:1
   sk_X509_INFO_cmp_func* =
     proc(a0: ptr ptr X509_INFO, a1: ptr ptr X509_INFO): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4785:1
+    ## Generated based on boringssl/include/openssl/x509.h:4807:1
   sk_X509_INFO_delete_if_func* = proc(a0: ptr X509_INFO, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4785:1
+    ## Generated based on boringssl/include/openssl/x509.h:4807:1
   X509V3_EXT_NEW* = proc(): pointer {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4806:17
+    ## Generated based on boringssl/include/openssl/x509.h:4828:17
   X509V3_EXT_FREE_typedef* = proc(a0: pointer): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4807:16
+    ## Generated based on boringssl/include/openssl/x509.h:4829:16
   X509V3_EXT_D2I_typedef* =
     proc(a0: pointer, a1: ptr ptr uint8, a2: clong): pointer {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4808:17
+    ## Generated based on boringssl/include/openssl/x509.h:4830:17
   X509V3_EXT_I2D_typedef* = proc(a0: pointer, a1: ptr ptr uint8): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4809:15
+    ## Generated based on boringssl/include/openssl/x509.h:4831:15
   X509V3_EXT_I2V* = proc(
     a0: ptr X509V3_EXT_METHOD, a1: pointer, a2: ptr struct_stack_st_CONF_VALUE
   ): ptr struct_stack_st_CONF_VALUE {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4810:33
+    ## Generated based on boringssl/include/openssl/x509.h:4832:33
   X509V3_EXT_V2I* = proc(
     a0: ptr X509V3_EXT_METHOD, a1: ptr X509V3_CTX, a2: ptr struct_stack_st_CONF_VALUE
-  ): pointer {.cdecl.} ## Generated based on boringssl/include/openssl/x509.h:4813:17
+  ): pointer {.cdecl.} ## Generated based on boringssl/include/openssl/x509.h:4835:17
   X509V3_EXT_I2S* = proc(a0: ptr X509V3_EXT_METHOD, a1: pointer): cstring {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4816:17
+    ## Generated based on boringssl/include/openssl/x509.h:4838:17
   X509V3_EXT_S2I* =
     proc(a0: ptr X509V3_EXT_METHOD, a1: ptr X509V3_CTX, a2: cstring): pointer {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4817:17
+    ## Generated based on boringssl/include/openssl/x509.h:4839:17
   X509V3_EXT_I2R* =
     proc(a0: ptr X509V3_EXT_METHOD, a1: pointer, a2: ptr BIO, a3: cint): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4819:15
+    ## Generated based on boringssl/include/openssl/x509.h:4841:15
   X509V3_EXT_R2I* =
     proc(a0: ptr X509V3_EXT_METHOD, a1: ptr X509V3_CTX, a2: cstring): pointer {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:4821:17
+    ## Generated based on boringssl/include/openssl/x509.h:4843:17
   X509_STORE_CTX_verify_cb* = proc(a0: cint, a1: ptr X509_STORE_CTX): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/x509.h:5226:15
+    ## Generated based on boringssl/include/openssl/x509.h:5233:15
   struct_CRYPTO_dynlock* {.pure, inheritable, bycopy.} = object
     references*: cint ## Generated based on boringssl/include/openssl/thread.h:78:9
     data*: ptr struct_CRYPTO_dynlock_value
@@ -1773,39 +1777,39 @@ type
     tv_usec*: compiler_suseconds_t
 
   sk_SSL_CIPHER_free_func* = proc(a0: ptr SSL_CIPHER): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:1556:1
+    ## Generated based on boringssl/include/openssl/ssl.h:1552:1
   sk_SSL_CIPHER_copy_func* = proc(a0: ptr SSL_CIPHER): ptr SSL_CIPHER {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:1556:1
+    ## Generated based on boringssl/include/openssl/ssl.h:1552:1
   sk_SSL_CIPHER_cmp_func* =
     proc(a0: ptr ptr SSL_CIPHER, a1: ptr ptr SSL_CIPHER): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:1556:1
+    ## Generated based on boringssl/include/openssl/ssl.h:1552:1
   sk_SSL_CIPHER_delete_if_func* = proc(a0: ptr SSL_CIPHER, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:1556:1
+    ## Generated based on boringssl/include/openssl/ssl.h:1552:1
   SSL_new_session_cb* = proc(a0: ptr SSL, a1: ptr SSL_SESSION): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:2443:15
+    ## Generated based on boringssl/include/openssl/ssl.h:2439:15
   SSL_remove_session_cb* = proc(a0: ptr SSL_CTX, a1: ptr SSL_SESSION): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:2472:16
+    ## Generated based on boringssl/include/openssl/ssl.h:2468:16
   SSL_get_session_cb* =
     proc(a0: ptr SSL, a1: ptr uint8, a2: cint, a3: ptr cint): ptr SSL_SESSION {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:2488:24
+    ## Generated based on boringssl/include/openssl/ssl.h:2484:24
   ssl_cert_compression_func_t* =
     proc(a0: ptr SSL, a1: ptr CBB, a2: ptr uint8, a3: csize_t): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:3688:15
+    ## Generated based on boringssl/include/openssl/ssl.h:3684:15
   ssl_cert_decompression_func_t* = proc(
     a0: ptr SSL, a1: ptr ptr CRYPTO_BUFFER, a2: csize_t, a3: ptr uint8, a4: csize_t
-  ): cint {.cdecl.} ## Generated based on boringssl/include/openssl/ssl.h:3700:15
+  ): cint {.cdecl.} ## Generated based on boringssl/include/openssl/ssl.h:3696:15
   sk_SRTP_PROTECTION_PROFILE_free_func* =
     proc(a0: ptr SRTP_PROTECTION_PROFILE): void {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:3883:1
+    ## Generated based on boringssl/include/openssl/ssl.h:3879:1
   sk_SRTP_PROTECTION_PROFILE_copy_func* =
     proc(a0: ptr SRTP_PROTECTION_PROFILE): ptr SRTP_PROTECTION_PROFILE {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:3883:1
+    ## Generated based on boringssl/include/openssl/ssl.h:3879:1
   sk_SRTP_PROTECTION_PROFILE_cmp_func* = proc(
     a0: ptr ptr SRTP_PROTECTION_PROFILE, a1: ptr ptr SRTP_PROTECTION_PROFILE
-  ): cint {.cdecl.} ## Generated based on boringssl/include/openssl/ssl.h:3883:1
+  ): cint {.cdecl.} ## Generated based on boringssl/include/openssl/ssl.h:3879:1
   sk_SRTP_PROTECTION_PROFILE_delete_if_func* =
     proc(a0: ptr SRTP_PROTECTION_PROFILE, a1: pointer): cint {.cdecl.}
-    ## Generated based on boringssl/include/openssl/ssl.h:3883:1
+    ## Generated based on boringssl/include/openssl/ssl.h:3879:1
   SSL_COMP* = struct_ssl_comp_st
     ## Generated based on boringssl/include/openssl/ssl_deprecated.h:67:28
   struct_ssl_comp_st* {.pure, inheritable, bycopy.} = object
@@ -1823,7 +1827,7 @@ type
   sk_SSL_COMP_delete_if_func* = proc(a0: ptr SSL_COMP, a1: pointer): cint {.cdecl.}
     ## Generated based on boringssl/include/openssl/ssl_deprecated.h:361:1
   SSL_CONF_CTX* = struct_ssl_conf_ctx_st
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:522:32
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:532:32
   struct_IO_FILE* {.pure, inheritable, bycopy.} = object
     internal_flags*: cint
       ## Generated based on /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:49:8
@@ -2020,478 +2024,478 @@ else:
     ## Generated based on boringssl/include/openssl/curve25519.h:195:9
 when 32 is static:
   const CPACE_MSG_LEN* = 32
-    ## Generated based on boringssl/include/openssl/curve25519.h:261:9
+    ## Generated based on boringssl/include/openssl/curve25519.h:264:9
 else:
   let CPACE_MSG_LEN* = 32
-    ## Generated based on boringssl/include/openssl/curve25519.h:261:9
+    ## Generated based on boringssl/include/openssl/curve25519.h:264:9
 when 64 is static:
   const CPACE_SHARED_SECRET_LEN* = 64
-    ## Generated based on boringssl/include/openssl/curve25519.h:262:9
+    ## Generated based on boringssl/include/openssl/curve25519.h:265:9
 else:
   let CPACE_SHARED_SECRET_LEN* = 64
-    ## Generated based on boringssl/include/openssl/curve25519.h:262:9
+    ## Generated based on boringssl/include/openssl/curve25519.h:265:9
 when 1 is static:
-  const ERR_FLAG_STRING* = 1 ## Generated based on boringssl/include/openssl/err.h:81:9
+  const ERR_FLAG_STRING* = 1 ## Generated based on boringssl/include/openssl/err.h:85:9
 else:
-  let ERR_FLAG_STRING* = 1 ## Generated based on boringssl/include/openssl/err.h:81:9
+  let ERR_FLAG_STRING* = 1 ## Generated based on boringssl/include/openssl/err.h:85:9
 when 2 is static:
-  const ERR_FLAG_MALLOCED* = 2 ## Generated based on boringssl/include/openssl/err.h:90:9
+  const ERR_FLAG_MALLOCED* = 2 ## Generated based on boringssl/include/openssl/err.h:94:9
 else:
-  let ERR_FLAG_MALLOCED* = 2 ## Generated based on boringssl/include/openssl/err.h:90:9
+  let ERR_FLAG_MALLOCED* = 2 ## Generated based on boringssl/include/openssl/err.h:94:9
 when ERR_LIB_SYS is typedesc:
   type ERR_R_SYS_LIB* = ERR_LIB_SYS
-    ## Generated based on boringssl/include/openssl/err.h:250:9
+    ## Generated based on boringssl/include/openssl/err.h:254:9
 
 else:
   when ERR_LIB_SYS is static:
     const ERR_R_SYS_LIB* = ERR_LIB_SYS
-      ## Generated based on boringssl/include/openssl/err.h:250:9
+      ## Generated based on boringssl/include/openssl/err.h:254:9
   else:
     let ERR_R_SYS_LIB* = ERR_LIB_SYS
-      ## Generated based on boringssl/include/openssl/err.h:250:9
+      ## Generated based on boringssl/include/openssl/err.h:254:9
 when ERR_LIB_BN is typedesc:
   type ERR_R_BN_LIB* = ERR_LIB_BN
-    ## Generated based on boringssl/include/openssl/err.h:251:9
+    ## Generated based on boringssl/include/openssl/err.h:255:9
 
 else:
   when ERR_LIB_BN is static:
     const ERR_R_BN_LIB* = ERR_LIB_BN
-      ## Generated based on boringssl/include/openssl/err.h:251:9
+      ## Generated based on boringssl/include/openssl/err.h:255:9
   else:
     let ERR_R_BN_LIB* = ERR_LIB_BN
-      ## Generated based on boringssl/include/openssl/err.h:251:9
+      ## Generated based on boringssl/include/openssl/err.h:255:9
 when ERR_LIB_RSA is typedesc:
   type ERR_R_RSA_LIB* = ERR_LIB_RSA
-    ## Generated based on boringssl/include/openssl/err.h:252:9
+    ## Generated based on boringssl/include/openssl/err.h:256:9
 
 else:
   when ERR_LIB_RSA is static:
     const ERR_R_RSA_LIB* = ERR_LIB_RSA
-      ## Generated based on boringssl/include/openssl/err.h:252:9
+      ## Generated based on boringssl/include/openssl/err.h:256:9
   else:
     let ERR_R_RSA_LIB* = ERR_LIB_RSA
-      ## Generated based on boringssl/include/openssl/err.h:252:9
+      ## Generated based on boringssl/include/openssl/err.h:256:9
 when ERR_LIB_DH is typedesc:
   type ERR_R_DH_LIB* = ERR_LIB_DH
-    ## Generated based on boringssl/include/openssl/err.h:253:9
+    ## Generated based on boringssl/include/openssl/err.h:257:9
 
 else:
   when ERR_LIB_DH is static:
     const ERR_R_DH_LIB* = ERR_LIB_DH
-      ## Generated based on boringssl/include/openssl/err.h:253:9
+      ## Generated based on boringssl/include/openssl/err.h:257:9
   else:
     let ERR_R_DH_LIB* = ERR_LIB_DH
-      ## Generated based on boringssl/include/openssl/err.h:253:9
+      ## Generated based on boringssl/include/openssl/err.h:257:9
 when ERR_LIB_EVP is typedesc:
   type ERR_R_EVP_LIB* = ERR_LIB_EVP
-    ## Generated based on boringssl/include/openssl/err.h:254:9
+    ## Generated based on boringssl/include/openssl/err.h:258:9
 
 else:
   when ERR_LIB_EVP is static:
     const ERR_R_EVP_LIB* = ERR_LIB_EVP
-      ## Generated based on boringssl/include/openssl/err.h:254:9
+      ## Generated based on boringssl/include/openssl/err.h:258:9
   else:
     let ERR_R_EVP_LIB* = ERR_LIB_EVP
-      ## Generated based on boringssl/include/openssl/err.h:254:9
+      ## Generated based on boringssl/include/openssl/err.h:258:9
 when ERR_LIB_BUF is typedesc:
   type ERR_R_BUF_LIB* = ERR_LIB_BUF
-    ## Generated based on boringssl/include/openssl/err.h:255:9
+    ## Generated based on boringssl/include/openssl/err.h:259:9
 
 else:
   when ERR_LIB_BUF is static:
     const ERR_R_BUF_LIB* = ERR_LIB_BUF
-      ## Generated based on boringssl/include/openssl/err.h:255:9
+      ## Generated based on boringssl/include/openssl/err.h:259:9
   else:
     let ERR_R_BUF_LIB* = ERR_LIB_BUF
-      ## Generated based on boringssl/include/openssl/err.h:255:9
+      ## Generated based on boringssl/include/openssl/err.h:259:9
 when ERR_LIB_OBJ is typedesc:
   type ERR_R_OBJ_LIB* = ERR_LIB_OBJ
-    ## Generated based on boringssl/include/openssl/err.h:256:9
+    ## Generated based on boringssl/include/openssl/err.h:260:9
 
 else:
   when ERR_LIB_OBJ is static:
     const ERR_R_OBJ_LIB* = ERR_LIB_OBJ
-      ## Generated based on boringssl/include/openssl/err.h:256:9
+      ## Generated based on boringssl/include/openssl/err.h:260:9
   else:
     let ERR_R_OBJ_LIB* = ERR_LIB_OBJ
-      ## Generated based on boringssl/include/openssl/err.h:256:9
+      ## Generated based on boringssl/include/openssl/err.h:260:9
 when ERR_LIB_PEM is typedesc:
   type ERR_R_PEM_LIB* = ERR_LIB_PEM
-    ## Generated based on boringssl/include/openssl/err.h:257:9
+    ## Generated based on boringssl/include/openssl/err.h:261:9
 
 else:
   when ERR_LIB_PEM is static:
     const ERR_R_PEM_LIB* = ERR_LIB_PEM
-      ## Generated based on boringssl/include/openssl/err.h:257:9
+      ## Generated based on boringssl/include/openssl/err.h:261:9
   else:
     let ERR_R_PEM_LIB* = ERR_LIB_PEM
-      ## Generated based on boringssl/include/openssl/err.h:257:9
+      ## Generated based on boringssl/include/openssl/err.h:261:9
 when ERR_LIB_DSA is typedesc:
   type ERR_R_DSA_LIB* = ERR_LIB_DSA
-    ## Generated based on boringssl/include/openssl/err.h:258:9
+    ## Generated based on boringssl/include/openssl/err.h:262:9
 
 else:
   when ERR_LIB_DSA is static:
     const ERR_R_DSA_LIB* = ERR_LIB_DSA
-      ## Generated based on boringssl/include/openssl/err.h:258:9
+      ## Generated based on boringssl/include/openssl/err.h:262:9
   else:
     let ERR_R_DSA_LIB* = ERR_LIB_DSA
-      ## Generated based on boringssl/include/openssl/err.h:258:9
+      ## Generated based on boringssl/include/openssl/err.h:262:9
 when ERR_LIB_X509 is typedesc:
   type ERR_R_X509_LIB* = ERR_LIB_X509
-    ## Generated based on boringssl/include/openssl/err.h:259:9
+    ## Generated based on boringssl/include/openssl/err.h:263:9
 
 else:
   when ERR_LIB_X509 is static:
     const ERR_R_X509_LIB* = ERR_LIB_X509
-      ## Generated based on boringssl/include/openssl/err.h:259:9
+      ## Generated based on boringssl/include/openssl/err.h:263:9
   else:
     let ERR_R_X509_LIB* = ERR_LIB_X509
-      ## Generated based on boringssl/include/openssl/err.h:259:9
+      ## Generated based on boringssl/include/openssl/err.h:263:9
 when ERR_LIB_ASN1 is typedesc:
   type ERR_R_ASN1_LIB* = ERR_LIB_ASN1
-    ## Generated based on boringssl/include/openssl/err.h:260:9
+    ## Generated based on boringssl/include/openssl/err.h:264:9
 
 else:
   when ERR_LIB_ASN1 is static:
     const ERR_R_ASN1_LIB* = ERR_LIB_ASN1
-      ## Generated based on boringssl/include/openssl/err.h:260:9
+      ## Generated based on boringssl/include/openssl/err.h:264:9
   else:
     let ERR_R_ASN1_LIB* = ERR_LIB_ASN1
-      ## Generated based on boringssl/include/openssl/err.h:260:9
+      ## Generated based on boringssl/include/openssl/err.h:264:9
 when ERR_LIB_CONF is typedesc:
   type ERR_R_CONF_LIB* = ERR_LIB_CONF
-    ## Generated based on boringssl/include/openssl/err.h:261:9
+    ## Generated based on boringssl/include/openssl/err.h:265:9
 
 else:
   when ERR_LIB_CONF is static:
     const ERR_R_CONF_LIB* = ERR_LIB_CONF
-      ## Generated based on boringssl/include/openssl/err.h:261:9
+      ## Generated based on boringssl/include/openssl/err.h:265:9
   else:
     let ERR_R_CONF_LIB* = ERR_LIB_CONF
-      ## Generated based on boringssl/include/openssl/err.h:261:9
+      ## Generated based on boringssl/include/openssl/err.h:265:9
 when ERR_LIB_CRYPTO is typedesc:
   type ERR_R_CRYPTO_LIB* = ERR_LIB_CRYPTO
-    ## Generated based on boringssl/include/openssl/err.h:262:9
+    ## Generated based on boringssl/include/openssl/err.h:266:9
 
 else:
   when ERR_LIB_CRYPTO is static:
     const ERR_R_CRYPTO_LIB* = ERR_LIB_CRYPTO
-      ## Generated based on boringssl/include/openssl/err.h:262:9
+      ## Generated based on boringssl/include/openssl/err.h:266:9
   else:
     let ERR_R_CRYPTO_LIB* = ERR_LIB_CRYPTO
-      ## Generated based on boringssl/include/openssl/err.h:262:9
+      ## Generated based on boringssl/include/openssl/err.h:266:9
 when ERR_LIB_EC is typedesc:
   type ERR_R_EC_LIB* = ERR_LIB_EC
-    ## Generated based on boringssl/include/openssl/err.h:263:9
+    ## Generated based on boringssl/include/openssl/err.h:267:9
 
 else:
   when ERR_LIB_EC is static:
     const ERR_R_EC_LIB* = ERR_LIB_EC
-      ## Generated based on boringssl/include/openssl/err.h:263:9
+      ## Generated based on boringssl/include/openssl/err.h:267:9
   else:
     let ERR_R_EC_LIB* = ERR_LIB_EC
-      ## Generated based on boringssl/include/openssl/err.h:263:9
+      ## Generated based on boringssl/include/openssl/err.h:267:9
 when ERR_LIB_SSL is typedesc:
   type ERR_R_SSL_LIB* = ERR_LIB_SSL
-    ## Generated based on boringssl/include/openssl/err.h:264:9
+    ## Generated based on boringssl/include/openssl/err.h:268:9
 
 else:
   when ERR_LIB_SSL is static:
     const ERR_R_SSL_LIB* = ERR_LIB_SSL
-      ## Generated based on boringssl/include/openssl/err.h:264:9
+      ## Generated based on boringssl/include/openssl/err.h:268:9
   else:
     let ERR_R_SSL_LIB* = ERR_LIB_SSL
-      ## Generated based on boringssl/include/openssl/err.h:264:9
+      ## Generated based on boringssl/include/openssl/err.h:268:9
 when ERR_LIB_BIO is typedesc:
   type ERR_R_BIO_LIB* = ERR_LIB_BIO
-    ## Generated based on boringssl/include/openssl/err.h:265:9
+    ## Generated based on boringssl/include/openssl/err.h:269:9
 
 else:
   when ERR_LIB_BIO is static:
     const ERR_R_BIO_LIB* = ERR_LIB_BIO
-      ## Generated based on boringssl/include/openssl/err.h:265:9
+      ## Generated based on boringssl/include/openssl/err.h:269:9
   else:
     let ERR_R_BIO_LIB* = ERR_LIB_BIO
-      ## Generated based on boringssl/include/openssl/err.h:265:9
+      ## Generated based on boringssl/include/openssl/err.h:269:9
 when ERR_LIB_PKCS7 is typedesc:
   type ERR_R_PKCS7_LIB* = ERR_LIB_PKCS7
-    ## Generated based on boringssl/include/openssl/err.h:266:9
+    ## Generated based on boringssl/include/openssl/err.h:270:9
 
 else:
   when ERR_LIB_PKCS7 is static:
     const ERR_R_PKCS7_LIB* = ERR_LIB_PKCS7
-      ## Generated based on boringssl/include/openssl/err.h:266:9
+      ## Generated based on boringssl/include/openssl/err.h:270:9
   else:
     let ERR_R_PKCS7_LIB* = ERR_LIB_PKCS7
-      ## Generated based on boringssl/include/openssl/err.h:266:9
+      ## Generated based on boringssl/include/openssl/err.h:270:9
 when ERR_LIB_PKCS8 is typedesc:
   type ERR_R_PKCS8_LIB* = ERR_LIB_PKCS8
-    ## Generated based on boringssl/include/openssl/err.h:267:9
+    ## Generated based on boringssl/include/openssl/err.h:271:9
 
 else:
   when ERR_LIB_PKCS8 is static:
     const ERR_R_PKCS8_LIB* = ERR_LIB_PKCS8
-      ## Generated based on boringssl/include/openssl/err.h:267:9
+      ## Generated based on boringssl/include/openssl/err.h:271:9
   else:
     let ERR_R_PKCS8_LIB* = ERR_LIB_PKCS8
-      ## Generated based on boringssl/include/openssl/err.h:267:9
+      ## Generated based on boringssl/include/openssl/err.h:271:9
 when ERR_LIB_X509V3 is typedesc:
   type ERR_R_X509V3_LIB* = ERR_LIB_X509V3
-    ## Generated based on boringssl/include/openssl/err.h:268:9
+    ## Generated based on boringssl/include/openssl/err.h:272:9
 
 else:
   when ERR_LIB_X509V3 is static:
     const ERR_R_X509V3_LIB* = ERR_LIB_X509V3
-      ## Generated based on boringssl/include/openssl/err.h:268:9
+      ## Generated based on boringssl/include/openssl/err.h:272:9
   else:
     let ERR_R_X509V3_LIB* = ERR_LIB_X509V3
-      ## Generated based on boringssl/include/openssl/err.h:268:9
+      ## Generated based on boringssl/include/openssl/err.h:272:9
 when ERR_LIB_RAND is typedesc:
   type ERR_R_RAND_LIB* = ERR_LIB_RAND
-    ## Generated based on boringssl/include/openssl/err.h:269:9
+    ## Generated based on boringssl/include/openssl/err.h:273:9
 
 else:
   when ERR_LIB_RAND is static:
     const ERR_R_RAND_LIB* = ERR_LIB_RAND
-      ## Generated based on boringssl/include/openssl/err.h:269:9
+      ## Generated based on boringssl/include/openssl/err.h:273:9
   else:
     let ERR_R_RAND_LIB* = ERR_LIB_RAND
-      ## Generated based on boringssl/include/openssl/err.h:269:9
+      ## Generated based on boringssl/include/openssl/err.h:273:9
 when ERR_LIB_DSO is typedesc:
   type ERR_R_DSO_LIB* = ERR_LIB_DSO
-    ## Generated based on boringssl/include/openssl/err.h:270:9
+    ## Generated based on boringssl/include/openssl/err.h:274:9
 
 else:
   when ERR_LIB_DSO is static:
     const ERR_R_DSO_LIB* = ERR_LIB_DSO
-      ## Generated based on boringssl/include/openssl/err.h:270:9
+      ## Generated based on boringssl/include/openssl/err.h:274:9
   else:
     let ERR_R_DSO_LIB* = ERR_LIB_DSO
-      ## Generated based on boringssl/include/openssl/err.h:270:9
+      ## Generated based on boringssl/include/openssl/err.h:274:9
 when ERR_LIB_ENGINE is typedesc:
   type ERR_R_ENGINE_LIB* = ERR_LIB_ENGINE
-    ## Generated based on boringssl/include/openssl/err.h:271:9
+    ## Generated based on boringssl/include/openssl/err.h:275:9
 
 else:
   when ERR_LIB_ENGINE is static:
     const ERR_R_ENGINE_LIB* = ERR_LIB_ENGINE
-      ## Generated based on boringssl/include/openssl/err.h:271:9
+      ## Generated based on boringssl/include/openssl/err.h:275:9
   else:
     let ERR_R_ENGINE_LIB* = ERR_LIB_ENGINE
-      ## Generated based on boringssl/include/openssl/err.h:271:9
+      ## Generated based on boringssl/include/openssl/err.h:275:9
 when ERR_LIB_OCSP is typedesc:
   type ERR_R_OCSP_LIB* = ERR_LIB_OCSP
-    ## Generated based on boringssl/include/openssl/err.h:272:9
+    ## Generated based on boringssl/include/openssl/err.h:276:9
 
 else:
   when ERR_LIB_OCSP is static:
     const ERR_R_OCSP_LIB* = ERR_LIB_OCSP
-      ## Generated based on boringssl/include/openssl/err.h:272:9
+      ## Generated based on boringssl/include/openssl/err.h:276:9
   else:
     let ERR_R_OCSP_LIB* = ERR_LIB_OCSP
-      ## Generated based on boringssl/include/openssl/err.h:272:9
+      ## Generated based on boringssl/include/openssl/err.h:276:9
 when ERR_LIB_UI is typedesc:
   type ERR_R_UI_LIB* = ERR_LIB_UI
-    ## Generated based on boringssl/include/openssl/err.h:273:9
+    ## Generated based on boringssl/include/openssl/err.h:277:9
 
 else:
   when ERR_LIB_UI is static:
     const ERR_R_UI_LIB* = ERR_LIB_UI
-      ## Generated based on boringssl/include/openssl/err.h:273:9
+      ## Generated based on boringssl/include/openssl/err.h:277:9
   else:
     let ERR_R_UI_LIB* = ERR_LIB_UI
-      ## Generated based on boringssl/include/openssl/err.h:273:9
+      ## Generated based on boringssl/include/openssl/err.h:277:9
 when ERR_LIB_COMP is typedesc:
   type ERR_R_COMP_LIB* = ERR_LIB_COMP
-    ## Generated based on boringssl/include/openssl/err.h:274:9
+    ## Generated based on boringssl/include/openssl/err.h:278:9
 
 else:
   when ERR_LIB_COMP is static:
     const ERR_R_COMP_LIB* = ERR_LIB_COMP
-      ## Generated based on boringssl/include/openssl/err.h:274:9
+      ## Generated based on boringssl/include/openssl/err.h:278:9
   else:
     let ERR_R_COMP_LIB* = ERR_LIB_COMP
-      ## Generated based on boringssl/include/openssl/err.h:274:9
+      ## Generated based on boringssl/include/openssl/err.h:278:9
 when ERR_LIB_ECDSA is typedesc:
   type ERR_R_ECDSA_LIB* = ERR_LIB_ECDSA
-    ## Generated based on boringssl/include/openssl/err.h:275:9
+    ## Generated based on boringssl/include/openssl/err.h:279:9
 
 else:
   when ERR_LIB_ECDSA is static:
     const ERR_R_ECDSA_LIB* = ERR_LIB_ECDSA
-      ## Generated based on boringssl/include/openssl/err.h:275:9
+      ## Generated based on boringssl/include/openssl/err.h:279:9
   else:
     let ERR_R_ECDSA_LIB* = ERR_LIB_ECDSA
-      ## Generated based on boringssl/include/openssl/err.h:275:9
+      ## Generated based on boringssl/include/openssl/err.h:279:9
 when ERR_LIB_ECDH is typedesc:
   type ERR_R_ECDH_LIB* = ERR_LIB_ECDH
-    ## Generated based on boringssl/include/openssl/err.h:276:9
+    ## Generated based on boringssl/include/openssl/err.h:280:9
 
 else:
   when ERR_LIB_ECDH is static:
     const ERR_R_ECDH_LIB* = ERR_LIB_ECDH
-      ## Generated based on boringssl/include/openssl/err.h:276:9
+      ## Generated based on boringssl/include/openssl/err.h:280:9
   else:
     let ERR_R_ECDH_LIB* = ERR_LIB_ECDH
-      ## Generated based on boringssl/include/openssl/err.h:276:9
+      ## Generated based on boringssl/include/openssl/err.h:280:9
 when ERR_LIB_STORE is typedesc:
   type ERR_R_STORE_LIB* = ERR_LIB_STORE
-    ## Generated based on boringssl/include/openssl/err.h:277:9
+    ## Generated based on boringssl/include/openssl/err.h:281:9
 
 else:
   when ERR_LIB_STORE is static:
     const ERR_R_STORE_LIB* = ERR_LIB_STORE
-      ## Generated based on boringssl/include/openssl/err.h:277:9
+      ## Generated based on boringssl/include/openssl/err.h:281:9
   else:
     let ERR_R_STORE_LIB* = ERR_LIB_STORE
-      ## Generated based on boringssl/include/openssl/err.h:277:9
+      ## Generated based on boringssl/include/openssl/err.h:281:9
 when ERR_LIB_FIPS is typedesc:
   type ERR_R_FIPS_LIB* = ERR_LIB_FIPS
-    ## Generated based on boringssl/include/openssl/err.h:278:9
+    ## Generated based on boringssl/include/openssl/err.h:282:9
 
 else:
   when ERR_LIB_FIPS is static:
     const ERR_R_FIPS_LIB* = ERR_LIB_FIPS
-      ## Generated based on boringssl/include/openssl/err.h:278:9
+      ## Generated based on boringssl/include/openssl/err.h:282:9
   else:
     let ERR_R_FIPS_LIB* = ERR_LIB_FIPS
-      ## Generated based on boringssl/include/openssl/err.h:278:9
+      ## Generated based on boringssl/include/openssl/err.h:282:9
 when ERR_LIB_CMS is typedesc:
   type ERR_R_CMS_LIB* = ERR_LIB_CMS
-    ## Generated based on boringssl/include/openssl/err.h:279:9
+    ## Generated based on boringssl/include/openssl/err.h:283:9
 
 else:
   when ERR_LIB_CMS is static:
     const ERR_R_CMS_LIB* = ERR_LIB_CMS
-      ## Generated based on boringssl/include/openssl/err.h:279:9
+      ## Generated based on boringssl/include/openssl/err.h:283:9
   else:
     let ERR_R_CMS_LIB* = ERR_LIB_CMS
-      ## Generated based on boringssl/include/openssl/err.h:279:9
+      ## Generated based on boringssl/include/openssl/err.h:283:9
 when ERR_LIB_TS is typedesc:
   type ERR_R_TS_LIB* = ERR_LIB_TS
-    ## Generated based on boringssl/include/openssl/err.h:280:9
+    ## Generated based on boringssl/include/openssl/err.h:284:9
 
 else:
   when ERR_LIB_TS is static:
     const ERR_R_TS_LIB* = ERR_LIB_TS
-      ## Generated based on boringssl/include/openssl/err.h:280:9
+      ## Generated based on boringssl/include/openssl/err.h:284:9
   else:
     let ERR_R_TS_LIB* = ERR_LIB_TS
-      ## Generated based on boringssl/include/openssl/err.h:280:9
+      ## Generated based on boringssl/include/openssl/err.h:284:9
 when ERR_LIB_HMAC is typedesc:
   type ERR_R_HMAC_LIB* = ERR_LIB_HMAC
-    ## Generated based on boringssl/include/openssl/err.h:281:9
+    ## Generated based on boringssl/include/openssl/err.h:285:9
 
 else:
   when ERR_LIB_HMAC is static:
     const ERR_R_HMAC_LIB* = ERR_LIB_HMAC
-      ## Generated based on boringssl/include/openssl/err.h:281:9
+      ## Generated based on boringssl/include/openssl/err.h:285:9
   else:
     let ERR_R_HMAC_LIB* = ERR_LIB_HMAC
-      ## Generated based on boringssl/include/openssl/err.h:281:9
+      ## Generated based on boringssl/include/openssl/err.h:285:9
 when ERR_LIB_JPAKE is typedesc:
   type ERR_R_JPAKE_LIB* = ERR_LIB_JPAKE
-    ## Generated based on boringssl/include/openssl/err.h:282:9
+    ## Generated based on boringssl/include/openssl/err.h:286:9
 
 else:
   when ERR_LIB_JPAKE is static:
     const ERR_R_JPAKE_LIB* = ERR_LIB_JPAKE
-      ## Generated based on boringssl/include/openssl/err.h:282:9
+      ## Generated based on boringssl/include/openssl/err.h:286:9
   else:
     let ERR_R_JPAKE_LIB* = ERR_LIB_JPAKE
-      ## Generated based on boringssl/include/openssl/err.h:282:9
+      ## Generated based on boringssl/include/openssl/err.h:286:9
 when ERR_LIB_USER is typedesc:
   type ERR_R_USER_LIB* = ERR_LIB_USER
-    ## Generated based on boringssl/include/openssl/err.h:283:9
+    ## Generated based on boringssl/include/openssl/err.h:287:9
 
 else:
   when ERR_LIB_USER is static:
     const ERR_R_USER_LIB* = ERR_LIB_USER
-      ## Generated based on boringssl/include/openssl/err.h:283:9
+      ## Generated based on boringssl/include/openssl/err.h:287:9
   else:
     let ERR_R_USER_LIB* = ERR_LIB_USER
-      ## Generated based on boringssl/include/openssl/err.h:283:9
+      ## Generated based on boringssl/include/openssl/err.h:287:9
 when ERR_LIB_DIGEST is typedesc:
   type ERR_R_DIGEST_LIB* = ERR_LIB_DIGEST
-    ## Generated based on boringssl/include/openssl/err.h:284:9
+    ## Generated based on boringssl/include/openssl/err.h:288:9
 
 else:
   when ERR_LIB_DIGEST is static:
     const ERR_R_DIGEST_LIB* = ERR_LIB_DIGEST
-      ## Generated based on boringssl/include/openssl/err.h:284:9
+      ## Generated based on boringssl/include/openssl/err.h:288:9
   else:
     let ERR_R_DIGEST_LIB* = ERR_LIB_DIGEST
-      ## Generated based on boringssl/include/openssl/err.h:284:9
+      ## Generated based on boringssl/include/openssl/err.h:288:9
 when ERR_LIB_CIPHER is typedesc:
   type ERR_R_CIPHER_LIB* = ERR_LIB_CIPHER
-    ## Generated based on boringssl/include/openssl/err.h:285:9
+    ## Generated based on boringssl/include/openssl/err.h:289:9
 
 else:
   when ERR_LIB_CIPHER is static:
     const ERR_R_CIPHER_LIB* = ERR_LIB_CIPHER
-      ## Generated based on boringssl/include/openssl/err.h:285:9
+      ## Generated based on boringssl/include/openssl/err.h:289:9
   else:
     let ERR_R_CIPHER_LIB* = ERR_LIB_CIPHER
-      ## Generated based on boringssl/include/openssl/err.h:285:9
+      ## Generated based on boringssl/include/openssl/err.h:289:9
 when ERR_LIB_HKDF is typedesc:
   type ERR_R_HKDF_LIB* = ERR_LIB_HKDF
-    ## Generated based on boringssl/include/openssl/err.h:286:9
+    ## Generated based on boringssl/include/openssl/err.h:290:9
 
 else:
   when ERR_LIB_HKDF is static:
     const ERR_R_HKDF_LIB* = ERR_LIB_HKDF
-      ## Generated based on boringssl/include/openssl/err.h:286:9
+      ## Generated based on boringssl/include/openssl/err.h:290:9
   else:
     let ERR_R_HKDF_LIB* = ERR_LIB_HKDF
-      ## Generated based on boringssl/include/openssl/err.h:286:9
+      ## Generated based on boringssl/include/openssl/err.h:290:9
 when ERR_LIB_TRUST_TOKEN is typedesc:
   type ERR_R_TRUST_TOKEN_LIB* = ERR_LIB_TRUST_TOKEN
-    ## Generated based on boringssl/include/openssl/err.h:287:9
+    ## Generated based on boringssl/include/openssl/err.h:291:9
 
 else:
   when ERR_LIB_TRUST_TOKEN is static:
     const ERR_R_TRUST_TOKEN_LIB* = ERR_LIB_TRUST_TOKEN
-      ## Generated based on boringssl/include/openssl/err.h:287:9
+      ## Generated based on boringssl/include/openssl/err.h:291:9
   else:
     let ERR_R_TRUST_TOKEN_LIB* = ERR_LIB_TRUST_TOKEN
-      ## Generated based on boringssl/include/openssl/err.h:287:9
+      ## Generated based on boringssl/include/openssl/err.h:291:9
 when 64 is static:
-  const ERR_R_FATAL* = 64 ## Generated based on boringssl/include/openssl/err.h:290:9
+  const ERR_R_FATAL* = 64 ## Generated based on boringssl/include/openssl/err.h:294:9
 else:
-  let ERR_R_FATAL* = 64 ## Generated based on boringssl/include/openssl/err.h:290:9
+  let ERR_R_FATAL* = 64 ## Generated based on boringssl/include/openssl/err.h:294:9
 when 120 is static:
   const ERR_ERROR_STRING_BUF_LEN* = 120
-    ## Generated based on boringssl/include/openssl/err.h:341:9
+    ## Generated based on boringssl/include/openssl/err.h:345:9
 else:
   let ERR_ERROR_STRING_BUF_LEN* = 120
-    ## Generated based on boringssl/include/openssl/err.h:341:9
+    ## Generated based on boringssl/include/openssl/err.h:345:9
 when ERR_FLAG_STRING is typedesc:
   type ERR_TXT_STRING* = ERR_FLAG_STRING
-    ## Generated based on boringssl/include/openssl/err.h:351:9
+    ## Generated based on boringssl/include/openssl/err.h:355:9
 
 else:
   when ERR_FLAG_STRING is static:
     const ERR_TXT_STRING* = ERR_FLAG_STRING
-      ## Generated based on boringssl/include/openssl/err.h:351:9
+      ## Generated based on boringssl/include/openssl/err.h:355:9
   else:
     let ERR_TXT_STRING* = ERR_FLAG_STRING
-      ## Generated based on boringssl/include/openssl/err.h:351:9
+      ## Generated based on boringssl/include/openssl/err.h:355:9
 when ERR_FLAG_MALLOCED is typedesc:
   type ERR_TXT_MALLOCED* = ERR_FLAG_MALLOCED
-    ## Generated based on boringssl/include/openssl/err.h:352:9
+    ## Generated based on boringssl/include/openssl/err.h:356:9
 
 else:
   when ERR_FLAG_MALLOCED is static:
     const ERR_TXT_MALLOCED* = ERR_FLAG_MALLOCED
-      ## Generated based on boringssl/include/openssl/err.h:352:9
+      ## Generated based on boringssl/include/openssl/err.h:356:9
   else:
     let ERR_TXT_MALLOCED* = ERR_FLAG_MALLOCED
-      ## Generated based on boringssl/include/openssl/err.h:352:9
+      ## Generated based on boringssl/include/openssl/err.h:356:9
 when 16 is static:
-  const ERR_NUM_ERRORS* = 16 ## Generated based on boringssl/include/openssl/err.h:399:9
+  const ERR_NUM_ERRORS* = 16 ## Generated based on boringssl/include/openssl/err.h:403:9
 else:
-  let ERR_NUM_ERRORS* = 16 ## Generated based on boringssl/include/openssl/err.h:399:9
+  let ERR_NUM_ERRORS* = 16 ## Generated based on boringssl/include/openssl/err.h:403:9
 when 2 is static:
   const BIO_RR_CONNECT* = 2 ## Generated based on boringssl/include/openssl/bio.h:185:9
 else:
@@ -2605,419 +2609,419 @@ else:
   let BIO_CTRL_SET_FILENAME* = 30
     ## Generated based on boringssl/include/openssl/bio.h:838:9
 when 1 is static:
-  const BIO_FLAGS_READ* = 1 ## Generated based on boringssl/include/openssl/bio.h:934:9
+  const BIO_FLAGS_READ* = 1 ## Generated based on boringssl/include/openssl/bio.h:935:9
 else:
-  let BIO_FLAGS_READ* = 1 ## Generated based on boringssl/include/openssl/bio.h:934:9
+  let BIO_FLAGS_READ* = 1 ## Generated based on boringssl/include/openssl/bio.h:935:9
 when 2 is static:
-  const BIO_FLAGS_WRITE* = 2 ## Generated based on boringssl/include/openssl/bio.h:935:9
+  const BIO_FLAGS_WRITE* = 2 ## Generated based on boringssl/include/openssl/bio.h:936:9
 else:
-  let BIO_FLAGS_WRITE* = 2 ## Generated based on boringssl/include/openssl/bio.h:935:9
+  let BIO_FLAGS_WRITE* = 2 ## Generated based on boringssl/include/openssl/bio.h:936:9
 when 4 is static:
   const BIO_FLAGS_IO_SPECIAL* = 4
-    ## Generated based on boringssl/include/openssl/bio.h:936:9
+    ## Generated based on boringssl/include/openssl/bio.h:937:9
 else:
   let BIO_FLAGS_IO_SPECIAL* = 4
-    ## Generated based on boringssl/include/openssl/bio.h:936:9
+    ## Generated based on boringssl/include/openssl/bio.h:937:9
 when 8 is static:
   const BIO_FLAGS_SHOULD_RETRY* = 8
-    ## Generated based on boringssl/include/openssl/bio.h:938:9
+    ## Generated based on boringssl/include/openssl/bio.h:939:9
 else:
   let BIO_FLAGS_SHOULD_RETRY* = 8
-    ## Generated based on boringssl/include/openssl/bio.h:938:9
+    ## Generated based on boringssl/include/openssl/bio.h:939:9
 when 256 is static:
   const BIO_FLAGS_BASE64_NO_NL* = 256
-    ## Generated based on boringssl/include/openssl/bio.h:939:9
+    ## Generated based on boringssl/include/openssl/bio.h:940:9
 else:
   let BIO_FLAGS_BASE64_NO_NL* = 256
-    ## Generated based on boringssl/include/openssl/bio.h:939:9
+    ## Generated based on boringssl/include/openssl/bio.h:940:9
 when 512 is static:
   const BIO_FLAGS_MEM_RDONLY* = 512
-    ## Generated based on boringssl/include/openssl/bio.h:942:9
+    ## Generated based on boringssl/include/openssl/bio.h:943:9
 else:
   let BIO_FLAGS_MEM_RDONLY* = 512
-    ## Generated based on boringssl/include/openssl/bio.h:942:9
+    ## Generated based on boringssl/include/openssl/bio.h:943:9
 when 256 is static:
   const BIO_TYPE_DESCRIPTOR* = 256
-    ## Generated based on boringssl/include/openssl/bio.h:946:9
-else:
-  let BIO_TYPE_DESCRIPTOR* = 256
-    ## Generated based on boringssl/include/openssl/bio.h:946:9
-when 512 is static:
-  const BIO_TYPE_FILTER* = 512
     ## Generated based on boringssl/include/openssl/bio.h:947:9
 else:
-  let BIO_TYPE_FILTER* = 512 ## Generated based on boringssl/include/openssl/bio.h:947:9
+  let BIO_TYPE_DESCRIPTOR* = 256
+    ## Generated based on boringssl/include/openssl/bio.h:947:9
+when 512 is static:
+  const BIO_TYPE_FILTER* = 512
+    ## Generated based on boringssl/include/openssl/bio.h:948:9
+else:
+  let BIO_TYPE_FILTER* = 512 ## Generated based on boringssl/include/openssl/bio.h:948:9
 when 1024 is static:
   const BIO_TYPE_SOURCE_SINK* = 1024
-    ## Generated based on boringssl/include/openssl/bio.h:948:9
+    ## Generated based on boringssl/include/openssl/bio.h:949:9
 else:
   let BIO_TYPE_SOURCE_SINK* = 1024
-    ## Generated based on boringssl/include/openssl/bio.h:948:9
+    ## Generated based on boringssl/include/openssl/bio.h:949:9
 when 0 is static:
-  const BIO_TYPE_NONE* = 0 ## Generated based on boringssl/include/openssl/bio.h:951:9
+  const BIO_TYPE_NONE* = 0 ## Generated based on boringssl/include/openssl/bio.h:952:9
 else:
-  let BIO_TYPE_NONE* = 0 ## Generated based on boringssl/include/openssl/bio.h:951:9
+  let BIO_TYPE_NONE* = 0 ## Generated based on boringssl/include/openssl/bio.h:952:9
 when 128 is static:
-  const BIO_TYPE_START* = 128 ## Generated based on boringssl/include/openssl/bio.h:977:9
+  const BIO_TYPE_START* = 128 ## Generated based on boringssl/include/openssl/bio.h:978:9
 else:
-  let BIO_TYPE_START* = 128 ## Generated based on boringssl/include/openssl/bio.h:977:9
+  let BIO_TYPE_START* = 128 ## Generated based on boringssl/include/openssl/bio.h:978:9
 when 100 is static:
   const BIO_C_SET_CONNECT* = 100
-    ## Generated based on boringssl/include/openssl/bio.h:979:9
+    ## Generated based on boringssl/include/openssl/bio.h:980:9
 else:
   let BIO_C_SET_CONNECT* = 100
-    ## Generated based on boringssl/include/openssl/bio.h:979:9
+    ## Generated based on boringssl/include/openssl/bio.h:980:9
 when 101 is static:
   const BIO_C_DO_STATE_MACHINE* = 101
-    ## Generated based on boringssl/include/openssl/bio.h:980:9
+    ## Generated based on boringssl/include/openssl/bio.h:981:9
 else:
   let BIO_C_DO_STATE_MACHINE* = 101
-    ## Generated based on boringssl/include/openssl/bio.h:980:9
+    ## Generated based on boringssl/include/openssl/bio.h:981:9
 when 102 is static:
-  const BIO_C_SET_NBIO* = 102 ## Generated based on boringssl/include/openssl/bio.h:981:9
+  const BIO_C_SET_NBIO* = 102 ## Generated based on boringssl/include/openssl/bio.h:982:9
 else:
-  let BIO_C_SET_NBIO* = 102 ## Generated based on boringssl/include/openssl/bio.h:981:9
+  let BIO_C_SET_NBIO* = 102 ## Generated based on boringssl/include/openssl/bio.h:982:9
 when 103 is static:
   const BIO_C_SET_PROXY_PARAM* = 103
-    ## Generated based on boringssl/include/openssl/bio.h:982:9
+    ## Generated based on boringssl/include/openssl/bio.h:983:9
 else:
   let BIO_C_SET_PROXY_PARAM* = 103
-    ## Generated based on boringssl/include/openssl/bio.h:982:9
+    ## Generated based on boringssl/include/openssl/bio.h:983:9
 when 104 is static:
-  const BIO_C_SET_FD* = 104 ## Generated based on boringssl/include/openssl/bio.h:983:9
+  const BIO_C_SET_FD* = 104 ## Generated based on boringssl/include/openssl/bio.h:984:9
 else:
-  let BIO_C_SET_FD* = 104 ## Generated based on boringssl/include/openssl/bio.h:983:9
+  let BIO_C_SET_FD* = 104 ## Generated based on boringssl/include/openssl/bio.h:984:9
 when 105 is static:
-  const BIO_C_GET_FD* = 105 ## Generated based on boringssl/include/openssl/bio.h:984:9
+  const BIO_C_GET_FD* = 105 ## Generated based on boringssl/include/openssl/bio.h:985:9
 else:
-  let BIO_C_GET_FD* = 105 ## Generated based on boringssl/include/openssl/bio.h:984:9
+  let BIO_C_GET_FD* = 105 ## Generated based on boringssl/include/openssl/bio.h:985:9
 when 106 is static:
   const BIO_C_SET_FILE_PTR* = 106
-    ## Generated based on boringssl/include/openssl/bio.h:985:9
+    ## Generated based on boringssl/include/openssl/bio.h:986:9
 else:
   let BIO_C_SET_FILE_PTR* = 106
-    ## Generated based on boringssl/include/openssl/bio.h:985:9
+    ## Generated based on boringssl/include/openssl/bio.h:986:9
 when 107 is static:
   const BIO_C_GET_FILE_PTR* = 107
-    ## Generated based on boringssl/include/openssl/bio.h:986:9
+    ## Generated based on boringssl/include/openssl/bio.h:987:9
 else:
   let BIO_C_GET_FILE_PTR* = 107
-    ## Generated based on boringssl/include/openssl/bio.h:986:9
+    ## Generated based on boringssl/include/openssl/bio.h:987:9
 when 108 is static:
   const BIO_C_SET_FILENAME* = 108
-    ## Generated based on boringssl/include/openssl/bio.h:987:9
+    ## Generated based on boringssl/include/openssl/bio.h:988:9
 else:
   let BIO_C_SET_FILENAME* = 108
-    ## Generated based on boringssl/include/openssl/bio.h:987:9
+    ## Generated based on boringssl/include/openssl/bio.h:988:9
 when 109 is static:
-  const BIO_C_SET_SSL* = 109 ## Generated based on boringssl/include/openssl/bio.h:988:9
+  const BIO_C_SET_SSL* = 109 ## Generated based on boringssl/include/openssl/bio.h:989:9
 else:
-  let BIO_C_SET_SSL* = 109 ## Generated based on boringssl/include/openssl/bio.h:988:9
+  let BIO_C_SET_SSL* = 109 ## Generated based on boringssl/include/openssl/bio.h:989:9
 when 111 is static:
-  const BIO_C_SET_MD* = 111 ## Generated based on boringssl/include/openssl/bio.h:989:9
+  const BIO_C_SET_MD* = 111 ## Generated based on boringssl/include/openssl/bio.h:990:9
 else:
-  let BIO_C_SET_MD* = 111 ## Generated based on boringssl/include/openssl/bio.h:989:9
+  let BIO_C_SET_MD* = 111 ## Generated based on boringssl/include/openssl/bio.h:990:9
 when 112 is static:
-  const BIO_C_GET_MD* = 112 ## Generated based on boringssl/include/openssl/bio.h:990:9
+  const BIO_C_GET_MD* = 112 ## Generated based on boringssl/include/openssl/bio.h:991:9
 else:
-  let BIO_C_GET_MD* = 112 ## Generated based on boringssl/include/openssl/bio.h:990:9
+  let BIO_C_GET_MD* = 112 ## Generated based on boringssl/include/openssl/bio.h:991:9
 when 113 is static:
   const BIO_C_GET_CIPHER_STATUS* = 113
-    ## Generated based on boringssl/include/openssl/bio.h:991:9
+    ## Generated based on boringssl/include/openssl/bio.h:992:9
 else:
   let BIO_C_GET_CIPHER_STATUS* = 113
-    ## Generated based on boringssl/include/openssl/bio.h:991:9
+    ## Generated based on boringssl/include/openssl/bio.h:992:9
 when 114 is static:
   const BIO_C_SET_BUF_MEM* = 114
-    ## Generated based on boringssl/include/openssl/bio.h:992:9
+    ## Generated based on boringssl/include/openssl/bio.h:993:9
 else:
   let BIO_C_SET_BUF_MEM* = 114
-    ## Generated based on boringssl/include/openssl/bio.h:992:9
+    ## Generated based on boringssl/include/openssl/bio.h:993:9
 when 115 is static:
   const BIO_C_GET_BUF_MEM_PTR* = 115
-    ## Generated based on boringssl/include/openssl/bio.h:993:9
+    ## Generated based on boringssl/include/openssl/bio.h:994:9
 else:
   let BIO_C_GET_BUF_MEM_PTR* = 115
-    ## Generated based on boringssl/include/openssl/bio.h:993:9
+    ## Generated based on boringssl/include/openssl/bio.h:994:9
 when 116 is static:
   const BIO_C_GET_BUFF_NUM_LINES* = 116
-    ## Generated based on boringssl/include/openssl/bio.h:994:9
+    ## Generated based on boringssl/include/openssl/bio.h:995:9
 else:
   let BIO_C_GET_BUFF_NUM_LINES* = 116
-    ## Generated based on boringssl/include/openssl/bio.h:994:9
+    ## Generated based on boringssl/include/openssl/bio.h:995:9
 when 117 is static:
   const BIO_C_SET_BUFF_SIZE* = 117
-    ## Generated based on boringssl/include/openssl/bio.h:995:9
-else:
-  let BIO_C_SET_BUFF_SIZE* = 117
-    ## Generated based on boringssl/include/openssl/bio.h:995:9
-when 118 is static:
-  const BIO_C_SET_ACCEPT* = 118
     ## Generated based on boringssl/include/openssl/bio.h:996:9
 else:
-  let BIO_C_SET_ACCEPT* = 118 ## Generated based on boringssl/include/openssl/bio.h:996:9
-when 119 is static:
-  const BIO_C_SSL_MODE* = 119 ## Generated based on boringssl/include/openssl/bio.h:997:9
+  let BIO_C_SET_BUFF_SIZE* = 117
+    ## Generated based on boringssl/include/openssl/bio.h:996:9
+when 118 is static:
+  const BIO_C_SET_ACCEPT* = 118
+    ## Generated based on boringssl/include/openssl/bio.h:997:9
 else:
-  let BIO_C_SSL_MODE* = 119 ## Generated based on boringssl/include/openssl/bio.h:997:9
+  let BIO_C_SET_ACCEPT* = 118 ## Generated based on boringssl/include/openssl/bio.h:997:9
+when 119 is static:
+  const BIO_C_SSL_MODE* = 119 ## Generated based on boringssl/include/openssl/bio.h:998:9
+else:
+  let BIO_C_SSL_MODE* = 119 ## Generated based on boringssl/include/openssl/bio.h:998:9
 when 120 is static:
   const BIO_C_GET_MD_CTX* = 120
-    ## Generated based on boringssl/include/openssl/bio.h:998:9
+    ## Generated based on boringssl/include/openssl/bio.h:999:9
 else:
-  let BIO_C_GET_MD_CTX* = 120 ## Generated based on boringssl/include/openssl/bio.h:998:9
+  let BIO_C_GET_MD_CTX* = 120 ## Generated based on boringssl/include/openssl/bio.h:999:9
 when 121 is static:
   const BIO_C_GET_PROXY_PARAM* = 121
-    ## Generated based on boringssl/include/openssl/bio.h:999:9
+    ## Generated based on boringssl/include/openssl/bio.h:1000:9
 else:
   let BIO_C_GET_PROXY_PARAM* = 121
-    ## Generated based on boringssl/include/openssl/bio.h:999:9
+    ## Generated based on boringssl/include/openssl/bio.h:1000:9
 when 122 is static:
   const BIO_C_SET_BUFF_READ_DATA* = 122
-    ## Generated based on boringssl/include/openssl/bio.h:1000:9
+    ## Generated based on boringssl/include/openssl/bio.h:1001:9
 else:
   let BIO_C_SET_BUFF_READ_DATA* = 122
-    ## Generated based on boringssl/include/openssl/bio.h:1000:9
+    ## Generated based on boringssl/include/openssl/bio.h:1001:9
 when 124 is static:
   const BIO_C_GET_ACCEPT* = 124
-    ## Generated based on boringssl/include/openssl/bio.h:1001:9
-else:
-  let BIO_C_GET_ACCEPT* = 124
-    ## Generated based on boringssl/include/openssl/bio.h:1001:9
-when 128 is static:
-  const BIO_C_FILE_SEEK* = 128
     ## Generated based on boringssl/include/openssl/bio.h:1002:9
 else:
-  let BIO_C_FILE_SEEK* = 128 ## Generated based on boringssl/include/openssl/bio.h:1002:9
+  let BIO_C_GET_ACCEPT* = 124
+    ## Generated based on boringssl/include/openssl/bio.h:1002:9
+when 128 is static:
+  const BIO_C_FILE_SEEK* = 128
+    ## Generated based on boringssl/include/openssl/bio.h:1003:9
+else:
+  let BIO_C_FILE_SEEK* = 128 ## Generated based on boringssl/include/openssl/bio.h:1003:9
 when 129 is static:
   const BIO_C_GET_CIPHER_CTX* = 129
-    ## Generated based on boringssl/include/openssl/bio.h:1003:9
+    ## Generated based on boringssl/include/openssl/bio.h:1004:9
 else:
   let BIO_C_GET_CIPHER_CTX* = 129
-    ## Generated based on boringssl/include/openssl/bio.h:1003:9
+    ## Generated based on boringssl/include/openssl/bio.h:1004:9
 when 130 is static:
   const BIO_C_SET_BUF_MEM_EOF_RETURN* = 130
-    ## Generated based on boringssl/include/openssl/bio.h:1004:9
+    ## Generated based on boringssl/include/openssl/bio.h:1005:9
 else:
   let BIO_C_SET_BUF_MEM_EOF_RETURN* = 130
-    ## Generated based on boringssl/include/openssl/bio.h:1004:9
+    ## Generated based on boringssl/include/openssl/bio.h:1005:9
 when 131 is static:
   const BIO_C_SET_BIND_MODE* = 131
-    ## Generated based on boringssl/include/openssl/bio.h:1005:9
+    ## Generated based on boringssl/include/openssl/bio.h:1006:9
 else:
   let BIO_C_SET_BIND_MODE* = 131
-    ## Generated based on boringssl/include/openssl/bio.h:1005:9
+    ## Generated based on boringssl/include/openssl/bio.h:1006:9
 when 132 is static:
   const BIO_C_GET_BIND_MODE* = 132
-    ## Generated based on boringssl/include/openssl/bio.h:1006:9
-else:
-  let BIO_C_GET_BIND_MODE* = 132
-    ## Generated based on boringssl/include/openssl/bio.h:1006:9
-when 133 is static:
-  const BIO_C_FILE_TELL* = 133
     ## Generated based on boringssl/include/openssl/bio.h:1007:9
 else:
-  let BIO_C_FILE_TELL* = 133 ## Generated based on boringssl/include/openssl/bio.h:1007:9
-when 134 is static:
-  const BIO_C_GET_SOCKS* = 134
+  let BIO_C_GET_BIND_MODE* = 132
+    ## Generated based on boringssl/include/openssl/bio.h:1007:9
+when 133 is static:
+  const BIO_C_FILE_TELL* = 133
     ## Generated based on boringssl/include/openssl/bio.h:1008:9
 else:
-  let BIO_C_GET_SOCKS* = 134 ## Generated based on boringssl/include/openssl/bio.h:1008:9
-when 135 is static:
-  const BIO_C_SET_SOCKS* = 135
+  let BIO_C_FILE_TELL* = 133 ## Generated based on boringssl/include/openssl/bio.h:1008:9
+when 134 is static:
+  const BIO_C_GET_SOCKS* = 134
     ## Generated based on boringssl/include/openssl/bio.h:1009:9
 else:
-  let BIO_C_SET_SOCKS* = 135 ## Generated based on boringssl/include/openssl/bio.h:1009:9
+  let BIO_C_GET_SOCKS* = 134 ## Generated based on boringssl/include/openssl/bio.h:1009:9
+when 135 is static:
+  const BIO_C_SET_SOCKS* = 135
+    ## Generated based on boringssl/include/openssl/bio.h:1010:9
+else:
+  let BIO_C_SET_SOCKS* = 135 ## Generated based on boringssl/include/openssl/bio.h:1010:9
 when 136 is static:
   const BIO_C_SET_WRITE_BUF_SIZE* = 136
-    ## Generated based on boringssl/include/openssl/bio.h:1011:9
+    ## Generated based on boringssl/include/openssl/bio.h:1012:9
 else:
   let BIO_C_SET_WRITE_BUF_SIZE* = 136
-    ## Generated based on boringssl/include/openssl/bio.h:1011:9
+    ## Generated based on boringssl/include/openssl/bio.h:1012:9
 when 137 is static:
   const BIO_C_GET_WRITE_BUF_SIZE* = 137
-    ## Generated based on boringssl/include/openssl/bio.h:1012:9
+    ## Generated based on boringssl/include/openssl/bio.h:1013:9
 else:
   let BIO_C_GET_WRITE_BUF_SIZE* = 137
-    ## Generated based on boringssl/include/openssl/bio.h:1012:9
+    ## Generated based on boringssl/include/openssl/bio.h:1013:9
 when 140 is static:
   const BIO_C_GET_WRITE_GUARANTEE* = 140
-    ## Generated based on boringssl/include/openssl/bio.h:1013:9
+    ## Generated based on boringssl/include/openssl/bio.h:1014:9
 else:
   let BIO_C_GET_WRITE_GUARANTEE* = 140
-    ## Generated based on boringssl/include/openssl/bio.h:1013:9
+    ## Generated based on boringssl/include/openssl/bio.h:1014:9
 when 141 is static:
   const BIO_C_GET_READ_REQUEST* = 141
-    ## Generated based on boringssl/include/openssl/bio.h:1014:9
+    ## Generated based on boringssl/include/openssl/bio.h:1015:9
 else:
   let BIO_C_GET_READ_REQUEST* = 141
-    ## Generated based on boringssl/include/openssl/bio.h:1014:9
+    ## Generated based on boringssl/include/openssl/bio.h:1015:9
 when 142 is static:
   const BIO_C_SHUTDOWN_WR* = 142
-    ## Generated based on boringssl/include/openssl/bio.h:1015:9
+    ## Generated based on boringssl/include/openssl/bio.h:1016:9
 else:
   let BIO_C_SHUTDOWN_WR* = 142
-    ## Generated based on boringssl/include/openssl/bio.h:1015:9
+    ## Generated based on boringssl/include/openssl/bio.h:1016:9
 when 143 is static:
-  const BIO_C_NREAD0* = 143 ## Generated based on boringssl/include/openssl/bio.h:1016:9
+  const BIO_C_NREAD0* = 143 ## Generated based on boringssl/include/openssl/bio.h:1017:9
 else:
-  let BIO_C_NREAD0* = 143 ## Generated based on boringssl/include/openssl/bio.h:1016:9
+  let BIO_C_NREAD0* = 143 ## Generated based on boringssl/include/openssl/bio.h:1017:9
 when 144 is static:
-  const BIO_C_NREAD* = 144 ## Generated based on boringssl/include/openssl/bio.h:1017:9
+  const BIO_C_NREAD* = 144 ## Generated based on boringssl/include/openssl/bio.h:1018:9
 else:
-  let BIO_C_NREAD* = 144 ## Generated based on boringssl/include/openssl/bio.h:1017:9
+  let BIO_C_NREAD* = 144 ## Generated based on boringssl/include/openssl/bio.h:1018:9
 when 145 is static:
-  const BIO_C_NWRITE0* = 145 ## Generated based on boringssl/include/openssl/bio.h:1018:9
+  const BIO_C_NWRITE0* = 145 ## Generated based on boringssl/include/openssl/bio.h:1019:9
 else:
-  let BIO_C_NWRITE0* = 145 ## Generated based on boringssl/include/openssl/bio.h:1018:9
+  let BIO_C_NWRITE0* = 145 ## Generated based on boringssl/include/openssl/bio.h:1019:9
 when 146 is static:
-  const BIO_C_NWRITE* = 146 ## Generated based on boringssl/include/openssl/bio.h:1019:9
+  const BIO_C_NWRITE* = 146 ## Generated based on boringssl/include/openssl/bio.h:1020:9
 else:
-  let BIO_C_NWRITE* = 146 ## Generated based on boringssl/include/openssl/bio.h:1019:9
+  let BIO_C_NWRITE* = 146 ## Generated based on boringssl/include/openssl/bio.h:1020:9
 when 147 is static:
   const BIO_C_RESET_READ_REQUEST* = 147
-    ## Generated based on boringssl/include/openssl/bio.h:1020:9
+    ## Generated based on boringssl/include/openssl/bio.h:1021:9
 else:
   let BIO_C_RESET_READ_REQUEST* = 147
-    ## Generated based on boringssl/include/openssl/bio.h:1020:9
+    ## Generated based on boringssl/include/openssl/bio.h:1021:9
 when 148 is static:
   const BIO_C_SET_MD_CTX* = 148
-    ## Generated based on boringssl/include/openssl/bio.h:1021:9
+    ## Generated based on boringssl/include/openssl/bio.h:1022:9
 else:
   let BIO_C_SET_MD_CTX* = 148
-    ## Generated based on boringssl/include/openssl/bio.h:1021:9
+    ## Generated based on boringssl/include/openssl/bio.h:1022:9
 when 149 is static:
   const BIO_C_SET_PREFIX* = 149
-    ## Generated based on boringssl/include/openssl/bio.h:1023:9
+    ## Generated based on boringssl/include/openssl/bio.h:1024:9
 else:
   let BIO_C_SET_PREFIX* = 149
-    ## Generated based on boringssl/include/openssl/bio.h:1023:9
+    ## Generated based on boringssl/include/openssl/bio.h:1024:9
 when 150 is static:
   const BIO_C_GET_PREFIX* = 150
-    ## Generated based on boringssl/include/openssl/bio.h:1024:9
+    ## Generated based on boringssl/include/openssl/bio.h:1025:9
 else:
   let BIO_C_GET_PREFIX* = 150
-    ## Generated based on boringssl/include/openssl/bio.h:1024:9
+    ## Generated based on boringssl/include/openssl/bio.h:1025:9
 when 151 is static:
   const BIO_C_SET_SUFFIX* = 151
-    ## Generated based on boringssl/include/openssl/bio.h:1025:9
+    ## Generated based on boringssl/include/openssl/bio.h:1026:9
 else:
   let BIO_C_SET_SUFFIX* = 151
-    ## Generated based on boringssl/include/openssl/bio.h:1025:9
+    ## Generated based on boringssl/include/openssl/bio.h:1026:9
 when 152 is static:
   const BIO_C_GET_SUFFIX* = 152
-    ## Generated based on boringssl/include/openssl/bio.h:1026:9
+    ## Generated based on boringssl/include/openssl/bio.h:1027:9
 else:
   let BIO_C_GET_SUFFIX* = 152
-    ## Generated based on boringssl/include/openssl/bio.h:1026:9
+    ## Generated based on boringssl/include/openssl/bio.h:1027:9
 when 153 is static:
   const BIO_C_SET_EX_ARG* = 153
-    ## Generated based on boringssl/include/openssl/bio.h:1028:9
+    ## Generated based on boringssl/include/openssl/bio.h:1029:9
 else:
   let BIO_C_SET_EX_ARG* = 153
-    ## Generated based on boringssl/include/openssl/bio.h:1028:9
+    ## Generated based on boringssl/include/openssl/bio.h:1029:9
 when 154 is static:
   const BIO_C_GET_EX_ARG* = 154
-    ## Generated based on boringssl/include/openssl/bio.h:1029:9
+    ## Generated based on boringssl/include/openssl/bio.h:1030:9
 else:
   let BIO_C_GET_EX_ARG* = 154
-    ## Generated based on boringssl/include/openssl/bio.h:1029:9
+    ## Generated based on boringssl/include/openssl/bio.h:1030:9
 when 100 is static:
   const BIO_R_BAD_FOPEN_MODE* = 100
-    ## Generated based on boringssl/include/openssl/bio.h:1049:9
+    ## Generated based on boringssl/include/openssl/bio.h:1050:9
 else:
   let BIO_R_BAD_FOPEN_MODE* = 100
-    ## Generated based on boringssl/include/openssl/bio.h:1049:9
+    ## Generated based on boringssl/include/openssl/bio.h:1050:9
 when 101 is static:
   const BIO_R_BROKEN_PIPE* = 101
-    ## Generated based on boringssl/include/openssl/bio.h:1050:9
+    ## Generated based on boringssl/include/openssl/bio.h:1051:9
 else:
   let BIO_R_BROKEN_PIPE* = 101
-    ## Generated based on boringssl/include/openssl/bio.h:1050:9
+    ## Generated based on boringssl/include/openssl/bio.h:1051:9
 when 102 is static:
   const BIO_R_CONNECT_ERROR* = 102
-    ## Generated based on boringssl/include/openssl/bio.h:1051:9
+    ## Generated based on boringssl/include/openssl/bio.h:1052:9
 else:
   let BIO_R_CONNECT_ERROR* = 102
-    ## Generated based on boringssl/include/openssl/bio.h:1051:9
+    ## Generated based on boringssl/include/openssl/bio.h:1052:9
 when 103 is static:
   const BIO_R_ERROR_SETTING_NBIO* = 103
-    ## Generated based on boringssl/include/openssl/bio.h:1052:9
+    ## Generated based on boringssl/include/openssl/bio.h:1053:9
 else:
   let BIO_R_ERROR_SETTING_NBIO* = 103
-    ## Generated based on boringssl/include/openssl/bio.h:1052:9
+    ## Generated based on boringssl/include/openssl/bio.h:1053:9
 when 104 is static:
   const BIO_R_INVALID_ARGUMENT* = 104
-    ## Generated based on boringssl/include/openssl/bio.h:1053:9
+    ## Generated based on boringssl/include/openssl/bio.h:1054:9
 else:
   let BIO_R_INVALID_ARGUMENT* = 104
-    ## Generated based on boringssl/include/openssl/bio.h:1053:9
+    ## Generated based on boringssl/include/openssl/bio.h:1054:9
 when 105 is static:
-  const BIO_R_IN_USE* = 105 ## Generated based on boringssl/include/openssl/bio.h:1054:9
+  const BIO_R_IN_USE* = 105 ## Generated based on boringssl/include/openssl/bio.h:1055:9
 else:
-  let BIO_R_IN_USE* = 105 ## Generated based on boringssl/include/openssl/bio.h:1054:9
+  let BIO_R_IN_USE* = 105 ## Generated based on boringssl/include/openssl/bio.h:1055:9
 when 106 is static:
   const BIO_R_KEEPALIVE* = 106
-    ## Generated based on boringssl/include/openssl/bio.h:1055:9
+    ## Generated based on boringssl/include/openssl/bio.h:1056:9
 else:
-  let BIO_R_KEEPALIVE* = 106 ## Generated based on boringssl/include/openssl/bio.h:1055:9
+  let BIO_R_KEEPALIVE* = 106 ## Generated based on boringssl/include/openssl/bio.h:1056:9
 when 107 is static:
   const BIO_R_NBIO_CONNECT_ERROR* = 107
-    ## Generated based on boringssl/include/openssl/bio.h:1056:9
+    ## Generated based on boringssl/include/openssl/bio.h:1057:9
 else:
   let BIO_R_NBIO_CONNECT_ERROR* = 107
-    ## Generated based on boringssl/include/openssl/bio.h:1056:9
+    ## Generated based on boringssl/include/openssl/bio.h:1057:9
 when 108 is static:
   const BIO_R_NO_HOSTNAME_SPECIFIED* = 108
-    ## Generated based on boringssl/include/openssl/bio.h:1057:9
+    ## Generated based on boringssl/include/openssl/bio.h:1058:9
 else:
   let BIO_R_NO_HOSTNAME_SPECIFIED* = 108
-    ## Generated based on boringssl/include/openssl/bio.h:1057:9
+    ## Generated based on boringssl/include/openssl/bio.h:1058:9
 when 109 is static:
   const BIO_R_NO_PORT_SPECIFIED* = 109
-    ## Generated based on boringssl/include/openssl/bio.h:1058:9
+    ## Generated based on boringssl/include/openssl/bio.h:1059:9
 else:
   let BIO_R_NO_PORT_SPECIFIED* = 109
-    ## Generated based on boringssl/include/openssl/bio.h:1058:9
+    ## Generated based on boringssl/include/openssl/bio.h:1059:9
 when 110 is static:
   const BIO_R_NO_SUCH_FILE* = 110
-    ## Generated based on boringssl/include/openssl/bio.h:1059:9
+    ## Generated based on boringssl/include/openssl/bio.h:1060:9
 else:
   let BIO_R_NO_SUCH_FILE* = 110
-    ## Generated based on boringssl/include/openssl/bio.h:1059:9
+    ## Generated based on boringssl/include/openssl/bio.h:1060:9
 when 111 is static:
   const BIO_R_NULL_PARAMETER* = 111
-    ## Generated based on boringssl/include/openssl/bio.h:1060:9
+    ## Generated based on boringssl/include/openssl/bio.h:1061:9
 else:
   let BIO_R_NULL_PARAMETER* = 111
-    ## Generated based on boringssl/include/openssl/bio.h:1060:9
+    ## Generated based on boringssl/include/openssl/bio.h:1061:9
 when 112 is static:
-  const BIO_R_SYS_LIB* = 112 ## Generated based on boringssl/include/openssl/bio.h:1061:9
+  const BIO_R_SYS_LIB* = 112 ## Generated based on boringssl/include/openssl/bio.h:1062:9
 else:
-  let BIO_R_SYS_LIB* = 112 ## Generated based on boringssl/include/openssl/bio.h:1061:9
+  let BIO_R_SYS_LIB* = 112 ## Generated based on boringssl/include/openssl/bio.h:1062:9
 when 113 is static:
   const BIO_R_UNABLE_TO_CREATE_SOCKET* = 113
-    ## Generated based on boringssl/include/openssl/bio.h:1062:9
+    ## Generated based on boringssl/include/openssl/bio.h:1063:9
 else:
   let BIO_R_UNABLE_TO_CREATE_SOCKET* = 113
-    ## Generated based on boringssl/include/openssl/bio.h:1062:9
+    ## Generated based on boringssl/include/openssl/bio.h:1063:9
 when 114 is static:
   const BIO_R_UNINITIALIZED* = 114
-    ## Generated based on boringssl/include/openssl/bio.h:1063:9
+    ## Generated based on boringssl/include/openssl/bio.h:1064:9
 else:
   let BIO_R_UNINITIALIZED* = 114
-    ## Generated based on boringssl/include/openssl/bio.h:1063:9
+    ## Generated based on boringssl/include/openssl/bio.h:1064:9
 when 115 is static:
   const BIO_R_UNSUPPORTED_METHOD* = 115
-    ## Generated based on boringssl/include/openssl/bio.h:1064:9
+    ## Generated based on boringssl/include/openssl/bio.h:1065:9
 else:
   let BIO_R_UNSUPPORTED_METHOD* = 115
-    ## Generated based on boringssl/include/openssl/bio.h:1064:9
+    ## Generated based on boringssl/include/openssl/bio.h:1065:9
 when 116 is static:
   const BIO_R_WRITE_TO_READ_ONLY_BIO* = 116
-    ## Generated based on boringssl/include/openssl/bio.h:1065:9
+    ## Generated based on boringssl/include/openssl/bio.h:1066:9
 else:
   let BIO_R_WRITE_TO_READ_ONLY_BIO* = 116
-    ## Generated based on boringssl/include/openssl/bio.h:1065:9
+    ## Generated based on boringssl/include/openssl/bio.h:1066:9
 when 0 is static:
   const EVP_CIPH_STREAM_CIPHER* = 0
     ## Generated based on boringssl/include/openssl/cipher.h:416:9
@@ -3480,57 +3484,57 @@ else:
     ## Generated based on boringssl/include/openssl/cipher.h:817:9
 when 64 is static:
   const EVP_MAX_MD_SIZE* = 64
-    ## Generated based on boringssl/include/openssl/digest.h:153:9
+    ## Generated based on boringssl/include/openssl/digest.h:156:9
 else:
   let EVP_MAX_MD_SIZE* = 64
-    ## Generated based on boringssl/include/openssl/digest.h:153:9
-when 136 is static:
-  const EVP_MAX_MD_BLOCK_SIZE* = 136
-    ## Generated based on boringssl/include/openssl/digest.h:157:9
+    ## Generated based on boringssl/include/openssl/digest.h:156:9
+when 168 is static:
+  const EVP_MAX_MD_BLOCK_SIZE* = 168
+    ## Generated based on boringssl/include/openssl/digest.h:160:9
 else:
-  let EVP_MAX_MD_BLOCK_SIZE* = 136
-    ## Generated based on boringssl/include/openssl/digest.h:157:9
+  let EVP_MAX_MD_BLOCK_SIZE* = 168
+    ## Generated based on boringssl/include/openssl/digest.h:160:9
 when 2 is static:
   const EVP_MD_FLAG_DIGALGID_ABSENT* = 2
-    ## Generated based on boringssl/include/openssl/digest.h:213:9
+    ## Generated based on boringssl/include/openssl/digest.h:216:9
 else:
   let EVP_MD_FLAG_DIGALGID_ABSENT* = 2
-    ## Generated based on boringssl/include/openssl/digest.h:213:9
+    ## Generated based on boringssl/include/openssl/digest.h:216:9
 when 4 is static:
   const EVP_MD_FLAG_XOF* = 4
-    ## Generated based on boringssl/include/openssl/digest.h:218:9
+    ## Generated based on boringssl/include/openssl/digest.h:221:9
 else:
-  let EVP_MD_FLAG_XOF* = 4 ## Generated based on boringssl/include/openssl/digest.h:218:9
+  let EVP_MD_FLAG_XOF* = 4 ## Generated based on boringssl/include/openssl/digest.h:221:9
 when 0 is static:
   const EVP_MD_CTX_FLAG_NON_FIPS_ALLOW* = 0
-    ## Generated based on boringssl/include/openssl/digest.h:356:9
+    ## Generated based on boringssl/include/openssl/digest.h:359:9
 else:
   let EVP_MD_CTX_FLAG_NON_FIPS_ALLOW* = 0
-    ## Generated based on boringssl/include/openssl/digest.h:356:9
+    ## Generated based on boringssl/include/openssl/digest.h:359:9
 when 240 is static:
   const EVP_MAX_MD_DATA_SIZE* = 240
-    ## Generated based on boringssl/include/openssl/digest.h:386:9
+    ## Generated based on boringssl/include/openssl/digest.h:389:9
 else:
   let EVP_MAX_MD_DATA_SIZE* = 240
-    ## Generated based on boringssl/include/openssl/digest.h:386:9
+    ## Generated based on boringssl/include/openssl/digest.h:389:9
 when 100 is static:
   const DIGEST_R_INPUT_NOT_INITIALIZED* = 100
-    ## Generated based on boringssl/include/openssl/digest.h:432:9
+    ## Generated based on boringssl/include/openssl/digest.h:435:9
 else:
   let DIGEST_R_INPUT_NOT_INITIALIZED* = 100
-    ## Generated based on boringssl/include/openssl/digest.h:432:9
+    ## Generated based on boringssl/include/openssl/digest.h:435:9
 when 101 is static:
   const DIGEST_R_DECODE_ERROR* = 101
-    ## Generated based on boringssl/include/openssl/digest.h:433:9
+    ## Generated based on boringssl/include/openssl/digest.h:436:9
 else:
   let DIGEST_R_DECODE_ERROR* = 101
-    ## Generated based on boringssl/include/openssl/digest.h:433:9
+    ## Generated based on boringssl/include/openssl/digest.h:436:9
 when 102 is static:
   const DIGEST_R_UNKNOWN_HASH* = 102
-    ## Generated based on boringssl/include/openssl/digest.h:434:9
+    ## Generated based on boringssl/include/openssl/digest.h:437:9
 else:
   let DIGEST_R_UNKNOWN_HASH* = 102
-    ## Generated based on boringssl/include/openssl/digest.h:434:9
+    ## Generated based on boringssl/include/openssl/digest.h:437:9
 when 0 is static:
   const OPENSSL_EC_EXPLICIT_CURVE* = 0
     ## Generated based on boringssl/include/openssl/ec.h:434:9
@@ -17602,711 +17606,711 @@ else:
   let STABLE_NO_MASK* = 2 ## Generated based on boringssl/include/openssl/asn1.h:745:9
 when cast[culong](1'i64) is static:
   const ASN1_STRFLGS_ESC_2253* = cast[culong](1'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1586:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1584:9
 else:
   let ASN1_STRFLGS_ESC_2253* = cast[culong](1'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1586:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1584:9
 when cast[culong](2'i64) is static:
   const ASN1_STRFLGS_ESC_CTRL* = cast[culong](2'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1589:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1587:9
 else:
   let ASN1_STRFLGS_ESC_CTRL* = cast[culong](2'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1589:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1587:9
 when cast[culong](4'i64) is static:
   const ASN1_STRFLGS_ESC_MSB* = cast[culong](4'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1592:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1590:9
 else:
   let ASN1_STRFLGS_ESC_MSB* = cast[culong](4'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1592:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1590:9
 when cast[culong](8'i64) is static:
   const ASN1_STRFLGS_ESC_QUOTE* = cast[culong](8'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1597:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1595:9
 else:
   let ASN1_STRFLGS_ESC_QUOTE* = cast[culong](8'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1597:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1595:9
 when cast[culong](16'i64) is static:
   const ASN1_STRFLGS_UTF8_CONVERT* = cast[culong](16'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1605:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1603:9
 else:
   let ASN1_STRFLGS_UTF8_CONVERT* = cast[culong](16'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1605:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1603:9
 when cast[culong](32'i64) is static:
   const ASN1_STRFLGS_IGNORE_TYPE* = cast[culong](32'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1609:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1607:9
 else:
   let ASN1_STRFLGS_IGNORE_TYPE* = cast[culong](32'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1609:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1607:9
 when cast[culong](64'i64) is static:
   const ASN1_STRFLGS_SHOW_TYPE* = cast[culong](64'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1612:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1610:9
 else:
   let ASN1_STRFLGS_SHOW_TYPE* = cast[culong](64'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1612:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1610:9
 when cast[culong](128'i64) is static:
   const ASN1_STRFLGS_DUMP_ALL* = cast[culong](128'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1616:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1614:9
 else:
   let ASN1_STRFLGS_DUMP_ALL* = cast[culong](128'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1616:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1614:9
 when cast[culong](256'i64) is static:
   const ASN1_STRFLGS_DUMP_UNKNOWN* = cast[culong](256'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1621:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1619:9
 else:
   let ASN1_STRFLGS_DUMP_UNKNOWN* = cast[culong](256'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1621:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1619:9
 when cast[culong](512'i64) is static:
   const ASN1_STRFLGS_DUMP_DER* = cast[culong](512'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1627:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1625:9
 else:
   let ASN1_STRFLGS_DUMP_DER* = cast[culong](512'i64)
-    ## Generated based on boringssl/include/openssl/asn1.h:1627:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1625:9
 when 8 is static:
   const ASN1_STRING_FLAG_BITS_LEFT* = 8
-    ## Generated based on boringssl/include/openssl/asn1.h:1778:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1776:9
 else:
   let ASN1_STRING_FLAG_BITS_LEFT* = 8
-    ## Generated based on boringssl/include/openssl/asn1.h:1778:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1776:9
 when 100 is static:
   const ASN1_R_ASN1_LENGTH_MISMATCH* = 100
-    ## Generated based on boringssl/include/openssl/asn1.h:1916:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1914:9
 else:
   let ASN1_R_ASN1_LENGTH_MISMATCH* = 100
-    ## Generated based on boringssl/include/openssl/asn1.h:1916:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1914:9
 when 101 is static:
   const ASN1_R_AUX_ERROR* = 101
-    ## Generated based on boringssl/include/openssl/asn1.h:1917:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1915:9
 else:
   let ASN1_R_AUX_ERROR* = 101
-    ## Generated based on boringssl/include/openssl/asn1.h:1917:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1915:9
 when 102 is static:
   const ASN1_R_BAD_GET_ASN1_OBJECT_CALL* = 102
-    ## Generated based on boringssl/include/openssl/asn1.h:1918:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1916:9
 else:
   let ASN1_R_BAD_GET_ASN1_OBJECT_CALL* = 102
-    ## Generated based on boringssl/include/openssl/asn1.h:1918:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1916:9
 when 103 is static:
   const ASN1_R_BAD_OBJECT_HEADER* = 103
-    ## Generated based on boringssl/include/openssl/asn1.h:1919:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1917:9
 else:
   let ASN1_R_BAD_OBJECT_HEADER* = 103
-    ## Generated based on boringssl/include/openssl/asn1.h:1919:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1917:9
 when 104 is static:
   const ASN1_R_BMPSTRING_IS_WRONG_LENGTH* = 104
-    ## Generated based on boringssl/include/openssl/asn1.h:1920:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1918:9
 else:
   let ASN1_R_BMPSTRING_IS_WRONG_LENGTH* = 104
-    ## Generated based on boringssl/include/openssl/asn1.h:1920:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1918:9
 when 105 is static:
   const ASN1_R_BN_LIB* = 105
-    ## Generated based on boringssl/include/openssl/asn1.h:1921:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1919:9
 else:
-  let ASN1_R_BN_LIB* = 105 ## Generated based on boringssl/include/openssl/asn1.h:1921:9
+  let ASN1_R_BN_LIB* = 105 ## Generated based on boringssl/include/openssl/asn1.h:1919:9
 when 106 is static:
   const ASN1_R_BOOLEAN_IS_WRONG_LENGTH* = 106
-    ## Generated based on boringssl/include/openssl/asn1.h:1922:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1920:9
 else:
   let ASN1_R_BOOLEAN_IS_WRONG_LENGTH* = 106
-    ## Generated based on boringssl/include/openssl/asn1.h:1922:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1920:9
 when 107 is static:
   const ASN1_R_BUFFER_TOO_SMALL* = 107
-    ## Generated based on boringssl/include/openssl/asn1.h:1923:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1921:9
 else:
   let ASN1_R_BUFFER_TOO_SMALL* = 107
-    ## Generated based on boringssl/include/openssl/asn1.h:1923:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1921:9
 when 108 is static:
   const ASN1_R_CONTEXT_NOT_INITIALISED* = 108
-    ## Generated based on boringssl/include/openssl/asn1.h:1924:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1922:9
 else:
   let ASN1_R_CONTEXT_NOT_INITIALISED* = 108
-    ## Generated based on boringssl/include/openssl/asn1.h:1924:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1922:9
 when 109 is static:
   const ASN1_R_DECODE_ERROR* = 109
-    ## Generated based on boringssl/include/openssl/asn1.h:1925:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1923:9
 else:
   let ASN1_R_DECODE_ERROR* = 109
-    ## Generated based on boringssl/include/openssl/asn1.h:1925:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1923:9
 when 110 is static:
   const ASN1_R_DEPTH_EXCEEDED* = 110
-    ## Generated based on boringssl/include/openssl/asn1.h:1926:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1924:9
 else:
   let ASN1_R_DEPTH_EXCEEDED* = 110
-    ## Generated based on boringssl/include/openssl/asn1.h:1926:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1924:9
 when 111 is static:
   const ASN1_R_DIGEST_AND_KEY_TYPE_NOT_SUPPORTED* = 111
-    ## Generated based on boringssl/include/openssl/asn1.h:1927:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1925:9
 else:
   let ASN1_R_DIGEST_AND_KEY_TYPE_NOT_SUPPORTED* = 111
-    ## Generated based on boringssl/include/openssl/asn1.h:1927:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1925:9
 when 112 is static:
   const ASN1_R_ENCODE_ERROR* = 112
-    ## Generated based on boringssl/include/openssl/asn1.h:1928:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1926:9
 else:
   let ASN1_R_ENCODE_ERROR* = 112
-    ## Generated based on boringssl/include/openssl/asn1.h:1928:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1926:9
 when 113 is static:
   const ASN1_R_ERROR_GETTING_TIME* = 113
-    ## Generated based on boringssl/include/openssl/asn1.h:1929:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1927:9
 else:
   let ASN1_R_ERROR_GETTING_TIME* = 113
-    ## Generated based on boringssl/include/openssl/asn1.h:1929:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1927:9
 when 114 is static:
   const ASN1_R_EXPECTING_AN_ASN1_SEQUENCE* = 114
-    ## Generated based on boringssl/include/openssl/asn1.h:1930:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1928:9
 else:
   let ASN1_R_EXPECTING_AN_ASN1_SEQUENCE* = 114
-    ## Generated based on boringssl/include/openssl/asn1.h:1930:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1928:9
 when 115 is static:
   const ASN1_R_EXPECTING_AN_INTEGER* = 115
-    ## Generated based on boringssl/include/openssl/asn1.h:1931:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1929:9
 else:
   let ASN1_R_EXPECTING_AN_INTEGER* = 115
-    ## Generated based on boringssl/include/openssl/asn1.h:1931:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1929:9
 when 116 is static:
   const ASN1_R_EXPECTING_AN_OBJECT* = 116
-    ## Generated based on boringssl/include/openssl/asn1.h:1932:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1930:9
 else:
   let ASN1_R_EXPECTING_AN_OBJECT* = 116
-    ## Generated based on boringssl/include/openssl/asn1.h:1932:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1930:9
 when 117 is static:
   const ASN1_R_EXPECTING_A_BOOLEAN* = 117
-    ## Generated based on boringssl/include/openssl/asn1.h:1933:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1931:9
 else:
   let ASN1_R_EXPECTING_A_BOOLEAN* = 117
-    ## Generated based on boringssl/include/openssl/asn1.h:1933:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1931:9
 when 118 is static:
   const ASN1_R_EXPECTING_A_TIME* = 118
-    ## Generated based on boringssl/include/openssl/asn1.h:1934:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1932:9
 else:
   let ASN1_R_EXPECTING_A_TIME* = 118
-    ## Generated based on boringssl/include/openssl/asn1.h:1934:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1932:9
 when 119 is static:
   const ASN1_R_EXPLICIT_LENGTH_MISMATCH* = 119
-    ## Generated based on boringssl/include/openssl/asn1.h:1935:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1933:9
 else:
   let ASN1_R_EXPLICIT_LENGTH_MISMATCH* = 119
-    ## Generated based on boringssl/include/openssl/asn1.h:1935:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1933:9
 when 120 is static:
   const ASN1_R_EXPLICIT_TAG_NOT_CONSTRUCTED* = 120
-    ## Generated based on boringssl/include/openssl/asn1.h:1936:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1934:9
 else:
   let ASN1_R_EXPLICIT_TAG_NOT_CONSTRUCTED* = 120
-    ## Generated based on boringssl/include/openssl/asn1.h:1936:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1934:9
 when 121 is static:
   const ASN1_R_FIELD_MISSING* = 121
-    ## Generated based on boringssl/include/openssl/asn1.h:1937:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1935:9
 else:
   let ASN1_R_FIELD_MISSING* = 121
-    ## Generated based on boringssl/include/openssl/asn1.h:1937:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1935:9
 when 122 is static:
   const ASN1_R_FIRST_NUM_TOO_LARGE* = 122
-    ## Generated based on boringssl/include/openssl/asn1.h:1938:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1936:9
 else:
   let ASN1_R_FIRST_NUM_TOO_LARGE* = 122
-    ## Generated based on boringssl/include/openssl/asn1.h:1938:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1936:9
 when 123 is static:
   const ASN1_R_HEADER_TOO_LONG* = 123
-    ## Generated based on boringssl/include/openssl/asn1.h:1939:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1937:9
 else:
   let ASN1_R_HEADER_TOO_LONG* = 123
-    ## Generated based on boringssl/include/openssl/asn1.h:1939:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1937:9
 when 124 is static:
   const ASN1_R_ILLEGAL_BITSTRING_FORMAT* = 124
-    ## Generated based on boringssl/include/openssl/asn1.h:1940:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1938:9
 else:
   let ASN1_R_ILLEGAL_BITSTRING_FORMAT* = 124
-    ## Generated based on boringssl/include/openssl/asn1.h:1940:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1938:9
 when 125 is static:
   const ASN1_R_ILLEGAL_BOOLEAN* = 125
-    ## Generated based on boringssl/include/openssl/asn1.h:1941:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1939:9
 else:
   let ASN1_R_ILLEGAL_BOOLEAN* = 125
-    ## Generated based on boringssl/include/openssl/asn1.h:1941:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1939:9
 when 126 is static:
   const ASN1_R_ILLEGAL_CHARACTERS* = 126
-    ## Generated based on boringssl/include/openssl/asn1.h:1942:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1940:9
 else:
   let ASN1_R_ILLEGAL_CHARACTERS* = 126
-    ## Generated based on boringssl/include/openssl/asn1.h:1942:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1940:9
 when 127 is static:
   const ASN1_R_ILLEGAL_FORMAT* = 127
-    ## Generated based on boringssl/include/openssl/asn1.h:1943:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1941:9
 else:
   let ASN1_R_ILLEGAL_FORMAT* = 127
-    ## Generated based on boringssl/include/openssl/asn1.h:1943:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1941:9
 when 128 is static:
   const ASN1_R_ILLEGAL_HEX* = 128
-    ## Generated based on boringssl/include/openssl/asn1.h:1944:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1942:9
 else:
   let ASN1_R_ILLEGAL_HEX* = 128
-    ## Generated based on boringssl/include/openssl/asn1.h:1944:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1942:9
 when 129 is static:
   const ASN1_R_ILLEGAL_IMPLICIT_TAG* = 129
-    ## Generated based on boringssl/include/openssl/asn1.h:1945:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1943:9
 else:
   let ASN1_R_ILLEGAL_IMPLICIT_TAG* = 129
-    ## Generated based on boringssl/include/openssl/asn1.h:1945:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1943:9
 when 130 is static:
   const ASN1_R_ILLEGAL_INTEGER* = 130
-    ## Generated based on boringssl/include/openssl/asn1.h:1946:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1944:9
 else:
   let ASN1_R_ILLEGAL_INTEGER* = 130
-    ## Generated based on boringssl/include/openssl/asn1.h:1946:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1944:9
 when 131 is static:
   const ASN1_R_ILLEGAL_NESTED_TAGGING* = 131
-    ## Generated based on boringssl/include/openssl/asn1.h:1947:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1945:9
 else:
   let ASN1_R_ILLEGAL_NESTED_TAGGING* = 131
-    ## Generated based on boringssl/include/openssl/asn1.h:1947:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1945:9
 when 132 is static:
   const ASN1_R_ILLEGAL_NULL* = 132
-    ## Generated based on boringssl/include/openssl/asn1.h:1948:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1946:9
 else:
   let ASN1_R_ILLEGAL_NULL* = 132
-    ## Generated based on boringssl/include/openssl/asn1.h:1948:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1946:9
 when 133 is static:
   const ASN1_R_ILLEGAL_NULL_VALUE* = 133
-    ## Generated based on boringssl/include/openssl/asn1.h:1949:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1947:9
 else:
   let ASN1_R_ILLEGAL_NULL_VALUE* = 133
-    ## Generated based on boringssl/include/openssl/asn1.h:1949:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1947:9
 when 134 is static:
   const ASN1_R_ILLEGAL_OBJECT* = 134
-    ## Generated based on boringssl/include/openssl/asn1.h:1950:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1948:9
 else:
   let ASN1_R_ILLEGAL_OBJECT* = 134
-    ## Generated based on boringssl/include/openssl/asn1.h:1950:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1948:9
 when 135 is static:
   const ASN1_R_ILLEGAL_OPTIONAL_ANY* = 135
-    ## Generated based on boringssl/include/openssl/asn1.h:1951:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1949:9
 else:
   let ASN1_R_ILLEGAL_OPTIONAL_ANY* = 135
-    ## Generated based on boringssl/include/openssl/asn1.h:1951:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1949:9
 when 136 is static:
   const ASN1_R_ILLEGAL_OPTIONS_ON_ITEM_TEMPLATE* = 136
-    ## Generated based on boringssl/include/openssl/asn1.h:1952:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1950:9
 else:
   let ASN1_R_ILLEGAL_OPTIONS_ON_ITEM_TEMPLATE* = 136
-    ## Generated based on boringssl/include/openssl/asn1.h:1952:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1950:9
 when 137 is static:
   const ASN1_R_ILLEGAL_TAGGED_ANY* = 137
-    ## Generated based on boringssl/include/openssl/asn1.h:1953:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1951:9
 else:
   let ASN1_R_ILLEGAL_TAGGED_ANY* = 137
-    ## Generated based on boringssl/include/openssl/asn1.h:1953:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1951:9
 when 138 is static:
   const ASN1_R_ILLEGAL_TIME_VALUE* = 138
-    ## Generated based on boringssl/include/openssl/asn1.h:1954:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1952:9
 else:
   let ASN1_R_ILLEGAL_TIME_VALUE* = 138
-    ## Generated based on boringssl/include/openssl/asn1.h:1954:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1952:9
 when 139 is static:
   const ASN1_R_INTEGER_NOT_ASCII_FORMAT* = 139
-    ## Generated based on boringssl/include/openssl/asn1.h:1955:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1953:9
 else:
   let ASN1_R_INTEGER_NOT_ASCII_FORMAT* = 139
-    ## Generated based on boringssl/include/openssl/asn1.h:1955:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1953:9
 when 140 is static:
   const ASN1_R_INTEGER_TOO_LARGE_FOR_LONG* = 140
-    ## Generated based on boringssl/include/openssl/asn1.h:1956:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1954:9
 else:
   let ASN1_R_INTEGER_TOO_LARGE_FOR_LONG* = 140
-    ## Generated based on boringssl/include/openssl/asn1.h:1956:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1954:9
 when 141 is static:
   const ASN1_R_INVALID_BIT_STRING_BITS_LEFT* = 141
-    ## Generated based on boringssl/include/openssl/asn1.h:1957:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1955:9
 else:
   let ASN1_R_INVALID_BIT_STRING_BITS_LEFT* = 141
-    ## Generated based on boringssl/include/openssl/asn1.h:1957:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1955:9
 when 142 is static:
   const ASN1_R_INVALID_BMPSTRING* = 142
-    ## Generated based on boringssl/include/openssl/asn1.h:1958:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1956:9
 else:
   let ASN1_R_INVALID_BMPSTRING* = 142
-    ## Generated based on boringssl/include/openssl/asn1.h:1958:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1956:9
 when 143 is static:
   const ASN1_R_INVALID_DIGIT* = 143
-    ## Generated based on boringssl/include/openssl/asn1.h:1959:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1957:9
 else:
   let ASN1_R_INVALID_DIGIT* = 143
-    ## Generated based on boringssl/include/openssl/asn1.h:1959:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1957:9
 when 144 is static:
   const ASN1_R_INVALID_MODIFIER* = 144
-    ## Generated based on boringssl/include/openssl/asn1.h:1960:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1958:9
 else:
   let ASN1_R_INVALID_MODIFIER* = 144
-    ## Generated based on boringssl/include/openssl/asn1.h:1960:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1958:9
 when 145 is static:
   const ASN1_R_INVALID_NUMBER* = 145
-    ## Generated based on boringssl/include/openssl/asn1.h:1961:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1959:9
 else:
   let ASN1_R_INVALID_NUMBER* = 145
-    ## Generated based on boringssl/include/openssl/asn1.h:1961:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1959:9
 when 146 is static:
   const ASN1_R_INVALID_OBJECT_ENCODING* = 146
-    ## Generated based on boringssl/include/openssl/asn1.h:1962:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1960:9
 else:
   let ASN1_R_INVALID_OBJECT_ENCODING* = 146
-    ## Generated based on boringssl/include/openssl/asn1.h:1962:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1960:9
 when 147 is static:
   const ASN1_R_INVALID_SEPARATOR* = 147
-    ## Generated based on boringssl/include/openssl/asn1.h:1963:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1961:9
 else:
   let ASN1_R_INVALID_SEPARATOR* = 147
-    ## Generated based on boringssl/include/openssl/asn1.h:1963:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1961:9
 when 148 is static:
   const ASN1_R_INVALID_TIME_FORMAT* = 148
-    ## Generated based on boringssl/include/openssl/asn1.h:1964:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1962:9
 else:
   let ASN1_R_INVALID_TIME_FORMAT* = 148
-    ## Generated based on boringssl/include/openssl/asn1.h:1964:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1962:9
 when 149 is static:
   const ASN1_R_INVALID_UNIVERSALSTRING* = 149
-    ## Generated based on boringssl/include/openssl/asn1.h:1965:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1963:9
 else:
   let ASN1_R_INVALID_UNIVERSALSTRING* = 149
-    ## Generated based on boringssl/include/openssl/asn1.h:1965:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1963:9
 when 150 is static:
   const ASN1_R_INVALID_UTF8STRING* = 150
-    ## Generated based on boringssl/include/openssl/asn1.h:1966:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1964:9
 else:
   let ASN1_R_INVALID_UTF8STRING* = 150
-    ## Generated based on boringssl/include/openssl/asn1.h:1966:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1964:9
 when 151 is static:
   const ASN1_R_LIST_ERROR* = 151
-    ## Generated based on boringssl/include/openssl/asn1.h:1967:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1965:9
 else:
   let ASN1_R_LIST_ERROR* = 151
-    ## Generated based on boringssl/include/openssl/asn1.h:1967:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1965:9
 when 152 is static:
   const ASN1_R_MISSING_ASN1_EOS* = 152
-    ## Generated based on boringssl/include/openssl/asn1.h:1968:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1966:9
 else:
   let ASN1_R_MISSING_ASN1_EOS* = 152
-    ## Generated based on boringssl/include/openssl/asn1.h:1968:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1966:9
 when 153 is static:
   const ASN1_R_MISSING_EOC* = 153
-    ## Generated based on boringssl/include/openssl/asn1.h:1969:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1967:9
 else:
   let ASN1_R_MISSING_EOC* = 153
-    ## Generated based on boringssl/include/openssl/asn1.h:1969:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1967:9
 when 154 is static:
   const ASN1_R_MISSING_SECOND_NUMBER* = 154
-    ## Generated based on boringssl/include/openssl/asn1.h:1970:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1968:9
 else:
   let ASN1_R_MISSING_SECOND_NUMBER* = 154
-    ## Generated based on boringssl/include/openssl/asn1.h:1970:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1968:9
 when 155 is static:
   const ASN1_R_MISSING_VALUE* = 155
-    ## Generated based on boringssl/include/openssl/asn1.h:1971:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1969:9
 else:
   let ASN1_R_MISSING_VALUE* = 155
-    ## Generated based on boringssl/include/openssl/asn1.h:1971:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1969:9
 when 156 is static:
   const ASN1_R_MSTRING_NOT_UNIVERSAL* = 156
-    ## Generated based on boringssl/include/openssl/asn1.h:1972:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1970:9
 else:
   let ASN1_R_MSTRING_NOT_UNIVERSAL* = 156
-    ## Generated based on boringssl/include/openssl/asn1.h:1972:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1970:9
 when 157 is static:
   const ASN1_R_MSTRING_WRONG_TAG* = 157
-    ## Generated based on boringssl/include/openssl/asn1.h:1973:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1971:9
 else:
   let ASN1_R_MSTRING_WRONG_TAG* = 157
-    ## Generated based on boringssl/include/openssl/asn1.h:1973:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1971:9
 when 158 is static:
   const ASN1_R_NESTED_ASN1_ERROR* = 158
-    ## Generated based on boringssl/include/openssl/asn1.h:1974:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1972:9
 else:
   let ASN1_R_NESTED_ASN1_ERROR* = 158
-    ## Generated based on boringssl/include/openssl/asn1.h:1974:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1972:9
 when 159 is static:
   const ASN1_R_NESTED_ASN1_STRING* = 159
-    ## Generated based on boringssl/include/openssl/asn1.h:1975:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1973:9
 else:
   let ASN1_R_NESTED_ASN1_STRING* = 159
-    ## Generated based on boringssl/include/openssl/asn1.h:1975:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1973:9
 when 160 is static:
   const ASN1_R_NON_HEX_CHARACTERS* = 160
-    ## Generated based on boringssl/include/openssl/asn1.h:1976:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1974:9
 else:
   let ASN1_R_NON_HEX_CHARACTERS* = 160
-    ## Generated based on boringssl/include/openssl/asn1.h:1976:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1974:9
 when 161 is static:
   const ASN1_R_NOT_ASCII_FORMAT* = 161
-    ## Generated based on boringssl/include/openssl/asn1.h:1977:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1975:9
 else:
   let ASN1_R_NOT_ASCII_FORMAT* = 161
-    ## Generated based on boringssl/include/openssl/asn1.h:1977:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1975:9
 when 162 is static:
   const ASN1_R_NOT_ENOUGH_DATA* = 162
-    ## Generated based on boringssl/include/openssl/asn1.h:1978:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1976:9
 else:
   let ASN1_R_NOT_ENOUGH_DATA* = 162
-    ## Generated based on boringssl/include/openssl/asn1.h:1978:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1976:9
 when 163 is static:
   const ASN1_R_NO_MATCHING_CHOICE_TYPE* = 163
-    ## Generated based on boringssl/include/openssl/asn1.h:1979:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1977:9
 else:
   let ASN1_R_NO_MATCHING_CHOICE_TYPE* = 163
-    ## Generated based on boringssl/include/openssl/asn1.h:1979:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1977:9
 when 164 is static:
   const ASN1_R_NULL_IS_WRONG_LENGTH* = 164
-    ## Generated based on boringssl/include/openssl/asn1.h:1980:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1978:9
 else:
   let ASN1_R_NULL_IS_WRONG_LENGTH* = 164
-    ## Generated based on boringssl/include/openssl/asn1.h:1980:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1978:9
 when 165 is static:
   const ASN1_R_OBJECT_NOT_ASCII_FORMAT* = 165
-    ## Generated based on boringssl/include/openssl/asn1.h:1981:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1979:9
 else:
   let ASN1_R_OBJECT_NOT_ASCII_FORMAT* = 165
-    ## Generated based on boringssl/include/openssl/asn1.h:1981:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1979:9
 when 166 is static:
   const ASN1_R_ODD_NUMBER_OF_CHARS* = 166
-    ## Generated based on boringssl/include/openssl/asn1.h:1982:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1980:9
 else:
   let ASN1_R_ODD_NUMBER_OF_CHARS* = 166
-    ## Generated based on boringssl/include/openssl/asn1.h:1982:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1980:9
 when 167 is static:
   const ASN1_R_SECOND_NUMBER_TOO_LARGE* = 167
-    ## Generated based on boringssl/include/openssl/asn1.h:1983:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1981:9
 else:
   let ASN1_R_SECOND_NUMBER_TOO_LARGE* = 167
-    ## Generated based on boringssl/include/openssl/asn1.h:1983:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1981:9
 when 168 is static:
   const ASN1_R_SEQUENCE_LENGTH_MISMATCH* = 168
-    ## Generated based on boringssl/include/openssl/asn1.h:1984:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1982:9
 else:
   let ASN1_R_SEQUENCE_LENGTH_MISMATCH* = 168
-    ## Generated based on boringssl/include/openssl/asn1.h:1984:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1982:9
 when 169 is static:
   const ASN1_R_SEQUENCE_NOT_CONSTRUCTED* = 169
-    ## Generated based on boringssl/include/openssl/asn1.h:1985:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1983:9
 else:
   let ASN1_R_SEQUENCE_NOT_CONSTRUCTED* = 169
-    ## Generated based on boringssl/include/openssl/asn1.h:1985:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1983:9
 when 170 is static:
   const ASN1_R_SEQUENCE_OR_SET_NEEDS_CONFIG* = 170
-    ## Generated based on boringssl/include/openssl/asn1.h:1986:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1984:9
 else:
   let ASN1_R_SEQUENCE_OR_SET_NEEDS_CONFIG* = 170
-    ## Generated based on boringssl/include/openssl/asn1.h:1986:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1984:9
 when 171 is static:
   const ASN1_R_SHORT_LINE* = 171
-    ## Generated based on boringssl/include/openssl/asn1.h:1987:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1985:9
 else:
   let ASN1_R_SHORT_LINE* = 171
-    ## Generated based on boringssl/include/openssl/asn1.h:1987:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1985:9
 when 172 is static:
   const ASN1_R_STREAMING_NOT_SUPPORTED* = 172
-    ## Generated based on boringssl/include/openssl/asn1.h:1988:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1986:9
 else:
   let ASN1_R_STREAMING_NOT_SUPPORTED* = 172
-    ## Generated based on boringssl/include/openssl/asn1.h:1988:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1986:9
 when 173 is static:
   const ASN1_R_STRING_TOO_LONG* = 173
-    ## Generated based on boringssl/include/openssl/asn1.h:1989:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1987:9
 else:
   let ASN1_R_STRING_TOO_LONG* = 173
-    ## Generated based on boringssl/include/openssl/asn1.h:1989:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1987:9
 when 174 is static:
   const ASN1_R_STRING_TOO_SHORT* = 174
-    ## Generated based on boringssl/include/openssl/asn1.h:1990:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1988:9
 else:
   let ASN1_R_STRING_TOO_SHORT* = 174
-    ## Generated based on boringssl/include/openssl/asn1.h:1990:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1988:9
 when 175 is static:
   const ASN1_R_TAG_VALUE_TOO_HIGH* = 175
-    ## Generated based on boringssl/include/openssl/asn1.h:1991:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1989:9
 else:
   let ASN1_R_TAG_VALUE_TOO_HIGH* = 175
-    ## Generated based on boringssl/include/openssl/asn1.h:1991:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1989:9
 when 176 is static:
   const ASN1_R_TIME_NOT_ASCII_FORMAT* = 176
-    ## Generated based on boringssl/include/openssl/asn1.h:1992:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1990:9
 else:
   let ASN1_R_TIME_NOT_ASCII_FORMAT* = 176
-    ## Generated based on boringssl/include/openssl/asn1.h:1992:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1990:9
 when 177 is static:
   const ASN1_R_TOO_LONG* = 177
-    ## Generated based on boringssl/include/openssl/asn1.h:1993:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1991:9
 else:
   let ASN1_R_TOO_LONG* = 177
-    ## Generated based on boringssl/include/openssl/asn1.h:1993:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1991:9
 when 178 is static:
   const ASN1_R_TYPE_NOT_CONSTRUCTED* = 178
-    ## Generated based on boringssl/include/openssl/asn1.h:1994:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1992:9
 else:
   let ASN1_R_TYPE_NOT_CONSTRUCTED* = 178
-    ## Generated based on boringssl/include/openssl/asn1.h:1994:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1992:9
 when 179 is static:
   const ASN1_R_TYPE_NOT_PRIMITIVE* = 179
-    ## Generated based on boringssl/include/openssl/asn1.h:1995:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1993:9
 else:
   let ASN1_R_TYPE_NOT_PRIMITIVE* = 179
-    ## Generated based on boringssl/include/openssl/asn1.h:1995:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1993:9
 when 180 is static:
   const ASN1_R_UNEXPECTED_EOC* = 180
-    ## Generated based on boringssl/include/openssl/asn1.h:1996:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1994:9
 else:
   let ASN1_R_UNEXPECTED_EOC* = 180
-    ## Generated based on boringssl/include/openssl/asn1.h:1996:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1994:9
 when 181 is static:
   const ASN1_R_UNIVERSALSTRING_IS_WRONG_LENGTH* = 181
-    ## Generated based on boringssl/include/openssl/asn1.h:1997:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1995:9
 else:
   let ASN1_R_UNIVERSALSTRING_IS_WRONG_LENGTH* = 181
-    ## Generated based on boringssl/include/openssl/asn1.h:1997:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1995:9
 when 182 is static:
   const ASN1_R_UNKNOWN_FORMAT* = 182
-    ## Generated based on boringssl/include/openssl/asn1.h:1998:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1996:9
 else:
   let ASN1_R_UNKNOWN_FORMAT* = 182
-    ## Generated based on boringssl/include/openssl/asn1.h:1998:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1996:9
 when 183 is static:
   const ASN1_R_UNKNOWN_MESSAGE_DIGEST_ALGORITHM* = 183
-    ## Generated based on boringssl/include/openssl/asn1.h:1999:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1997:9
 else:
   let ASN1_R_UNKNOWN_MESSAGE_DIGEST_ALGORITHM* = 183
-    ## Generated based on boringssl/include/openssl/asn1.h:1999:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1997:9
 when 184 is static:
   const ASN1_R_UNKNOWN_SIGNATURE_ALGORITHM* = 184
-    ## Generated based on boringssl/include/openssl/asn1.h:2000:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1998:9
 else:
   let ASN1_R_UNKNOWN_SIGNATURE_ALGORITHM* = 184
-    ## Generated based on boringssl/include/openssl/asn1.h:2000:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1998:9
 when 185 is static:
   const ASN1_R_UNKNOWN_TAG* = 185
-    ## Generated based on boringssl/include/openssl/asn1.h:2001:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1999:9
 else:
   let ASN1_R_UNKNOWN_TAG* = 185
-    ## Generated based on boringssl/include/openssl/asn1.h:2001:9
+    ## Generated based on boringssl/include/openssl/asn1.h:1999:9
 when 186 is static:
   const ASN1_R_UNSUPPORTED_ANY_DEFINED_BY_TYPE* = 186
-    ## Generated based on boringssl/include/openssl/asn1.h:2002:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2000:9
 else:
   let ASN1_R_UNSUPPORTED_ANY_DEFINED_BY_TYPE* = 186
-    ## Generated based on boringssl/include/openssl/asn1.h:2002:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2000:9
 when 187 is static:
   const ASN1_R_UNSUPPORTED_PUBLIC_KEY_TYPE* = 187
-    ## Generated based on boringssl/include/openssl/asn1.h:2003:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2001:9
 else:
   let ASN1_R_UNSUPPORTED_PUBLIC_KEY_TYPE* = 187
-    ## Generated based on boringssl/include/openssl/asn1.h:2003:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2001:9
 when 188 is static:
   const ASN1_R_UNSUPPORTED_TYPE* = 188
-    ## Generated based on boringssl/include/openssl/asn1.h:2004:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2002:9
 else:
   let ASN1_R_UNSUPPORTED_TYPE* = 188
-    ## Generated based on boringssl/include/openssl/asn1.h:2004:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2002:9
 when 189 is static:
   const ASN1_R_WRONG_PUBLIC_KEY_TYPE* = 189
-    ## Generated based on boringssl/include/openssl/asn1.h:2005:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2003:9
 else:
   let ASN1_R_WRONG_PUBLIC_KEY_TYPE* = 189
-    ## Generated based on boringssl/include/openssl/asn1.h:2005:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2003:9
 when 190 is static:
   const ASN1_R_WRONG_TAG* = 190
-    ## Generated based on boringssl/include/openssl/asn1.h:2006:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2004:9
 else:
   let ASN1_R_WRONG_TAG* = 190
-    ## Generated based on boringssl/include/openssl/asn1.h:2006:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2004:9
 when 191 is static:
   const ASN1_R_WRONG_TYPE* = 191
-    ## Generated based on boringssl/include/openssl/asn1.h:2007:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2005:9
 else:
   let ASN1_R_WRONG_TYPE* = 191
-    ## Generated based on boringssl/include/openssl/asn1.h:2007:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2005:9
 when 192 is static:
   const ASN1_R_NESTED_TOO_DEEP* = 192
-    ## Generated based on boringssl/include/openssl/asn1.h:2008:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2006:9
 else:
   let ASN1_R_NESTED_TOO_DEEP* = 192
-    ## Generated based on boringssl/include/openssl/asn1.h:2008:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2006:9
 when 193 is static:
   const ASN1_R_BAD_TEMPLATE* = 193
-    ## Generated based on boringssl/include/openssl/asn1.h:2009:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2007:9
 else:
   let ASN1_R_BAD_TEMPLATE* = 193
-    ## Generated based on boringssl/include/openssl/asn1.h:2009:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2007:9
 when 194 is static:
   const ASN1_R_INVALID_BIT_STRING_PADDING* = 194
-    ## Generated based on boringssl/include/openssl/asn1.h:2010:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2008:9
 else:
   let ASN1_R_INVALID_BIT_STRING_PADDING* = 194
-    ## Generated based on boringssl/include/openssl/asn1.h:2010:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2008:9
 when 195 is static:
   const ASN1_R_WRONG_INTEGER_TYPE* = 195
-    ## Generated based on boringssl/include/openssl/asn1.h:2011:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2009:9
 else:
   let ASN1_R_WRONG_INTEGER_TYPE* = 195
-    ## Generated based on boringssl/include/openssl/asn1.h:2011:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2009:9
 when 196 is static:
   const ASN1_R_INVALID_INTEGER* = 196
-    ## Generated based on boringssl/include/openssl/asn1.h:2012:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2010:9
 else:
   let ASN1_R_INVALID_INTEGER* = 196
-    ## Generated based on boringssl/include/openssl/asn1.h:2012:9
+    ## Generated based on boringssl/include/openssl/asn1.h:2010:9
 when 0 is static:
   const CONF_MFLAGS_DEFAULT_SECTION* = 0
-    ## Generated based on boringssl/include/openssl/conf.h:90:9
+    ## Generated based on boringssl/include/openssl/conf.h:89:9
 else:
   let CONF_MFLAGS_DEFAULT_SECTION* = 0
-    ## Generated based on boringssl/include/openssl/conf.h:90:9
+    ## Generated based on boringssl/include/openssl/conf.h:89:9
 when 0 is static:
   const CONF_MFLAGS_IGNORE_MISSING_FILE* = 0
-    ## Generated based on boringssl/include/openssl/conf.h:91:9
+    ## Generated based on boringssl/include/openssl/conf.h:90:9
 else:
   let CONF_MFLAGS_IGNORE_MISSING_FILE* = 0
-    ## Generated based on boringssl/include/openssl/conf.h:91:9
+    ## Generated based on boringssl/include/openssl/conf.h:90:9
 when 100 is static:
   const CONF_R_LIST_CANNOT_BE_NULL* = 100
-    ## Generated based on boringssl/include/openssl/conf.h:127:9
+    ## Generated based on boringssl/include/openssl/conf.h:126:9
 else:
   let CONF_R_LIST_CANNOT_BE_NULL* = 100
-    ## Generated based on boringssl/include/openssl/conf.h:127:9
+    ## Generated based on boringssl/include/openssl/conf.h:126:9
 when 101 is static:
   const CONF_R_MISSING_CLOSE_SQUARE_BRACKET* = 101
-    ## Generated based on boringssl/include/openssl/conf.h:128:9
+    ## Generated based on boringssl/include/openssl/conf.h:127:9
 else:
   let CONF_R_MISSING_CLOSE_SQUARE_BRACKET* = 101
-    ## Generated based on boringssl/include/openssl/conf.h:128:9
+    ## Generated based on boringssl/include/openssl/conf.h:127:9
 when 102 is static:
   const CONF_R_MISSING_EQUAL_SIGN* = 102
-    ## Generated based on boringssl/include/openssl/conf.h:129:9
+    ## Generated based on boringssl/include/openssl/conf.h:128:9
 else:
   let CONF_R_MISSING_EQUAL_SIGN* = 102
-    ## Generated based on boringssl/include/openssl/conf.h:129:9
+    ## Generated based on boringssl/include/openssl/conf.h:128:9
 when 103 is static:
   const CONF_R_NO_CLOSE_BRACE* = 103
-    ## Generated based on boringssl/include/openssl/conf.h:130:9
+    ## Generated based on boringssl/include/openssl/conf.h:129:9
 else:
   let CONF_R_NO_CLOSE_BRACE* = 103
-    ## Generated based on boringssl/include/openssl/conf.h:130:9
+    ## Generated based on boringssl/include/openssl/conf.h:129:9
 when 104 is static:
   const CONF_R_UNABLE_TO_CREATE_NEW_SECTION* = 104
-    ## Generated based on boringssl/include/openssl/conf.h:131:9
+    ## Generated based on boringssl/include/openssl/conf.h:130:9
 else:
   let CONF_R_UNABLE_TO_CREATE_NEW_SECTION* = 104
-    ## Generated based on boringssl/include/openssl/conf.h:131:9
+    ## Generated based on boringssl/include/openssl/conf.h:130:9
 when 105 is static:
   const CONF_R_VARIABLE_HAS_NO_VALUE* = 105
-    ## Generated based on boringssl/include/openssl/conf.h:132:9
+    ## Generated based on boringssl/include/openssl/conf.h:131:9
 else:
   let CONF_R_VARIABLE_HAS_NO_VALUE* = 105
-    ## Generated based on boringssl/include/openssl/conf.h:132:9
+    ## Generated based on boringssl/include/openssl/conf.h:131:9
 when 106 is static:
   const CONF_R_VARIABLE_EXPANSION_TOO_LONG* = 106
-    ## Generated based on boringssl/include/openssl/conf.h:133:9
+    ## Generated based on boringssl/include/openssl/conf.h:132:9
 else:
   let CONF_R_VARIABLE_EXPANSION_TOO_LONG* = 106
-    ## Generated based on boringssl/include/openssl/conf.h:133:9
+    ## Generated based on boringssl/include/openssl/conf.h:132:9
 when 107 is static:
   const CONF_R_VARIABLE_EXPANSION_NOT_SUPPORTED* = 107
-    ## Generated based on boringssl/include/openssl/conf.h:134:9
+    ## Generated based on boringssl/include/openssl/conf.h:133:9
 else:
   let CONF_R_VARIABLE_EXPANSION_NOT_SUPPORTED* = 107
-    ## Generated based on boringssl/include/openssl/conf.h:134:9
+    ## Generated based on boringssl/include/openssl/conf.h:133:9
 when 8192 is static:
   const OPENSSL_DH_MAX_MODULUS_BITS* = 8192
     ## Generated based on boringssl/include/openssl/dh.h:62:9
@@ -19499,934 +19503,923 @@ when 2 is static:
 else:
   let X509_VERSION_3* = 2 ## Generated based on boringssl/include/openssl/x509.h:149:9
 when 1 is static:
-  const EXFLAG_BCONS* = 1 ## Generated based on boringssl/include/openssl/x509.h:212:9
+  const EXFLAG_BCONS* = 1 ## Generated based on boringssl/include/openssl/x509.h:222:9
 else:
-  let EXFLAG_BCONS* = 1 ## Generated based on boringssl/include/openssl/x509.h:212:9
+  let EXFLAG_BCONS* = 1 ## Generated based on boringssl/include/openssl/x509.h:222:9
 when 2 is static:
-  const EXFLAG_KUSAGE* = 2 ## Generated based on boringssl/include/openssl/x509.h:214:9
+  const EXFLAG_KUSAGE* = 2 ## Generated based on boringssl/include/openssl/x509.h:224:9
 else:
-  let EXFLAG_KUSAGE* = 2 ## Generated based on boringssl/include/openssl/x509.h:214:9
+  let EXFLAG_KUSAGE* = 2 ## Generated based on boringssl/include/openssl/x509.h:224:9
 when 4 is static:
-  const EXFLAG_XKUSAGE* = 4 ## Generated based on boringssl/include/openssl/x509.h:216:9
+  const EXFLAG_XKUSAGE* = 4 ## Generated based on boringssl/include/openssl/x509.h:226:9
 else:
-  let EXFLAG_XKUSAGE* = 4 ## Generated based on boringssl/include/openssl/x509.h:216:9
+  let EXFLAG_XKUSAGE* = 4 ## Generated based on boringssl/include/openssl/x509.h:226:9
 when 16 is static:
-  const EXFLAG_CA* = 16 ## Generated based on boringssl/include/openssl/x509.h:219:9
+  const EXFLAG_CA* = 16 ## Generated based on boringssl/include/openssl/x509.h:229:9
 else:
-  let EXFLAG_CA* = 16 ## Generated based on boringssl/include/openssl/x509.h:219:9
+  let EXFLAG_CA* = 16 ## Generated based on boringssl/include/openssl/x509.h:229:9
 when 32 is static:
-  const EXFLAG_SI* = 32 ## Generated based on boringssl/include/openssl/x509.h:222:9
+  const EXFLAG_SI* = 32 ## Generated based on boringssl/include/openssl/x509.h:232:9
 else:
-  let EXFLAG_SI* = 32 ## Generated based on boringssl/include/openssl/x509.h:222:9
+  let EXFLAG_SI* = 32 ## Generated based on boringssl/include/openssl/x509.h:232:9
 when 64 is static:
-  const EXFLAG_V1* = 64 ## Generated based on boringssl/include/openssl/x509.h:224:9
+  const EXFLAG_V1* = 64 ## Generated based on boringssl/include/openssl/x509.h:234:9
 else:
-  let EXFLAG_V1* = 64 ## Generated based on boringssl/include/openssl/x509.h:224:9
+  let EXFLAG_V1* = 64 ## Generated based on boringssl/include/openssl/x509.h:234:9
 when 128 is static:
   const EXFLAG_INVALID* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:228:9
+    ## Generated based on boringssl/include/openssl/x509.h:238:9
 else:
-  let EXFLAG_INVALID* = 128 ## Generated based on boringssl/include/openssl/x509.h:228:9
+  let EXFLAG_INVALID* = 128 ## Generated based on boringssl/include/openssl/x509.h:238:9
 when 256 is static:
-  const EXFLAG_SET* = 256 ## Generated based on boringssl/include/openssl/x509.h:230:9
+  const EXFLAG_SET* = 256 ## Generated based on boringssl/include/openssl/x509.h:240:9
 else:
-  let EXFLAG_SET* = 256 ## Generated based on boringssl/include/openssl/x509.h:230:9
+  let EXFLAG_SET* = 256 ## Generated based on boringssl/include/openssl/x509.h:240:9
 when 512 is static:
   const EXFLAG_CRITICAL* = 512
-    ## Generated based on boringssl/include/openssl/x509.h:233:9
+    ## Generated based on boringssl/include/openssl/x509.h:243:9
 else:
-  let EXFLAG_CRITICAL* = 512 ## Generated based on boringssl/include/openssl/x509.h:233:9
+  let EXFLAG_CRITICAL* = 512 ## Generated based on boringssl/include/openssl/x509.h:243:9
 when 8192 is static:
-  const EXFLAG_SS* = 8192 ## Generated based on boringssl/include/openssl/x509.h:238:9
+  const EXFLAG_SS* = 8192 ## Generated based on boringssl/include/openssl/x509.h:248:9
 else:
-  let EXFLAG_SS* = 8192 ## Generated based on boringssl/include/openssl/x509.h:238:9
+  let EXFLAG_SS* = 8192 ## Generated based on boringssl/include/openssl/x509.h:248:9
 when 128 is static:
   const X509v3_KU_DIGITAL_SIGNATURE* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:255:9
+    ## Generated based on boringssl/include/openssl/x509.h:265:9
 else:
   let X509v3_KU_DIGITAL_SIGNATURE* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:255:9
+    ## Generated based on boringssl/include/openssl/x509.h:265:9
 when 64 is static:
   const X509v3_KU_NON_REPUDIATION* = 64
-    ## Generated based on boringssl/include/openssl/x509.h:256:9
+    ## Generated based on boringssl/include/openssl/x509.h:266:9
 else:
   let X509v3_KU_NON_REPUDIATION* = 64
-    ## Generated based on boringssl/include/openssl/x509.h:256:9
+    ## Generated based on boringssl/include/openssl/x509.h:266:9
 when 32 is static:
   const X509v3_KU_KEY_ENCIPHERMENT* = 32
-    ## Generated based on boringssl/include/openssl/x509.h:257:9
+    ## Generated based on boringssl/include/openssl/x509.h:267:9
 else:
   let X509v3_KU_KEY_ENCIPHERMENT* = 32
-    ## Generated based on boringssl/include/openssl/x509.h:257:9
+    ## Generated based on boringssl/include/openssl/x509.h:267:9
 when 16 is static:
   const X509v3_KU_DATA_ENCIPHERMENT* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:258:9
+    ## Generated based on boringssl/include/openssl/x509.h:268:9
 else:
   let X509v3_KU_DATA_ENCIPHERMENT* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:258:9
+    ## Generated based on boringssl/include/openssl/x509.h:268:9
 when 8 is static:
   const X509v3_KU_KEY_AGREEMENT* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:259:9
+    ## Generated based on boringssl/include/openssl/x509.h:269:9
 else:
   let X509v3_KU_KEY_AGREEMENT* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:259:9
+    ## Generated based on boringssl/include/openssl/x509.h:269:9
 when 4 is static:
   const X509v3_KU_KEY_CERT_SIGN* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:260:9
+    ## Generated based on boringssl/include/openssl/x509.h:270:9
 else:
   let X509v3_KU_KEY_CERT_SIGN* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:260:9
+    ## Generated based on boringssl/include/openssl/x509.h:270:9
 when 2 is static:
   const X509v3_KU_CRL_SIGN* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:261:9
+    ## Generated based on boringssl/include/openssl/x509.h:271:9
 else:
   let X509v3_KU_CRL_SIGN* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:261:9
+    ## Generated based on boringssl/include/openssl/x509.h:271:9
 when 1 is static:
   const X509v3_KU_ENCIPHER_ONLY* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:262:9
+    ## Generated based on boringssl/include/openssl/x509.h:272:9
 else:
   let X509v3_KU_ENCIPHER_ONLY* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:262:9
+    ## Generated based on boringssl/include/openssl/x509.h:272:9
 when 32768 is static:
   const X509v3_KU_DECIPHER_ONLY* = 32768
-    ## Generated based on boringssl/include/openssl/x509.h:263:9
+    ## Generated based on boringssl/include/openssl/x509.h:273:9
 else:
   let X509v3_KU_DECIPHER_ONLY* = 32768
-    ## Generated based on boringssl/include/openssl/x509.h:263:9
+    ## Generated based on boringssl/include/openssl/x509.h:273:9
 when 1 is static:
-  const XKU_SSL_SERVER* = 1 ## Generated based on boringssl/include/openssl/x509.h:282:9
+  const XKU_SSL_SERVER* = 1 ## Generated based on boringssl/include/openssl/x509.h:292:9
 else:
-  let XKU_SSL_SERVER* = 1 ## Generated based on boringssl/include/openssl/x509.h:282:9
+  let XKU_SSL_SERVER* = 1 ## Generated based on boringssl/include/openssl/x509.h:292:9
 when 2 is static:
-  const XKU_SSL_CLIENT* = 2 ## Generated based on boringssl/include/openssl/x509.h:283:9
+  const XKU_SSL_CLIENT* = 2 ## Generated based on boringssl/include/openssl/x509.h:293:9
 else:
-  let XKU_SSL_CLIENT* = 2 ## Generated based on boringssl/include/openssl/x509.h:283:9
+  let XKU_SSL_CLIENT* = 2 ## Generated based on boringssl/include/openssl/x509.h:293:9
 when 4 is static:
-  const XKU_SMIME* = 4 ## Generated based on boringssl/include/openssl/x509.h:284:9
+  const XKU_SMIME* = 4 ## Generated based on boringssl/include/openssl/x509.h:294:9
 else:
-  let XKU_SMIME* = 4 ## Generated based on boringssl/include/openssl/x509.h:284:9
+  let XKU_SMIME* = 4 ## Generated based on boringssl/include/openssl/x509.h:294:9
 when 8 is static:
-  const XKU_CODE_SIGN* = 8 ## Generated based on boringssl/include/openssl/x509.h:285:9
+  const XKU_CODE_SIGN* = 8 ## Generated based on boringssl/include/openssl/x509.h:295:9
 else:
-  let XKU_CODE_SIGN* = 8 ## Generated based on boringssl/include/openssl/x509.h:285:9
+  let XKU_CODE_SIGN* = 8 ## Generated based on boringssl/include/openssl/x509.h:295:9
 when 16 is static:
-  const XKU_SGC* = 16 ## Generated based on boringssl/include/openssl/x509.h:286:9
+  const XKU_SGC* = 16 ## Generated based on boringssl/include/openssl/x509.h:296:9
 else:
-  let XKU_SGC* = 16 ## Generated based on boringssl/include/openssl/x509.h:286:9
+  let XKU_SGC* = 16 ## Generated based on boringssl/include/openssl/x509.h:296:9
 when 32 is static:
-  const XKU_OCSP_SIGN* = 32 ## Generated based on boringssl/include/openssl/x509.h:287:9
+  const XKU_OCSP_SIGN* = 32 ## Generated based on boringssl/include/openssl/x509.h:297:9
 else:
-  let XKU_OCSP_SIGN* = 32 ## Generated based on boringssl/include/openssl/x509.h:287:9
+  let XKU_OCSP_SIGN* = 32 ## Generated based on boringssl/include/openssl/x509.h:297:9
 when 64 is static:
-  const XKU_TIMESTAMP* = 64 ## Generated based on boringssl/include/openssl/x509.h:288:9
+  const XKU_TIMESTAMP* = 64 ## Generated based on boringssl/include/openssl/x509.h:298:9
 else:
-  let XKU_TIMESTAMP* = 64 ## Generated based on boringssl/include/openssl/x509.h:288:9
+  let XKU_TIMESTAMP* = 64 ## Generated based on boringssl/include/openssl/x509.h:298:9
 when 128 is static:
-  const XKU_DVCS* = 128 ## Generated based on boringssl/include/openssl/x509.h:289:9
+  const XKU_DVCS* = 128 ## Generated based on boringssl/include/openssl/x509.h:299:9
 else:
-  let XKU_DVCS* = 128 ## Generated based on boringssl/include/openssl/x509.h:289:9
+  let XKU_DVCS* = 128 ## Generated based on boringssl/include/openssl/x509.h:299:9
 when 256 is static:
-  const XKU_ANYEKU* = 256 ## Generated based on boringssl/include/openssl/x509.h:290:9
+  const XKU_ANYEKU* = 256 ## Generated based on boringssl/include/openssl/x509.h:300:9
 else:
-  let XKU_ANYEKU* = 256 ## Generated based on boringssl/include/openssl/x509.h:290:9
+  let XKU_ANYEKU* = 256 ## Generated based on boringssl/include/openssl/x509.h:300:9
 when 0 is static:
   const X509_CRL_VERSION_1* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:747:9
+    ## Generated based on boringssl/include/openssl/x509.h:760:9
 else:
   let X509_CRL_VERSION_1* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:747:9
+    ## Generated based on boringssl/include/openssl/x509.h:760:9
 when 1 is static:
   const X509_CRL_VERSION_2* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:748:9
+    ## Generated based on boringssl/include/openssl/x509.h:761:9
 else:
   let X509_CRL_VERSION_2* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:748:9
+    ## Generated based on boringssl/include/openssl/x509.h:761:9
 when 0 is static:
   const X509_REQ_VERSION_1* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:1126:9
+    ## Generated based on boringssl/include/openssl/x509.h:1145:9
 else:
   let X509_REQ_VERSION_1* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:1126:9
+    ## Generated based on boringssl/include/openssl/x509.h:1145:9
 when cast[clong](15'i64) is static:
   const X509V3_ADD_OP_MASK* = cast[clong](15'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1916:9
+    ## Generated based on boringssl/include/openssl/x509.h:1947:9
 else:
   let X509V3_ADD_OP_MASK* = cast[clong](15'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1916:9
+    ## Generated based on boringssl/include/openssl/x509.h:1947:9
 when cast[clong](0'i64) is static:
   const X509V3_ADD_DEFAULT* = cast[clong](0'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1920:9
+    ## Generated based on boringssl/include/openssl/x509.h:1951:9
 else:
   let X509V3_ADD_DEFAULT* = cast[clong](0'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1920:9
+    ## Generated based on boringssl/include/openssl/x509.h:1951:9
 when cast[clong](1'i64) is static:
   const X509V3_ADD_APPEND* = cast[clong](1'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1924:9
+    ## Generated based on boringssl/include/openssl/x509.h:1955:9
 else:
   let X509V3_ADD_APPEND* = cast[clong](1'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1924:9
+    ## Generated based on boringssl/include/openssl/x509.h:1955:9
 when cast[clong](2'i64) is static:
   const X509V3_ADD_REPLACE* = cast[clong](2'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1928:9
+    ## Generated based on boringssl/include/openssl/x509.h:1959:9
 else:
   let X509V3_ADD_REPLACE* = cast[clong](2'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1928:9
+    ## Generated based on boringssl/include/openssl/x509.h:1959:9
 when cast[clong](3'i64) is static:
   const X509V3_ADD_REPLACE_EXISTING* = cast[clong](3'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1932:9
+    ## Generated based on boringssl/include/openssl/x509.h:1963:9
 else:
   let X509V3_ADD_REPLACE_EXISTING* = cast[clong](3'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1932:9
+    ## Generated based on boringssl/include/openssl/x509.h:1963:9
 when cast[clong](4'i64) is static:
   const X509V3_ADD_KEEP_EXISTING* = cast[clong](4'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1936:9
+    ## Generated based on boringssl/include/openssl/x509.h:1967:9
 else:
   let X509V3_ADD_KEEP_EXISTING* = cast[clong](4'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1936:9
+    ## Generated based on boringssl/include/openssl/x509.h:1967:9
 when cast[clong](5'i64) is static:
   const X509V3_ADD_DELETE* = cast[clong](5'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1941:9
+    ## Generated based on boringssl/include/openssl/x509.h:1972:9
 else:
   let X509V3_ADD_DELETE* = cast[clong](5'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:1941:9
+    ## Generated based on boringssl/include/openssl/x509.h:1972:9
 when 16 is static:
   const X509V3_ADD_SILENT* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:1947:9
+    ## Generated based on boringssl/include/openssl/x509.h:1978:9
 else:
   let X509V3_ADD_SILENT* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:1947:9
+    ## Generated based on boringssl/include/openssl/x509.h:1978:9
 when 0 is static:
-  const GEN_OTHERNAME* = 0 ## Generated based on boringssl/include/openssl/x509.h:2055:9
+  const GEN_OTHERNAME* = 0 ## Generated based on boringssl/include/openssl/x509.h:2086:9
 else:
-  let GEN_OTHERNAME* = 0 ## Generated based on boringssl/include/openssl/x509.h:2055:9
+  let GEN_OTHERNAME* = 0 ## Generated based on boringssl/include/openssl/x509.h:2086:9
 when 1 is static:
-  const GEN_EMAIL* = 1 ## Generated based on boringssl/include/openssl/x509.h:2056:9
+  const GEN_EMAIL* = 1 ## Generated based on boringssl/include/openssl/x509.h:2087:9
 else:
-  let GEN_EMAIL* = 1 ## Generated based on boringssl/include/openssl/x509.h:2056:9
+  let GEN_EMAIL* = 1 ## Generated based on boringssl/include/openssl/x509.h:2087:9
 when 2 is static:
-  const GEN_DNS* = 2 ## Generated based on boringssl/include/openssl/x509.h:2057:9
+  const GEN_DNS* = 2 ## Generated based on boringssl/include/openssl/x509.h:2088:9
 else:
-  let GEN_DNS* = 2 ## Generated based on boringssl/include/openssl/x509.h:2057:9
+  let GEN_DNS* = 2 ## Generated based on boringssl/include/openssl/x509.h:2088:9
 when 3 is static:
-  const GEN_X400* = 3 ## Generated based on boringssl/include/openssl/x509.h:2058:9
+  const GEN_X400* = 3 ## Generated based on boringssl/include/openssl/x509.h:2089:9
 else:
-  let GEN_X400* = 3 ## Generated based on boringssl/include/openssl/x509.h:2058:9
+  let GEN_X400* = 3 ## Generated based on boringssl/include/openssl/x509.h:2089:9
 when 4 is static:
-  const GEN_DIRNAME* = 4 ## Generated based on boringssl/include/openssl/x509.h:2059:9
+  const GEN_DIRNAME* = 4 ## Generated based on boringssl/include/openssl/x509.h:2090:9
 else:
-  let GEN_DIRNAME* = 4 ## Generated based on boringssl/include/openssl/x509.h:2059:9
+  let GEN_DIRNAME* = 4 ## Generated based on boringssl/include/openssl/x509.h:2090:9
 when 5 is static:
-  const GEN_EDIPARTY* = 5 ## Generated based on boringssl/include/openssl/x509.h:2060:9
+  const GEN_EDIPARTY* = 5 ## Generated based on boringssl/include/openssl/x509.h:2091:9
 else:
-  let GEN_EDIPARTY* = 5 ## Generated based on boringssl/include/openssl/x509.h:2060:9
+  let GEN_EDIPARTY* = 5 ## Generated based on boringssl/include/openssl/x509.h:2091:9
 when 6 is static:
-  const GEN_URI* = 6 ## Generated based on boringssl/include/openssl/x509.h:2061:9
+  const GEN_URI* = 6 ## Generated based on boringssl/include/openssl/x509.h:2092:9
 else:
-  let GEN_URI* = 6 ## Generated based on boringssl/include/openssl/x509.h:2061:9
+  let GEN_URI* = 6 ## Generated based on boringssl/include/openssl/x509.h:2092:9
 when 7 is static:
-  const GEN_IPADD* = 7 ## Generated based on boringssl/include/openssl/x509.h:2062:9
+  const GEN_IPADD* = 7 ## Generated based on boringssl/include/openssl/x509.h:2093:9
 else:
-  let GEN_IPADD* = 7 ## Generated based on boringssl/include/openssl/x509.h:2062:9
+  let GEN_IPADD* = 7 ## Generated based on boringssl/include/openssl/x509.h:2093:9
 when 8 is static:
-  const GEN_RID* = 8 ## Generated based on boringssl/include/openssl/x509.h:2063:9
+  const GEN_RID* = 8 ## Generated based on boringssl/include/openssl/x509.h:2094:9
 else:
-  let GEN_RID* = 8 ## Generated based on boringssl/include/openssl/x509.h:2063:9
+  let GEN_RID* = 8 ## Generated based on boringssl/include/openssl/x509.h:2094:9
 when 0 is static:
-  const X509_LU_NONE* = 0 ## Generated based on boringssl/include/openssl/x509.h:2926:9
+  const X509_LU_NONE* = 0 ## Generated based on boringssl/include/openssl/x509.h:2966:9
 else:
-  let X509_LU_NONE* = 0 ## Generated based on boringssl/include/openssl/x509.h:2926:9
+  let X509_LU_NONE* = 0 ## Generated based on boringssl/include/openssl/x509.h:2966:9
 when 1 is static:
-  const X509_LU_X509* = 1 ## Generated based on boringssl/include/openssl/x509.h:2927:9
+  const X509_LU_X509* = 1 ## Generated based on boringssl/include/openssl/x509.h:2967:9
 else:
-  let X509_LU_X509* = 1 ## Generated based on boringssl/include/openssl/x509.h:2927:9
+  let X509_LU_X509* = 1 ## Generated based on boringssl/include/openssl/x509.h:2967:9
 when 2 is static:
-  const X509_LU_CRL* = 2 ## Generated based on boringssl/include/openssl/x509.h:2928:9
+  const X509_LU_CRL* = 2 ## Generated based on boringssl/include/openssl/x509.h:2968:9
 else:
-  let X509_LU_CRL* = 2 ## Generated based on boringssl/include/openssl/x509.h:2928:9
+  let X509_LU_CRL* = 2 ## Generated based on boringssl/include/openssl/x509.h:2968:9
 when 3 is static:
-  const X509_LU_PKEY* = 3 ## Generated based on boringssl/include/openssl/x509.h:2929:9
+  const X509_LU_PKEY* = 3 ## Generated based on boringssl/include/openssl/x509.h:2969:9
 else:
-  let X509_LU_PKEY* = 3 ## Generated based on boringssl/include/openssl/x509.h:2929:9
+  let X509_LU_PKEY* = 3 ## Generated based on boringssl/include/openssl/x509.h:2969:9
 when 0 is static:
-  const X509_V_OK* = 0 ## Generated based on boringssl/include/openssl/x509.h:3016:9
+  const X509_V_OK* = 0 ## Generated based on boringssl/include/openssl/x509.h:3056:9
 else:
-  let X509_V_OK* = 0 ## Generated based on boringssl/include/openssl/x509.h:3016:9
+  let X509_V_OK* = 0 ## Generated based on boringssl/include/openssl/x509.h:3056:9
 when 1 is static:
   const X509_V_ERR_UNSPECIFIED* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3017:9
+    ## Generated based on boringssl/include/openssl/x509.h:3057:9
 else:
   let X509_V_ERR_UNSPECIFIED* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3017:9
+    ## Generated based on boringssl/include/openssl/x509.h:3057:9
 when 2 is static:
   const X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3018:9
+    ## Generated based on boringssl/include/openssl/x509.h:3058:9
 else:
   let X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3018:9
+    ## Generated based on boringssl/include/openssl/x509.h:3058:9
 when 3 is static:
   const X509_V_ERR_UNABLE_TO_GET_CRL* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3019:9
+    ## Generated based on boringssl/include/openssl/x509.h:3059:9
 else:
   let X509_V_ERR_UNABLE_TO_GET_CRL* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3019:9
+    ## Generated based on boringssl/include/openssl/x509.h:3059:9
 when 4 is static:
   const X509_V_ERR_UNABLE_TO_DECRYPT_CERT_SIGNATURE* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3020:9
+    ## Generated based on boringssl/include/openssl/x509.h:3060:9
 else:
   let X509_V_ERR_UNABLE_TO_DECRYPT_CERT_SIGNATURE* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3020:9
+    ## Generated based on boringssl/include/openssl/x509.h:3060:9
 when 5 is static:
   const X509_V_ERR_UNABLE_TO_DECRYPT_CRL_SIGNATURE* = 5
-    ## Generated based on boringssl/include/openssl/x509.h:3021:9
+    ## Generated based on boringssl/include/openssl/x509.h:3061:9
 else:
   let X509_V_ERR_UNABLE_TO_DECRYPT_CRL_SIGNATURE* = 5
-    ## Generated based on boringssl/include/openssl/x509.h:3021:9
+    ## Generated based on boringssl/include/openssl/x509.h:3061:9
 when 6 is static:
   const X509_V_ERR_UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY* = 6
-    ## Generated based on boringssl/include/openssl/x509.h:3022:9
+    ## Generated based on boringssl/include/openssl/x509.h:3062:9
 else:
   let X509_V_ERR_UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY* = 6
-    ## Generated based on boringssl/include/openssl/x509.h:3022:9
+    ## Generated based on boringssl/include/openssl/x509.h:3062:9
 when 7 is static:
   const X509_V_ERR_CERT_SIGNATURE_FAILURE* = 7
-    ## Generated based on boringssl/include/openssl/x509.h:3023:9
+    ## Generated based on boringssl/include/openssl/x509.h:3063:9
 else:
   let X509_V_ERR_CERT_SIGNATURE_FAILURE* = 7
-    ## Generated based on boringssl/include/openssl/x509.h:3023:9
+    ## Generated based on boringssl/include/openssl/x509.h:3063:9
 when 8 is static:
   const X509_V_ERR_CRL_SIGNATURE_FAILURE* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:3024:9
+    ## Generated based on boringssl/include/openssl/x509.h:3064:9
 else:
   let X509_V_ERR_CRL_SIGNATURE_FAILURE* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:3024:9
+    ## Generated based on boringssl/include/openssl/x509.h:3064:9
 when 9 is static:
   const X509_V_ERR_CERT_NOT_YET_VALID* = 9
-    ## Generated based on boringssl/include/openssl/x509.h:3025:9
+    ## Generated based on boringssl/include/openssl/x509.h:3065:9
 else:
   let X509_V_ERR_CERT_NOT_YET_VALID* = 9
-    ## Generated based on boringssl/include/openssl/x509.h:3025:9
+    ## Generated based on boringssl/include/openssl/x509.h:3065:9
 when 10 is static:
   const X509_V_ERR_CERT_HAS_EXPIRED* = 10
-    ## Generated based on boringssl/include/openssl/x509.h:3026:9
+    ## Generated based on boringssl/include/openssl/x509.h:3066:9
 else:
   let X509_V_ERR_CERT_HAS_EXPIRED* = 10
-    ## Generated based on boringssl/include/openssl/x509.h:3026:9
+    ## Generated based on boringssl/include/openssl/x509.h:3066:9
 when 11 is static:
   const X509_V_ERR_CRL_NOT_YET_VALID* = 11
-    ## Generated based on boringssl/include/openssl/x509.h:3027:9
+    ## Generated based on boringssl/include/openssl/x509.h:3067:9
 else:
   let X509_V_ERR_CRL_NOT_YET_VALID* = 11
-    ## Generated based on boringssl/include/openssl/x509.h:3027:9
+    ## Generated based on boringssl/include/openssl/x509.h:3067:9
 when 12 is static:
   const X509_V_ERR_CRL_HAS_EXPIRED* = 12
-    ## Generated based on boringssl/include/openssl/x509.h:3028:9
+    ## Generated based on boringssl/include/openssl/x509.h:3068:9
 else:
   let X509_V_ERR_CRL_HAS_EXPIRED* = 12
-    ## Generated based on boringssl/include/openssl/x509.h:3028:9
+    ## Generated based on boringssl/include/openssl/x509.h:3068:9
 when 13 is static:
   const X509_V_ERR_ERROR_IN_CERT_NOT_BEFORE_FIELD* = 13
-    ## Generated based on boringssl/include/openssl/x509.h:3029:9
+    ## Generated based on boringssl/include/openssl/x509.h:3069:9
 else:
   let X509_V_ERR_ERROR_IN_CERT_NOT_BEFORE_FIELD* = 13
-    ## Generated based on boringssl/include/openssl/x509.h:3029:9
+    ## Generated based on boringssl/include/openssl/x509.h:3069:9
 when 14 is static:
   const X509_V_ERR_ERROR_IN_CERT_NOT_AFTER_FIELD* = 14
-    ## Generated based on boringssl/include/openssl/x509.h:3030:9
+    ## Generated based on boringssl/include/openssl/x509.h:3070:9
 else:
   let X509_V_ERR_ERROR_IN_CERT_NOT_AFTER_FIELD* = 14
-    ## Generated based on boringssl/include/openssl/x509.h:3030:9
+    ## Generated based on boringssl/include/openssl/x509.h:3070:9
 when 15 is static:
   const X509_V_ERR_ERROR_IN_CRL_LAST_UPDATE_FIELD* = 15
-    ## Generated based on boringssl/include/openssl/x509.h:3031:9
+    ## Generated based on boringssl/include/openssl/x509.h:3071:9
 else:
   let X509_V_ERR_ERROR_IN_CRL_LAST_UPDATE_FIELD* = 15
-    ## Generated based on boringssl/include/openssl/x509.h:3031:9
+    ## Generated based on boringssl/include/openssl/x509.h:3071:9
 when 16 is static:
   const X509_V_ERR_ERROR_IN_CRL_NEXT_UPDATE_FIELD* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:3032:9
+    ## Generated based on boringssl/include/openssl/x509.h:3072:9
 else:
   let X509_V_ERR_ERROR_IN_CRL_NEXT_UPDATE_FIELD* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:3032:9
+    ## Generated based on boringssl/include/openssl/x509.h:3072:9
 when 17 is static:
   const X509_V_ERR_OUT_OF_MEM* = 17
-    ## Generated based on boringssl/include/openssl/x509.h:3033:9
+    ## Generated based on boringssl/include/openssl/x509.h:3073:9
 else:
   let X509_V_ERR_OUT_OF_MEM* = 17
-    ## Generated based on boringssl/include/openssl/x509.h:3033:9
+    ## Generated based on boringssl/include/openssl/x509.h:3073:9
 when 18 is static:
   const X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT* = 18
-    ## Generated based on boringssl/include/openssl/x509.h:3034:9
+    ## Generated based on boringssl/include/openssl/x509.h:3074:9
 else:
   let X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT* = 18
-    ## Generated based on boringssl/include/openssl/x509.h:3034:9
+    ## Generated based on boringssl/include/openssl/x509.h:3074:9
 when 19 is static:
   const X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN* = 19
-    ## Generated based on boringssl/include/openssl/x509.h:3035:9
+    ## Generated based on boringssl/include/openssl/x509.h:3075:9
 else:
   let X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN* = 19
-    ## Generated based on boringssl/include/openssl/x509.h:3035:9
+    ## Generated based on boringssl/include/openssl/x509.h:3075:9
 when 20 is static:
   const X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY* = 20
-    ## Generated based on boringssl/include/openssl/x509.h:3036:9
+    ## Generated based on boringssl/include/openssl/x509.h:3076:9
 else:
   let X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY* = 20
-    ## Generated based on boringssl/include/openssl/x509.h:3036:9
+    ## Generated based on boringssl/include/openssl/x509.h:3076:9
 when 21 is static:
   const X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE* = 21
-    ## Generated based on boringssl/include/openssl/x509.h:3037:9
+    ## Generated based on boringssl/include/openssl/x509.h:3077:9
 else:
   let X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE* = 21
-    ## Generated based on boringssl/include/openssl/x509.h:3037:9
+    ## Generated based on boringssl/include/openssl/x509.h:3077:9
 when 22 is static:
   const X509_V_ERR_CERT_CHAIN_TOO_LONG* = 22
-    ## Generated based on boringssl/include/openssl/x509.h:3038:9
+    ## Generated based on boringssl/include/openssl/x509.h:3078:9
 else:
   let X509_V_ERR_CERT_CHAIN_TOO_LONG* = 22
-    ## Generated based on boringssl/include/openssl/x509.h:3038:9
+    ## Generated based on boringssl/include/openssl/x509.h:3078:9
 when 23 is static:
   const X509_V_ERR_CERT_REVOKED* = 23
-    ## Generated based on boringssl/include/openssl/x509.h:3039:9
+    ## Generated based on boringssl/include/openssl/x509.h:3079:9
 else:
   let X509_V_ERR_CERT_REVOKED* = 23
-    ## Generated based on boringssl/include/openssl/x509.h:3039:9
+    ## Generated based on boringssl/include/openssl/x509.h:3079:9
 when 24 is static:
   const X509_V_ERR_INVALID_CA* = 24
-    ## Generated based on boringssl/include/openssl/x509.h:3040:9
+    ## Generated based on boringssl/include/openssl/x509.h:3080:9
 else:
   let X509_V_ERR_INVALID_CA* = 24
-    ## Generated based on boringssl/include/openssl/x509.h:3040:9
+    ## Generated based on boringssl/include/openssl/x509.h:3080:9
 when 25 is static:
   const X509_V_ERR_PATH_LENGTH_EXCEEDED* = 25
-    ## Generated based on boringssl/include/openssl/x509.h:3041:9
+    ## Generated based on boringssl/include/openssl/x509.h:3081:9
 else:
   let X509_V_ERR_PATH_LENGTH_EXCEEDED* = 25
-    ## Generated based on boringssl/include/openssl/x509.h:3041:9
+    ## Generated based on boringssl/include/openssl/x509.h:3081:9
 when 26 is static:
   const X509_V_ERR_INVALID_PURPOSE* = 26
-    ## Generated based on boringssl/include/openssl/x509.h:3042:9
+    ## Generated based on boringssl/include/openssl/x509.h:3082:9
 else:
   let X509_V_ERR_INVALID_PURPOSE* = 26
-    ## Generated based on boringssl/include/openssl/x509.h:3042:9
+    ## Generated based on boringssl/include/openssl/x509.h:3082:9
 when 27 is static:
   const X509_V_ERR_CERT_UNTRUSTED* = 27
-    ## Generated based on boringssl/include/openssl/x509.h:3043:9
+    ## Generated based on boringssl/include/openssl/x509.h:3083:9
 else:
   let X509_V_ERR_CERT_UNTRUSTED* = 27
-    ## Generated based on boringssl/include/openssl/x509.h:3043:9
+    ## Generated based on boringssl/include/openssl/x509.h:3083:9
 when 28 is static:
   const X509_V_ERR_CERT_REJECTED* = 28
-    ## Generated based on boringssl/include/openssl/x509.h:3044:9
+    ## Generated based on boringssl/include/openssl/x509.h:3084:9
 else:
   let X509_V_ERR_CERT_REJECTED* = 28
-    ## Generated based on boringssl/include/openssl/x509.h:3044:9
+    ## Generated based on boringssl/include/openssl/x509.h:3084:9
 when 29 is static:
   const X509_V_ERR_SUBJECT_ISSUER_MISMATCH* = 29
-    ## Generated based on boringssl/include/openssl/x509.h:3045:9
+    ## Generated based on boringssl/include/openssl/x509.h:3085:9
 else:
   let X509_V_ERR_SUBJECT_ISSUER_MISMATCH* = 29
-    ## Generated based on boringssl/include/openssl/x509.h:3045:9
+    ## Generated based on boringssl/include/openssl/x509.h:3085:9
 when 30 is static:
   const X509_V_ERR_AKID_SKID_MISMATCH* = 30
-    ## Generated based on boringssl/include/openssl/x509.h:3046:9
+    ## Generated based on boringssl/include/openssl/x509.h:3086:9
 else:
   let X509_V_ERR_AKID_SKID_MISMATCH* = 30
-    ## Generated based on boringssl/include/openssl/x509.h:3046:9
+    ## Generated based on boringssl/include/openssl/x509.h:3086:9
 when 31 is static:
   const X509_V_ERR_AKID_ISSUER_SERIAL_MISMATCH* = 31
-    ## Generated based on boringssl/include/openssl/x509.h:3047:9
+    ## Generated based on boringssl/include/openssl/x509.h:3087:9
 else:
   let X509_V_ERR_AKID_ISSUER_SERIAL_MISMATCH* = 31
-    ## Generated based on boringssl/include/openssl/x509.h:3047:9
+    ## Generated based on boringssl/include/openssl/x509.h:3087:9
 when 32 is static:
   const X509_V_ERR_KEYUSAGE_NO_CERTSIGN* = 32
-    ## Generated based on boringssl/include/openssl/x509.h:3048:9
+    ## Generated based on boringssl/include/openssl/x509.h:3088:9
 else:
   let X509_V_ERR_KEYUSAGE_NO_CERTSIGN* = 32
-    ## Generated based on boringssl/include/openssl/x509.h:3048:9
+    ## Generated based on boringssl/include/openssl/x509.h:3088:9
 when 33 is static:
   const X509_V_ERR_UNABLE_TO_GET_CRL_ISSUER* = 33
-    ## Generated based on boringssl/include/openssl/x509.h:3049:9
+    ## Generated based on boringssl/include/openssl/x509.h:3089:9
 else:
   let X509_V_ERR_UNABLE_TO_GET_CRL_ISSUER* = 33
-    ## Generated based on boringssl/include/openssl/x509.h:3049:9
+    ## Generated based on boringssl/include/openssl/x509.h:3089:9
 when 34 is static:
   const X509_V_ERR_UNHANDLED_CRITICAL_EXTENSION* = 34
-    ## Generated based on boringssl/include/openssl/x509.h:3050:9
+    ## Generated based on boringssl/include/openssl/x509.h:3090:9
 else:
   let X509_V_ERR_UNHANDLED_CRITICAL_EXTENSION* = 34
-    ## Generated based on boringssl/include/openssl/x509.h:3050:9
+    ## Generated based on boringssl/include/openssl/x509.h:3090:9
 when 35 is static:
   const X509_V_ERR_KEYUSAGE_NO_CRL_SIGN* = 35
-    ## Generated based on boringssl/include/openssl/x509.h:3051:9
+    ## Generated based on boringssl/include/openssl/x509.h:3091:9
 else:
   let X509_V_ERR_KEYUSAGE_NO_CRL_SIGN* = 35
-    ## Generated based on boringssl/include/openssl/x509.h:3051:9
+    ## Generated based on boringssl/include/openssl/x509.h:3091:9
 when 36 is static:
   const X509_V_ERR_UNHANDLED_CRITICAL_CRL_EXTENSION* = 36
-    ## Generated based on boringssl/include/openssl/x509.h:3052:9
+    ## Generated based on boringssl/include/openssl/x509.h:3092:9
 else:
   let X509_V_ERR_UNHANDLED_CRITICAL_CRL_EXTENSION* = 36
-    ## Generated based on boringssl/include/openssl/x509.h:3052:9
+    ## Generated based on boringssl/include/openssl/x509.h:3092:9
 when 37 is static:
   const X509_V_ERR_INVALID_NON_CA* = 37
-    ## Generated based on boringssl/include/openssl/x509.h:3053:9
+    ## Generated based on boringssl/include/openssl/x509.h:3093:9
 else:
   let X509_V_ERR_INVALID_NON_CA* = 37
-    ## Generated based on boringssl/include/openssl/x509.h:3053:9
+    ## Generated based on boringssl/include/openssl/x509.h:3093:9
 when 38 is static:
   const X509_V_ERR_PROXY_PATH_LENGTH_EXCEEDED* = 38
-    ## Generated based on boringssl/include/openssl/x509.h:3054:9
+    ## Generated based on boringssl/include/openssl/x509.h:3094:9
 else:
   let X509_V_ERR_PROXY_PATH_LENGTH_EXCEEDED* = 38
-    ## Generated based on boringssl/include/openssl/x509.h:3054:9
+    ## Generated based on boringssl/include/openssl/x509.h:3094:9
 when 39 is static:
   const X509_V_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE* = 39
-    ## Generated based on boringssl/include/openssl/x509.h:3055:9
+    ## Generated based on boringssl/include/openssl/x509.h:3095:9
 else:
   let X509_V_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE* = 39
-    ## Generated based on boringssl/include/openssl/x509.h:3055:9
+    ## Generated based on boringssl/include/openssl/x509.h:3095:9
 when 40 is static:
   const X509_V_ERR_PROXY_CERTIFICATES_NOT_ALLOWED* = 40
-    ## Generated based on boringssl/include/openssl/x509.h:3056:9
+    ## Generated based on boringssl/include/openssl/x509.h:3096:9
 else:
   let X509_V_ERR_PROXY_CERTIFICATES_NOT_ALLOWED* = 40
-    ## Generated based on boringssl/include/openssl/x509.h:3056:9
+    ## Generated based on boringssl/include/openssl/x509.h:3096:9
 when 41 is static:
   const X509_V_ERR_INVALID_EXTENSION* = 41
-    ## Generated based on boringssl/include/openssl/x509.h:3057:9
+    ## Generated based on boringssl/include/openssl/x509.h:3097:9
 else:
   let X509_V_ERR_INVALID_EXTENSION* = 41
-    ## Generated based on boringssl/include/openssl/x509.h:3057:9
+    ## Generated based on boringssl/include/openssl/x509.h:3097:9
 when 42 is static:
   const X509_V_ERR_INVALID_POLICY_EXTENSION* = 42
-    ## Generated based on boringssl/include/openssl/x509.h:3058:9
+    ## Generated based on boringssl/include/openssl/x509.h:3098:9
 else:
   let X509_V_ERR_INVALID_POLICY_EXTENSION* = 42
-    ## Generated based on boringssl/include/openssl/x509.h:3058:9
+    ## Generated based on boringssl/include/openssl/x509.h:3098:9
 when 43 is static:
   const X509_V_ERR_NO_EXPLICIT_POLICY* = 43
-    ## Generated based on boringssl/include/openssl/x509.h:3059:9
+    ## Generated based on boringssl/include/openssl/x509.h:3099:9
 else:
   let X509_V_ERR_NO_EXPLICIT_POLICY* = 43
-    ## Generated based on boringssl/include/openssl/x509.h:3059:9
+    ## Generated based on boringssl/include/openssl/x509.h:3099:9
 when 44 is static:
   const X509_V_ERR_DIFFERENT_CRL_SCOPE* = 44
-    ## Generated based on boringssl/include/openssl/x509.h:3060:9
+    ## Generated based on boringssl/include/openssl/x509.h:3100:9
 else:
   let X509_V_ERR_DIFFERENT_CRL_SCOPE* = 44
-    ## Generated based on boringssl/include/openssl/x509.h:3060:9
+    ## Generated based on boringssl/include/openssl/x509.h:3100:9
 when 45 is static:
   const X509_V_ERR_UNSUPPORTED_EXTENSION_FEATURE* = 45
-    ## Generated based on boringssl/include/openssl/x509.h:3061:9
+    ## Generated based on boringssl/include/openssl/x509.h:3101:9
 else:
   let X509_V_ERR_UNSUPPORTED_EXTENSION_FEATURE* = 45
-    ## Generated based on boringssl/include/openssl/x509.h:3061:9
+    ## Generated based on boringssl/include/openssl/x509.h:3101:9
 when 46 is static:
   const X509_V_ERR_UNNESTED_RESOURCE* = 46
-    ## Generated based on boringssl/include/openssl/x509.h:3062:9
+    ## Generated based on boringssl/include/openssl/x509.h:3102:9
 else:
   let X509_V_ERR_UNNESTED_RESOURCE* = 46
-    ## Generated based on boringssl/include/openssl/x509.h:3062:9
+    ## Generated based on boringssl/include/openssl/x509.h:3102:9
 when 47 is static:
   const X509_V_ERR_PERMITTED_VIOLATION* = 47
-    ## Generated based on boringssl/include/openssl/x509.h:3063:9
+    ## Generated based on boringssl/include/openssl/x509.h:3103:9
 else:
   let X509_V_ERR_PERMITTED_VIOLATION* = 47
-    ## Generated based on boringssl/include/openssl/x509.h:3063:9
+    ## Generated based on boringssl/include/openssl/x509.h:3103:9
 when 48 is static:
   const X509_V_ERR_EXCLUDED_VIOLATION* = 48
-    ## Generated based on boringssl/include/openssl/x509.h:3064:9
+    ## Generated based on boringssl/include/openssl/x509.h:3104:9
 else:
   let X509_V_ERR_EXCLUDED_VIOLATION* = 48
-    ## Generated based on boringssl/include/openssl/x509.h:3064:9
+    ## Generated based on boringssl/include/openssl/x509.h:3104:9
 when 49 is static:
   const X509_V_ERR_SUBTREE_MINMAX* = 49
-    ## Generated based on boringssl/include/openssl/x509.h:3065:9
+    ## Generated based on boringssl/include/openssl/x509.h:3105:9
 else:
   let X509_V_ERR_SUBTREE_MINMAX* = 49
-    ## Generated based on boringssl/include/openssl/x509.h:3065:9
+    ## Generated based on boringssl/include/openssl/x509.h:3105:9
 when 50 is static:
   const X509_V_ERR_APPLICATION_VERIFICATION* = 50
-    ## Generated based on boringssl/include/openssl/x509.h:3066:9
+    ## Generated based on boringssl/include/openssl/x509.h:3106:9
 else:
   let X509_V_ERR_APPLICATION_VERIFICATION* = 50
-    ## Generated based on boringssl/include/openssl/x509.h:3066:9
+    ## Generated based on boringssl/include/openssl/x509.h:3106:9
 when 51 is static:
   const X509_V_ERR_UNSUPPORTED_CONSTRAINT_TYPE* = 51
-    ## Generated based on boringssl/include/openssl/x509.h:3067:9
+    ## Generated based on boringssl/include/openssl/x509.h:3107:9
 else:
   let X509_V_ERR_UNSUPPORTED_CONSTRAINT_TYPE* = 51
-    ## Generated based on boringssl/include/openssl/x509.h:3067:9
+    ## Generated based on boringssl/include/openssl/x509.h:3107:9
 when 52 is static:
   const X509_V_ERR_UNSUPPORTED_CONSTRAINT_SYNTAX* = 52
-    ## Generated based on boringssl/include/openssl/x509.h:3068:9
+    ## Generated based on boringssl/include/openssl/x509.h:3108:9
 else:
   let X509_V_ERR_UNSUPPORTED_CONSTRAINT_SYNTAX* = 52
-    ## Generated based on boringssl/include/openssl/x509.h:3068:9
+    ## Generated based on boringssl/include/openssl/x509.h:3108:9
 when 53 is static:
   const X509_V_ERR_UNSUPPORTED_NAME_SYNTAX* = 53
-    ## Generated based on boringssl/include/openssl/x509.h:3069:9
+    ## Generated based on boringssl/include/openssl/x509.h:3109:9
 else:
   let X509_V_ERR_UNSUPPORTED_NAME_SYNTAX* = 53
-    ## Generated based on boringssl/include/openssl/x509.h:3069:9
+    ## Generated based on boringssl/include/openssl/x509.h:3109:9
 when 54 is static:
   const X509_V_ERR_CRL_PATH_VALIDATION_ERROR* = 54
-    ## Generated based on boringssl/include/openssl/x509.h:3070:9
+    ## Generated based on boringssl/include/openssl/x509.h:3110:9
 else:
   let X509_V_ERR_CRL_PATH_VALIDATION_ERROR* = 54
-    ## Generated based on boringssl/include/openssl/x509.h:3070:9
+    ## Generated based on boringssl/include/openssl/x509.h:3110:9
 when 62 is static:
   const X509_V_ERR_HOSTNAME_MISMATCH* = 62
-    ## Generated based on boringssl/include/openssl/x509.h:3071:9
+    ## Generated based on boringssl/include/openssl/x509.h:3111:9
 else:
   let X509_V_ERR_HOSTNAME_MISMATCH* = 62
-    ## Generated based on boringssl/include/openssl/x509.h:3071:9
+    ## Generated based on boringssl/include/openssl/x509.h:3111:9
 when 63 is static:
   const X509_V_ERR_EMAIL_MISMATCH* = 63
-    ## Generated based on boringssl/include/openssl/x509.h:3072:9
+    ## Generated based on boringssl/include/openssl/x509.h:3112:9
 else:
   let X509_V_ERR_EMAIL_MISMATCH* = 63
-    ## Generated based on boringssl/include/openssl/x509.h:3072:9
+    ## Generated based on boringssl/include/openssl/x509.h:3112:9
 when 64 is static:
   const X509_V_ERR_IP_ADDRESS_MISMATCH* = 64
-    ## Generated based on boringssl/include/openssl/x509.h:3073:9
+    ## Generated based on boringssl/include/openssl/x509.h:3113:9
 else:
   let X509_V_ERR_IP_ADDRESS_MISMATCH* = 64
-    ## Generated based on boringssl/include/openssl/x509.h:3073:9
+    ## Generated based on boringssl/include/openssl/x509.h:3113:9
 when 65 is static:
   const X509_V_ERR_INVALID_CALL* = 65
-    ## Generated based on boringssl/include/openssl/x509.h:3074:9
+    ## Generated based on boringssl/include/openssl/x509.h:3114:9
 else:
   let X509_V_ERR_INVALID_CALL* = 65
-    ## Generated based on boringssl/include/openssl/x509.h:3074:9
+    ## Generated based on boringssl/include/openssl/x509.h:3114:9
 when 66 is static:
   const X509_V_ERR_STORE_LOOKUP* = 66
-    ## Generated based on boringssl/include/openssl/x509.h:3075:9
+    ## Generated based on boringssl/include/openssl/x509.h:3115:9
 else:
   let X509_V_ERR_STORE_LOOKUP* = 66
-    ## Generated based on boringssl/include/openssl/x509.h:3075:9
+    ## Generated based on boringssl/include/openssl/x509.h:3115:9
 when 67 is static:
   const X509_V_ERR_NAME_CONSTRAINTS_WITHOUT_SANS* = 67
-    ## Generated based on boringssl/include/openssl/x509.h:3076:9
+    ## Generated based on boringssl/include/openssl/x509.h:3116:9
 else:
   let X509_V_ERR_NAME_CONSTRAINTS_WITHOUT_SANS* = 67
-    ## Generated based on boringssl/include/openssl/x509.h:3076:9
+    ## Generated based on boringssl/include/openssl/x509.h:3116:9
 when 1 is static:
   const X509_V_FLAG_CB_ISSUER_CHECK* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3270:9
+    ## Generated based on boringssl/include/openssl/x509.h:3310:9
 else:
   let X509_V_FLAG_CB_ISSUER_CHECK* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3270:9
+    ## Generated based on boringssl/include/openssl/x509.h:3310:9
 when 2 is static:
   const X509_V_FLAG_USE_CHECK_TIME* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3274:9
+    ## Generated based on boringssl/include/openssl/x509.h:3314:9
 else:
   let X509_V_FLAG_USE_CHECK_TIME* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3274:9
+    ## Generated based on boringssl/include/openssl/x509.h:3314:9
 when 4 is static:
   const X509_V_FLAG_CRL_CHECK* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3276:9
+    ## Generated based on boringssl/include/openssl/x509.h:3316:9
 else:
   let X509_V_FLAG_CRL_CHECK* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3276:9
+    ## Generated based on boringssl/include/openssl/x509.h:3316:9
 when 8 is static:
   const X509_V_FLAG_CRL_CHECK_ALL* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:3280:9
+    ## Generated based on boringssl/include/openssl/x509.h:3320:9
 else:
   let X509_V_FLAG_CRL_CHECK_ALL* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:3280:9
+    ## Generated based on boringssl/include/openssl/x509.h:3320:9
 when 16 is static:
   const X509_V_FLAG_IGNORE_CRITICAL* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:3284:9
+    ## Generated based on boringssl/include/openssl/x509.h:3324:9
 else:
   let X509_V_FLAG_IGNORE_CRITICAL* = 16
-    ## Generated based on boringssl/include/openssl/x509.h:3284:9
+    ## Generated based on boringssl/include/openssl/x509.h:3324:9
 when 64 is static:
   const X509_V_FLAG_ALLOW_PROXY_CERTS* = 64
-    ## Generated based on boringssl/include/openssl/x509.h:3287:9
+    ## Generated based on boringssl/include/openssl/x509.h:3327:9
 else:
   let X509_V_FLAG_ALLOW_PROXY_CERTS* = 64
-    ## Generated based on boringssl/include/openssl/x509.h:3287:9
+    ## Generated based on boringssl/include/openssl/x509.h:3327:9
 when 128 is static:
   const X509_V_FLAG_POLICY_CHECK* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:3289:9
+    ## Generated based on boringssl/include/openssl/x509.h:3329:9
 else:
   let X509_V_FLAG_POLICY_CHECK* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:3289:9
+    ## Generated based on boringssl/include/openssl/x509.h:3329:9
 when 256 is static:
   const X509_V_FLAG_EXPLICIT_POLICY* = 256
-    ## Generated based on boringssl/include/openssl/x509.h:3293:9
+    ## Generated based on boringssl/include/openssl/x509.h:3333:9
 else:
   let X509_V_FLAG_EXPLICIT_POLICY* = 256
-    ## Generated based on boringssl/include/openssl/x509.h:3293:9
+    ## Generated based on boringssl/include/openssl/x509.h:3333:9
 when 512 is static:
   const X509_V_FLAG_INHIBIT_ANY* = 512
-    ## Generated based on boringssl/include/openssl/x509.h:3296:9
+    ## Generated based on boringssl/include/openssl/x509.h:3336:9
 else:
   let X509_V_FLAG_INHIBIT_ANY* = 512
-    ## Generated based on boringssl/include/openssl/x509.h:3296:9
+    ## Generated based on boringssl/include/openssl/x509.h:3336:9
 when 1024 is static:
   const X509_V_FLAG_INHIBIT_MAP* = 1024
-    ## Generated based on boringssl/include/openssl/x509.h:3299:9
+    ## Generated based on boringssl/include/openssl/x509.h:3339:9
 else:
   let X509_V_FLAG_INHIBIT_MAP* = 1024
-    ## Generated based on boringssl/include/openssl/x509.h:3299:9
+    ## Generated based on boringssl/include/openssl/x509.h:3339:9
 when 2048 is static:
   const X509_V_FLAG_NOTIFY_POLICY* = 2048
-    ## Generated based on boringssl/include/openssl/x509.h:3301:9
+    ## Generated based on boringssl/include/openssl/x509.h:3341:9
 else:
   let X509_V_FLAG_NOTIFY_POLICY* = 2048
-    ## Generated based on boringssl/include/openssl/x509.h:3301:9
+    ## Generated based on boringssl/include/openssl/x509.h:3341:9
 when 4096 is static:
   const X509_V_FLAG_EXTENDED_CRL_SUPPORT* = 4096
-    ## Generated based on boringssl/include/openssl/x509.h:3304:9
+    ## Generated based on boringssl/include/openssl/x509.h:3344:9
 else:
   let X509_V_FLAG_EXTENDED_CRL_SUPPORT* = 4096
-    ## Generated based on boringssl/include/openssl/x509.h:3304:9
+    ## Generated based on boringssl/include/openssl/x509.h:3344:9
 when 8192 is static:
   const X509_V_FLAG_USE_DELTAS* = 8192
-    ## Generated based on boringssl/include/openssl/x509.h:3307:9
+    ## Generated based on boringssl/include/openssl/x509.h:3347:9
 else:
   let X509_V_FLAG_USE_DELTAS* = 8192
-    ## Generated based on boringssl/include/openssl/x509.h:3307:9
+    ## Generated based on boringssl/include/openssl/x509.h:3347:9
 when 524288 is static:
   const X509_V_FLAG_PARTIAL_CHAIN* = 524288
-    ## Generated based on boringssl/include/openssl/x509.h:3310:9
+    ## Generated based on boringssl/include/openssl/x509.h:3350:9
 else:
   let X509_V_FLAG_PARTIAL_CHAIN* = 524288
-    ## Generated based on boringssl/include/openssl/x509.h:3310:9
+    ## Generated based on boringssl/include/openssl/x509.h:3350:9
 when 2097152 is static:
   const X509_V_FLAG_NO_CHECK_TIME* = 2097152
-    ## Generated based on boringssl/include/openssl/x509.h:3313:9
+    ## Generated based on boringssl/include/openssl/x509.h:3353:9
 else:
   let X509_V_FLAG_NO_CHECK_TIME* = 2097152
-    ## Generated based on boringssl/include/openssl/x509.h:3313:9
-when 4194304 is static:
-  const X509_V_FLAG_USE_MTC_DRAFT_PLANTS_07* = 4194304
-    ## Generated based on boringssl/include/openssl/x509.h:3316:9
-else:
-  let X509_V_FLAG_USE_MTC_DRAFT_PLANTS_07* = 4194304
-    ## Generated based on boringssl/include/openssl/x509.h:3316:9
+    ## Generated based on boringssl/include/openssl/x509.h:3353:9
 when 16777216 is static:
   const X509_V_FLAG_ALLOW_TIMEZONE_OFFSET* = 16777216
-    ## Generated based on boringssl/include/openssl/x509.h:3319:9
+    ## Generated based on boringssl/include/openssl/x509.h:3356:9
 else:
   let X509_V_FLAG_ALLOW_TIMEZONE_OFFSET* = 16777216
-    ## Generated based on boringssl/include/openssl/x509.h:3319:9
+    ## Generated based on boringssl/include/openssl/x509.h:3356:9
 when 33554432 is static:
   const X509_V_FLAG_ALLOW_SHA1* = 33554432
-    ## Generated based on boringssl/include/openssl/x509.h:3324:9
+    ## Generated based on boringssl/include/openssl/x509.h:3361:9
 else:
   let X509_V_FLAG_ALLOW_SHA1* = 33554432
-    ## Generated based on boringssl/include/openssl/x509.h:3324:9
+    ## Generated based on boringssl/include/openssl/x509.h:3361:9
 when 0 is static:
   const X509_V_FLAG_X509_STRICT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3330:9
+    ## Generated based on boringssl/include/openssl/x509.h:3367:9
 else:
   let X509_V_FLAG_X509_STRICT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3330:9
+    ## Generated based on boringssl/include/openssl/x509.h:3367:9
 when 0 is static:
   const X509_V_FLAG_CHECK_SS_SIGNATURE* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3334:9
+    ## Generated based on boringssl/include/openssl/x509.h:3371:9
 else:
   let X509_V_FLAG_CHECK_SS_SIGNATURE* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3334:9
+    ## Generated based on boringssl/include/openssl/x509.h:3371:9
 when 0 is static:
   const X509_V_FLAG_TRUSTED_FIRST* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3337:9
+    ## Generated based on boringssl/include/openssl/x509.h:3374:9
 else:
   let X509_V_FLAG_TRUSTED_FIRST* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3337:9
+    ## Generated based on boringssl/include/openssl/x509.h:3374:9
 when 0 is static:
   const X509_V_FLAG_NO_ALT_CHAINS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3339:9
+    ## Generated based on boringssl/include/openssl/x509.h:3376:9
 else:
   let X509_V_FLAG_NO_ALT_CHAINS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3339:9
+    ## Generated based on boringssl/include/openssl/x509.h:3376:9
 when 2 is static:
   const X509_CHECK_FLAG_NO_WILDCARDS* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3417:9
+    ## Generated based on boringssl/include/openssl/x509.h:3454:9
 else:
   let X509_CHECK_FLAG_NO_WILDCARDS* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3417:9
+    ## Generated based on boringssl/include/openssl/x509.h:3454:9
 when 32 is static:
   const X509_CHECK_FLAG_NEVER_CHECK_SUBJECT* = 32
-    ## Generated based on boringssl/include/openssl/x509.h:3421:9
+    ## Generated based on boringssl/include/openssl/x509.h:3458:9
 else:
   let X509_CHECK_FLAG_NEVER_CHECK_SUBJECT* = 32
-    ## Generated based on boringssl/include/openssl/x509.h:3421:9
+    ## Generated based on boringssl/include/openssl/x509.h:3458:9
 when 1 is static:
   const X509_PURPOSE_SSL_CLIENT* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3455:9
+    ## Generated based on boringssl/include/openssl/x509.h:3492:9
 else:
   let X509_PURPOSE_SSL_CLIENT* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3455:9
+    ## Generated based on boringssl/include/openssl/x509.h:3492:9
 when 2 is static:
   const X509_PURPOSE_SSL_SERVER* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3460:9
+    ## Generated based on boringssl/include/openssl/x509.h:3497:9
 else:
   let X509_PURPOSE_SSL_SERVER* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3460:9
+    ## Generated based on boringssl/include/openssl/x509.h:3497:9
 when 3 is static:
   const X509_PURPOSE_NS_SSL_SERVER* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3464:9
+    ## Generated based on boringssl/include/openssl/x509.h:3501:9
 else:
   let X509_PURPOSE_NS_SSL_SERVER* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3464:9
+    ## Generated based on boringssl/include/openssl/x509.h:3501:9
 when 4 is static:
   const X509_PURPOSE_SMIME_SIGN* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3468:9
+    ## Generated based on boringssl/include/openssl/x509.h:3505:9
 else:
   let X509_PURPOSE_SMIME_SIGN* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3468:9
+    ## Generated based on boringssl/include/openssl/x509.h:3505:9
 when 5 is static:
   const X509_PURPOSE_SMIME_ENCRYPT* = 5
-    ## Generated based on boringssl/include/openssl/x509.h:3471:9
+    ## Generated based on boringssl/include/openssl/x509.h:3508:9
 else:
   let X509_PURPOSE_SMIME_ENCRYPT* = 5
-    ## Generated based on boringssl/include/openssl/x509.h:3471:9
+    ## Generated based on boringssl/include/openssl/x509.h:3508:9
 when 6 is static:
   const X509_PURPOSE_CRL_SIGN* = 6
-    ## Generated based on boringssl/include/openssl/x509.h:3475:9
+    ## Generated based on boringssl/include/openssl/x509.h:3512:9
 else:
   let X509_PURPOSE_CRL_SIGN* = 6
-    ## Generated based on boringssl/include/openssl/x509.h:3475:9
+    ## Generated based on boringssl/include/openssl/x509.h:3512:9
 when 7 is static:
   const X509_PURPOSE_ANY* = 7
-    ## Generated based on boringssl/include/openssl/x509.h:3478:9
+    ## Generated based on boringssl/include/openssl/x509.h:3515:9
 else:
-  let X509_PURPOSE_ANY* = 7 ## Generated based on boringssl/include/openssl/x509.h:3478:9
+  let X509_PURPOSE_ANY* = 7 ## Generated based on boringssl/include/openssl/x509.h:3515:9
 when 8 is static:
   const X509_PURPOSE_OCSP_HELPER* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:3482:9
+    ## Generated based on boringssl/include/openssl/x509.h:3519:9
 else:
   let X509_PURPOSE_OCSP_HELPER* = 8
-    ## Generated based on boringssl/include/openssl/x509.h:3482:9
+    ## Generated based on boringssl/include/openssl/x509.h:3519:9
 when 9 is static:
   const X509_PURPOSE_TIMESTAMP_SIGN* = 9
-    ## Generated based on boringssl/include/openssl/x509.h:3488:9
+    ## Generated based on boringssl/include/openssl/x509.h:3525:9
 else:
   let X509_PURPOSE_TIMESTAMP_SIGN* = 9
-    ## Generated based on boringssl/include/openssl/x509.h:3488:9
+    ## Generated based on boringssl/include/openssl/x509.h:3525:9
 when 1 is static:
   const X509_TRUST_COMPAT* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3522:9
+    ## Generated based on boringssl/include/openssl/x509.h:3556:9
 else:
   let X509_TRUST_COMPAT* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3522:9
+    ## Generated based on boringssl/include/openssl/x509.h:3556:9
 when 2 is static:
   const X509_TRUST_SSL_CLIENT* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3525:9
+    ## Generated based on boringssl/include/openssl/x509.h:3559:9
 else:
   let X509_TRUST_SSL_CLIENT* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3525:9
+    ## Generated based on boringssl/include/openssl/x509.h:3559:9
 when 3 is static:
   const X509_TRUST_SSL_SERVER* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3528:9
+    ## Generated based on boringssl/include/openssl/x509.h:3562:9
 else:
   let X509_TRUST_SSL_SERVER* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3528:9
+    ## Generated based on boringssl/include/openssl/x509.h:3562:9
 when 4 is static:
   const X509_TRUST_EMAIL* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:3531:9
+    ## Generated based on boringssl/include/openssl/x509.h:3565:9
 else:
-  let X509_TRUST_EMAIL* = 4 ## Generated based on boringssl/include/openssl/x509.h:3531:9
+  let X509_TRUST_EMAIL* = 4 ## Generated based on boringssl/include/openssl/x509.h:3565:9
 when 5 is static:
   const X509_TRUST_OBJECT_SIGN* = 5
-    ## Generated based on boringssl/include/openssl/x509.h:3534:9
+    ## Generated based on boringssl/include/openssl/x509.h:3568:9
 else:
   let X509_TRUST_OBJECT_SIGN* = 5
-    ## Generated based on boringssl/include/openssl/x509.h:3534:9
+    ## Generated based on boringssl/include/openssl/x509.h:3568:9
 when 8 is static:
-  const X509_TRUST_TSA* = 8 ## Generated based on boringssl/include/openssl/x509.h:3537:9
+  const X509_TRUST_TSA* = 8 ## Generated based on boringssl/include/openssl/x509.h:3571:9
 else:
-  let X509_TRUST_TSA* = 8 ## Generated based on boringssl/include/openssl/x509.h:3537:9
+  let X509_TRUST_TSA* = 8 ## Generated based on boringssl/include/openssl/x509.h:3571:9
 when 1 is static:
   const X509_FILETYPE_PEM* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3624:9
+    ## Generated based on boringssl/include/openssl/x509.h:3658:9
 else:
   let X509_FILETYPE_PEM* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3624:9
+    ## Generated based on boringssl/include/openssl/x509.h:3658:9
 when 2 is static:
   const X509_FILETYPE_ASN1* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3625:9
+    ## Generated based on boringssl/include/openssl/x509.h:3659:9
 else:
   let X509_FILETYPE_ASN1* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:3625:9
+    ## Generated based on boringssl/include/openssl/x509.h:3659:9
 when 3 is static:
   const X509_FILETYPE_DEFAULT* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3626:9
+    ## Generated based on boringssl/include/openssl/x509.h:3660:9
 else:
   let X509_FILETYPE_DEFAULT* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:3626:9
+    ## Generated based on boringssl/include/openssl/x509.h:3660:9
 when 1 is static:
   const X509_L_FILE_LOAD* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:3673:9
+    ## Generated based on boringssl/include/openssl/x509.h:3707:9
 else:
-  let X509_L_FILE_LOAD* = 1 ## Generated based on boringssl/include/openssl/x509.h:3673:9
+  let X509_L_FILE_LOAD* = 1 ## Generated based on boringssl/include/openssl/x509.h:3707:9
 when 2 is static:
-  const X509_L_ADD_DIR* = 2 ## Generated based on boringssl/include/openssl/x509.h:3674:9
+  const X509_L_ADD_DIR* = 2 ## Generated based on boringssl/include/openssl/x509.h:3708:9
 else:
-  let X509_L_ADD_DIR* = 2 ## Generated based on boringssl/include/openssl/x509.h:3674:9
+  let X509_L_ADD_DIR* = 2 ## Generated based on boringssl/include/openssl/x509.h:3708:9
 when 0 is static:
   const X509_FLAG_COMPAT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:3989:9
+    ## Generated based on boringssl/include/openssl/x509.h:4023:9
 else:
-  let X509_FLAG_COMPAT* = 0 ## Generated based on boringssl/include/openssl/x509.h:3989:9
+  let X509_FLAG_COMPAT* = 0 ## Generated based on boringssl/include/openssl/x509.h:4023:9
 when cast[clong](1'i64) is static:
   const X509_FLAG_NO_HEADER* = cast[clong](1'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:3992:9
+    ## Generated based on boringssl/include/openssl/x509.h:4026:9
 else:
   let X509_FLAG_NO_HEADER* = cast[clong](1'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:3992:9
+    ## Generated based on boringssl/include/openssl/x509.h:4026:9
 when 0 is static:
   const X509V3_EXT_DEFAULT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:4049:9
+    ## Generated based on boringssl/include/openssl/x509.h:4083:9
 else:
   let X509V3_EXT_DEFAULT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:4049:9
+    ## Generated based on boringssl/include/openssl/x509.h:4083:9
 when cast[culong](0'i64) is static:
   const XN_FLAG_COMPAT* = cast[culong](0'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:4110:9
+    ## Generated based on boringssl/include/openssl/x509.h:4144:9
 else:
   let XN_FLAG_COMPAT* = cast[culong](0'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:4110:9
+    ## Generated based on boringssl/include/openssl/x509.h:4144:9
 when cast[culong](0'i64) is static:
   const XN_FLAG_FN_SN* = cast[culong](0'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:4138:9
+    ## Generated based on boringssl/include/openssl/x509.h:4172:9
 else:
   let XN_FLAG_FN_SN* = cast[culong](0'i64)
-    ## Generated based on boringssl/include/openssl/x509.h:4138:9
+    ## Generated based on boringssl/include/openssl/x509.h:4172:9
 when 1 is static:
   const X509_TRUST_TRUSTED* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:4717:9
+    ## Generated based on boringssl/include/openssl/x509.h:4739:9
 else:
   let X509_TRUST_TRUSTED* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:4717:9
+    ## Generated based on boringssl/include/openssl/x509.h:4739:9
 when 2 is static:
   const X509_TRUST_REJECTED* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:4718:9
+    ## Generated based on boringssl/include/openssl/x509.h:4740:9
 else:
   let X509_TRUST_REJECTED* = 2
-    ## Generated based on boringssl/include/openssl/x509.h:4718:9
+    ## Generated based on boringssl/include/openssl/x509.h:4740:9
 when 3 is static:
   const X509_TRUST_UNTRUSTED* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:4719:9
+    ## Generated based on boringssl/include/openssl/x509.h:4741:9
 else:
   let X509_TRUST_UNTRUSTED* = 3
-    ## Generated based on boringssl/include/openssl/x509.h:4719:9
+    ## Generated based on boringssl/include/openssl/x509.h:4741:9
 when 4 is static:
   const X509V3_EXT_MULTILINE* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:4862:9
+    ## Generated based on boringssl/include/openssl/x509.h:4884:9
 else:
   let X509V3_EXT_MULTILINE* = 4
-    ## Generated based on boringssl/include/openssl/x509.h:4862:9
-when 1 is static:
-  const X509V3_CTX_TEST* = 1
-    ## Generated based on boringssl/include/openssl/x509.h:4937:9
-else:
-  let X509V3_CTX_TEST* = 1 ## Generated based on boringssl/include/openssl/x509.h:4937:9
+    ## Generated based on boringssl/include/openssl/x509.h:4884:9
 proc X509_CRL_set1_lastUpdate*(
   crl: ptr X509_CRL, tm: ptr ASN1_TIME
 ): cint {.cdecl, importc: "X509_CRL_set1_lastUpdate".}
@@ -20449,339 +20442,339 @@ proc X509_STORE_CTX_get1_crls*(
 
 when 0 is static:
   const X509_CHECK_FLAG_ALWAYS_CHECK_SUBJECT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5279:9
+    ## Generated based on boringssl/include/openssl/x509.h:5286:9
 else:
   let X509_CHECK_FLAG_ALWAYS_CHECK_SUBJECT* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5279:9
+    ## Generated based on boringssl/include/openssl/x509.h:5286:9
 when 0 is static:
   const X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5280:9
+    ## Generated based on boringssl/include/openssl/x509.h:5287:9
 else:
   let X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5280:9
+    ## Generated based on boringssl/include/openssl/x509.h:5287:9
 when 0 is static:
   const X509_CHECK_FLAG_SINGLE_LABEL_SUBDOMAINS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5281:9
+    ## Generated based on boringssl/include/openssl/x509.h:5288:9
 else:
   let X509_CHECK_FLAG_SINGLE_LABEL_SUBDOMAINS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5281:9
+    ## Generated based on boringssl/include/openssl/x509.h:5288:9
 when 0 is static:
   const X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5286:9
+    ## Generated based on boringssl/include/openssl/x509.h:5293:9
 else:
   let X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS* = 0
-    ## Generated based on boringssl/include/openssl/x509.h:5286:9
+    ## Generated based on boringssl/include/openssl/x509.h:5293:9
 when 128 is static:
   const NS_SSL_CLIENT* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:5335:9
+    ## Generated based on boringssl/include/openssl/x509.h:5342:9
 else:
-  let NS_SSL_CLIENT* = 128 ## Generated based on boringssl/include/openssl/x509.h:5335:9
+  let NS_SSL_CLIENT* = 128 ## Generated based on boringssl/include/openssl/x509.h:5342:9
 when 64 is static:
-  const NS_SSL_SERVER* = 64 ## Generated based on boringssl/include/openssl/x509.h:5336:9
+  const NS_SSL_SERVER* = 64 ## Generated based on boringssl/include/openssl/x509.h:5343:9
 else:
-  let NS_SSL_SERVER* = 64 ## Generated based on boringssl/include/openssl/x509.h:5336:9
+  let NS_SSL_SERVER* = 64 ## Generated based on boringssl/include/openssl/x509.h:5343:9
 when 32 is static:
-  const NS_SMIME* = 32 ## Generated based on boringssl/include/openssl/x509.h:5337:9
+  const NS_SMIME* = 32 ## Generated based on boringssl/include/openssl/x509.h:5344:9
 else:
-  let NS_SMIME* = 32 ## Generated based on boringssl/include/openssl/x509.h:5337:9
+  let NS_SMIME* = 32 ## Generated based on boringssl/include/openssl/x509.h:5344:9
 when 16 is static:
-  const NS_OBJSIGN* = 16 ## Generated based on boringssl/include/openssl/x509.h:5338:9
+  const NS_OBJSIGN* = 16 ## Generated based on boringssl/include/openssl/x509.h:5345:9
 else:
-  let NS_OBJSIGN* = 16 ## Generated based on boringssl/include/openssl/x509.h:5338:9
+  let NS_OBJSIGN* = 16 ## Generated based on boringssl/include/openssl/x509.h:5345:9
 when 4 is static:
-  const NS_SSL_CA* = 4 ## Generated based on boringssl/include/openssl/x509.h:5339:9
+  const NS_SSL_CA* = 4 ## Generated based on boringssl/include/openssl/x509.h:5346:9
 else:
-  let NS_SSL_CA* = 4 ## Generated based on boringssl/include/openssl/x509.h:5339:9
+  let NS_SSL_CA* = 4 ## Generated based on boringssl/include/openssl/x509.h:5346:9
 when 2 is static:
-  const NS_SMIME_CA* = 2 ## Generated based on boringssl/include/openssl/x509.h:5340:9
+  const NS_SMIME_CA* = 2 ## Generated based on boringssl/include/openssl/x509.h:5347:9
 else:
-  let NS_SMIME_CA* = 2 ## Generated based on boringssl/include/openssl/x509.h:5340:9
+  let NS_SMIME_CA* = 2 ## Generated based on boringssl/include/openssl/x509.h:5347:9
 when 1 is static:
-  const NS_OBJSIGN_CA* = 1 ## Generated based on boringssl/include/openssl/x509.h:5341:9
+  const NS_OBJSIGN_CA* = 1 ## Generated based on boringssl/include/openssl/x509.h:5348:9
 else:
-  let NS_OBJSIGN_CA* = 1 ## Generated based on boringssl/include/openssl/x509.h:5341:9
+  let NS_OBJSIGN_CA* = 1 ## Generated based on boringssl/include/openssl/x509.h:5348:9
 when 100 is static:
   const X509_R_AKID_MISMATCH* = 100
-    ## Generated based on boringssl/include/openssl/x509.h:5407:9
+    ## Generated based on boringssl/include/openssl/x509.h:5414:9
 else:
   let X509_R_AKID_MISMATCH* = 100
-    ## Generated based on boringssl/include/openssl/x509.h:5407:9
+    ## Generated based on boringssl/include/openssl/x509.h:5414:9
 when 101 is static:
   const X509_R_BAD_PKCS7_VERSION* = 101
-    ## Generated based on boringssl/include/openssl/x509.h:5408:9
+    ## Generated based on boringssl/include/openssl/x509.h:5415:9
 else:
   let X509_R_BAD_PKCS7_VERSION* = 101
-    ## Generated based on boringssl/include/openssl/x509.h:5408:9
+    ## Generated based on boringssl/include/openssl/x509.h:5415:9
 when 102 is static:
   const X509_R_BAD_X509_FILETYPE* = 102
-    ## Generated based on boringssl/include/openssl/x509.h:5409:9
+    ## Generated based on boringssl/include/openssl/x509.h:5416:9
 else:
   let X509_R_BAD_X509_FILETYPE* = 102
-    ## Generated based on boringssl/include/openssl/x509.h:5409:9
+    ## Generated based on boringssl/include/openssl/x509.h:5416:9
 when 103 is static:
   const X509_R_BASE64_DECODE_ERROR* = 103
-    ## Generated based on boringssl/include/openssl/x509.h:5410:9
+    ## Generated based on boringssl/include/openssl/x509.h:5417:9
 else:
   let X509_R_BASE64_DECODE_ERROR* = 103
-    ## Generated based on boringssl/include/openssl/x509.h:5410:9
+    ## Generated based on boringssl/include/openssl/x509.h:5417:9
 when 104 is static:
   const X509_R_CANT_CHECK_DH_KEY* = 104
-    ## Generated based on boringssl/include/openssl/x509.h:5411:9
+    ## Generated based on boringssl/include/openssl/x509.h:5418:9
 else:
   let X509_R_CANT_CHECK_DH_KEY* = 104
-    ## Generated based on boringssl/include/openssl/x509.h:5411:9
+    ## Generated based on boringssl/include/openssl/x509.h:5418:9
 when 105 is static:
   const X509_R_CERT_ALREADY_IN_HASH_TABLE* = 105
-    ## Generated based on boringssl/include/openssl/x509.h:5412:9
+    ## Generated based on boringssl/include/openssl/x509.h:5419:9
 else:
   let X509_R_CERT_ALREADY_IN_HASH_TABLE* = 105
-    ## Generated based on boringssl/include/openssl/x509.h:5412:9
+    ## Generated based on boringssl/include/openssl/x509.h:5419:9
 when 106 is static:
   const X509_R_CRL_ALREADY_DELTA* = 106
-    ## Generated based on boringssl/include/openssl/x509.h:5413:9
+    ## Generated based on boringssl/include/openssl/x509.h:5420:9
 else:
   let X509_R_CRL_ALREADY_DELTA* = 106
-    ## Generated based on boringssl/include/openssl/x509.h:5413:9
+    ## Generated based on boringssl/include/openssl/x509.h:5420:9
 when 107 is static:
   const X509_R_CRL_VERIFY_FAILURE* = 107
-    ## Generated based on boringssl/include/openssl/x509.h:5414:9
+    ## Generated based on boringssl/include/openssl/x509.h:5421:9
 else:
   let X509_R_CRL_VERIFY_FAILURE* = 107
-    ## Generated based on boringssl/include/openssl/x509.h:5414:9
+    ## Generated based on boringssl/include/openssl/x509.h:5421:9
 when 108 is static:
   const X509_R_IDP_MISMATCH* = 108
-    ## Generated based on boringssl/include/openssl/x509.h:5415:9
+    ## Generated based on boringssl/include/openssl/x509.h:5422:9
 else:
   let X509_R_IDP_MISMATCH* = 108
-    ## Generated based on boringssl/include/openssl/x509.h:5415:9
+    ## Generated based on boringssl/include/openssl/x509.h:5422:9
 when 109 is static:
   const X509_R_INVALID_BIT_STRING_BITS_LEFT* = 109
-    ## Generated based on boringssl/include/openssl/x509.h:5416:9
+    ## Generated based on boringssl/include/openssl/x509.h:5423:9
 else:
   let X509_R_INVALID_BIT_STRING_BITS_LEFT* = 109
-    ## Generated based on boringssl/include/openssl/x509.h:5416:9
+    ## Generated based on boringssl/include/openssl/x509.h:5423:9
 when 110 is static:
   const X509_R_INVALID_DIRECTORY* = 110
-    ## Generated based on boringssl/include/openssl/x509.h:5417:9
+    ## Generated based on boringssl/include/openssl/x509.h:5424:9
 else:
   let X509_R_INVALID_DIRECTORY* = 110
-    ## Generated based on boringssl/include/openssl/x509.h:5417:9
+    ## Generated based on boringssl/include/openssl/x509.h:5424:9
 when 111 is static:
   const X509_R_INVALID_FIELD_NAME* = 111
-    ## Generated based on boringssl/include/openssl/x509.h:5418:9
+    ## Generated based on boringssl/include/openssl/x509.h:5425:9
 else:
   let X509_R_INVALID_FIELD_NAME* = 111
-    ## Generated based on boringssl/include/openssl/x509.h:5418:9
+    ## Generated based on boringssl/include/openssl/x509.h:5425:9
 when 112 is static:
   const X509_R_INVALID_PSS_PARAMETERS* = 112
-    ## Generated based on boringssl/include/openssl/x509.h:5419:9
+    ## Generated based on boringssl/include/openssl/x509.h:5426:9
 else:
   let X509_R_INVALID_PSS_PARAMETERS* = 112
-    ## Generated based on boringssl/include/openssl/x509.h:5419:9
+    ## Generated based on boringssl/include/openssl/x509.h:5426:9
 when 113 is static:
   const X509_R_INVALID_TRUST* = 113
-    ## Generated based on boringssl/include/openssl/x509.h:5420:9
+    ## Generated based on boringssl/include/openssl/x509.h:5427:9
 else:
   let X509_R_INVALID_TRUST* = 113
-    ## Generated based on boringssl/include/openssl/x509.h:5420:9
+    ## Generated based on boringssl/include/openssl/x509.h:5427:9
 when 114 is static:
   const X509_R_ISSUER_MISMATCH* = 114
-    ## Generated based on boringssl/include/openssl/x509.h:5421:9
+    ## Generated based on boringssl/include/openssl/x509.h:5428:9
 else:
   let X509_R_ISSUER_MISMATCH* = 114
-    ## Generated based on boringssl/include/openssl/x509.h:5421:9
+    ## Generated based on boringssl/include/openssl/x509.h:5428:9
 when 115 is static:
   const X509_R_KEY_TYPE_MISMATCH* = 115
-    ## Generated based on boringssl/include/openssl/x509.h:5422:9
+    ## Generated based on boringssl/include/openssl/x509.h:5429:9
 else:
   let X509_R_KEY_TYPE_MISMATCH* = 115
-    ## Generated based on boringssl/include/openssl/x509.h:5422:9
+    ## Generated based on boringssl/include/openssl/x509.h:5429:9
 when 116 is static:
   const X509_R_KEY_VALUES_MISMATCH* = 116
-    ## Generated based on boringssl/include/openssl/x509.h:5423:9
+    ## Generated based on boringssl/include/openssl/x509.h:5430:9
 else:
   let X509_R_KEY_VALUES_MISMATCH* = 116
-    ## Generated based on boringssl/include/openssl/x509.h:5423:9
+    ## Generated based on boringssl/include/openssl/x509.h:5430:9
 when 117 is static:
   const X509_R_LOADING_CERT_DIR* = 117
-    ## Generated based on boringssl/include/openssl/x509.h:5424:9
+    ## Generated based on boringssl/include/openssl/x509.h:5431:9
 else:
   let X509_R_LOADING_CERT_DIR* = 117
-    ## Generated based on boringssl/include/openssl/x509.h:5424:9
+    ## Generated based on boringssl/include/openssl/x509.h:5431:9
 when 118 is static:
   const X509_R_LOADING_DEFAULTS* = 118
-    ## Generated based on boringssl/include/openssl/x509.h:5425:9
+    ## Generated based on boringssl/include/openssl/x509.h:5432:9
 else:
   let X509_R_LOADING_DEFAULTS* = 118
-    ## Generated based on boringssl/include/openssl/x509.h:5425:9
+    ## Generated based on boringssl/include/openssl/x509.h:5432:9
 when 119 is static:
   const X509_R_NEWER_CRL_NOT_NEWER* = 119
-    ## Generated based on boringssl/include/openssl/x509.h:5426:9
+    ## Generated based on boringssl/include/openssl/x509.h:5433:9
 else:
   let X509_R_NEWER_CRL_NOT_NEWER* = 119
-    ## Generated based on boringssl/include/openssl/x509.h:5426:9
+    ## Generated based on boringssl/include/openssl/x509.h:5433:9
 when 120 is static:
   const X509_R_NOT_PKCS7_SIGNED_DATA* = 120
-    ## Generated based on boringssl/include/openssl/x509.h:5427:9
+    ## Generated based on boringssl/include/openssl/x509.h:5434:9
 else:
   let X509_R_NOT_PKCS7_SIGNED_DATA* = 120
-    ## Generated based on boringssl/include/openssl/x509.h:5427:9
+    ## Generated based on boringssl/include/openssl/x509.h:5434:9
 when 121 is static:
   const X509_R_NO_CERTIFICATES_INCLUDED* = 121
-    ## Generated based on boringssl/include/openssl/x509.h:5428:9
+    ## Generated based on boringssl/include/openssl/x509.h:5435:9
 else:
   let X509_R_NO_CERTIFICATES_INCLUDED* = 121
-    ## Generated based on boringssl/include/openssl/x509.h:5428:9
+    ## Generated based on boringssl/include/openssl/x509.h:5435:9
 when 122 is static:
   const X509_R_NO_CERT_SET_FOR_US_TO_VERIFY* = 122
-    ## Generated based on boringssl/include/openssl/x509.h:5429:9
+    ## Generated based on boringssl/include/openssl/x509.h:5436:9
 else:
   let X509_R_NO_CERT_SET_FOR_US_TO_VERIFY* = 122
-    ## Generated based on boringssl/include/openssl/x509.h:5429:9
+    ## Generated based on boringssl/include/openssl/x509.h:5436:9
 when 123 is static:
   const X509_R_NO_CRLS_INCLUDED* = 123
-    ## Generated based on boringssl/include/openssl/x509.h:5430:9
+    ## Generated based on boringssl/include/openssl/x509.h:5437:9
 else:
   let X509_R_NO_CRLS_INCLUDED* = 123
-    ## Generated based on boringssl/include/openssl/x509.h:5430:9
+    ## Generated based on boringssl/include/openssl/x509.h:5437:9
 when 124 is static:
   const X509_R_NO_CRL_NUMBER* = 124
-    ## Generated based on boringssl/include/openssl/x509.h:5431:9
+    ## Generated based on boringssl/include/openssl/x509.h:5438:9
 else:
   let X509_R_NO_CRL_NUMBER* = 124
-    ## Generated based on boringssl/include/openssl/x509.h:5431:9
+    ## Generated based on boringssl/include/openssl/x509.h:5438:9
 when 125 is static:
   const X509_R_PUBLIC_KEY_DECODE_ERROR* = 125
-    ## Generated based on boringssl/include/openssl/x509.h:5432:9
+    ## Generated based on boringssl/include/openssl/x509.h:5439:9
 else:
   let X509_R_PUBLIC_KEY_DECODE_ERROR* = 125
-    ## Generated based on boringssl/include/openssl/x509.h:5432:9
+    ## Generated based on boringssl/include/openssl/x509.h:5439:9
 when 126 is static:
   const X509_R_PUBLIC_KEY_ENCODE_ERROR* = 126
-    ## Generated based on boringssl/include/openssl/x509.h:5433:9
+    ## Generated based on boringssl/include/openssl/x509.h:5440:9
 else:
   let X509_R_PUBLIC_KEY_ENCODE_ERROR* = 126
-    ## Generated based on boringssl/include/openssl/x509.h:5433:9
+    ## Generated based on boringssl/include/openssl/x509.h:5440:9
 when 127 is static:
   const X509_R_SHOULD_RETRY* = 127
-    ## Generated based on boringssl/include/openssl/x509.h:5434:9
+    ## Generated based on boringssl/include/openssl/x509.h:5441:9
 else:
   let X509_R_SHOULD_RETRY* = 127
-    ## Generated based on boringssl/include/openssl/x509.h:5434:9
+    ## Generated based on boringssl/include/openssl/x509.h:5441:9
 when 128 is static:
   const X509_R_UNKNOWN_KEY_TYPE* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:5435:9
+    ## Generated based on boringssl/include/openssl/x509.h:5442:9
 else:
   let X509_R_UNKNOWN_KEY_TYPE* = 128
-    ## Generated based on boringssl/include/openssl/x509.h:5435:9
+    ## Generated based on boringssl/include/openssl/x509.h:5442:9
 when 129 is static:
   const X509_R_UNKNOWN_NID* = 129
-    ## Generated based on boringssl/include/openssl/x509.h:5436:9
+    ## Generated based on boringssl/include/openssl/x509.h:5443:9
 else:
   let X509_R_UNKNOWN_NID* = 129
-    ## Generated based on boringssl/include/openssl/x509.h:5436:9
+    ## Generated based on boringssl/include/openssl/x509.h:5443:9
 when 130 is static:
   const X509_R_UNKNOWN_PURPOSE_ID* = 130
-    ## Generated based on boringssl/include/openssl/x509.h:5437:9
+    ## Generated based on boringssl/include/openssl/x509.h:5444:9
 else:
   let X509_R_UNKNOWN_PURPOSE_ID* = 130
-    ## Generated based on boringssl/include/openssl/x509.h:5437:9
+    ## Generated based on boringssl/include/openssl/x509.h:5444:9
 when 131 is static:
   const X509_R_UNKNOWN_TRUST_ID* = 131
-    ## Generated based on boringssl/include/openssl/x509.h:5438:9
+    ## Generated based on boringssl/include/openssl/x509.h:5445:9
 else:
   let X509_R_UNKNOWN_TRUST_ID* = 131
-    ## Generated based on boringssl/include/openssl/x509.h:5438:9
+    ## Generated based on boringssl/include/openssl/x509.h:5445:9
 when 132 is static:
   const X509_R_UNSUPPORTED_ALGORITHM* = 132
-    ## Generated based on boringssl/include/openssl/x509.h:5439:9
+    ## Generated based on boringssl/include/openssl/x509.h:5446:9
 else:
   let X509_R_UNSUPPORTED_ALGORITHM* = 132
-    ## Generated based on boringssl/include/openssl/x509.h:5439:9
+    ## Generated based on boringssl/include/openssl/x509.h:5446:9
 when 133 is static:
   const X509_R_WRONG_LOOKUP_TYPE* = 133
-    ## Generated based on boringssl/include/openssl/x509.h:5440:9
+    ## Generated based on boringssl/include/openssl/x509.h:5447:9
 else:
   let X509_R_WRONG_LOOKUP_TYPE* = 133
-    ## Generated based on boringssl/include/openssl/x509.h:5440:9
+    ## Generated based on boringssl/include/openssl/x509.h:5447:9
 when 134 is static:
   const X509_R_WRONG_TYPE* = 134
-    ## Generated based on boringssl/include/openssl/x509.h:5441:9
+    ## Generated based on boringssl/include/openssl/x509.h:5448:9
 else:
   let X509_R_WRONG_TYPE* = 134
-    ## Generated based on boringssl/include/openssl/x509.h:5441:9
+    ## Generated based on boringssl/include/openssl/x509.h:5448:9
 when 135 is static:
   const X509_R_NAME_TOO_LONG* = 135
-    ## Generated based on boringssl/include/openssl/x509.h:5442:9
+    ## Generated based on boringssl/include/openssl/x509.h:5449:9
 else:
   let X509_R_NAME_TOO_LONG* = 135
-    ## Generated based on boringssl/include/openssl/x509.h:5442:9
+    ## Generated based on boringssl/include/openssl/x509.h:5449:9
 when 136 is static:
   const X509_R_INVALID_PARAMETER* = 136
-    ## Generated based on boringssl/include/openssl/x509.h:5443:9
+    ## Generated based on boringssl/include/openssl/x509.h:5450:9
 else:
   let X509_R_INVALID_PARAMETER* = 136
-    ## Generated based on boringssl/include/openssl/x509.h:5443:9
+    ## Generated based on boringssl/include/openssl/x509.h:5450:9
 when 137 is static:
   const X509_R_SIGNATURE_ALGORITHM_MISMATCH* = 137
-    ## Generated based on boringssl/include/openssl/x509.h:5444:9
+    ## Generated based on boringssl/include/openssl/x509.h:5451:9
 else:
   let X509_R_SIGNATURE_ALGORITHM_MISMATCH* = 137
-    ## Generated based on boringssl/include/openssl/x509.h:5444:9
+    ## Generated based on boringssl/include/openssl/x509.h:5451:9
 when 138 is static:
   const X509_R_DELTA_CRL_WITHOUT_CRL_NUMBER* = 138
-    ## Generated based on boringssl/include/openssl/x509.h:5445:9
+    ## Generated based on boringssl/include/openssl/x509.h:5452:9
 else:
   let X509_R_DELTA_CRL_WITHOUT_CRL_NUMBER* = 138
-    ## Generated based on boringssl/include/openssl/x509.h:5445:9
+    ## Generated based on boringssl/include/openssl/x509.h:5452:9
 when 139 is static:
   const X509_R_INVALID_FIELD_FOR_VERSION* = 139
-    ## Generated based on boringssl/include/openssl/x509.h:5446:9
+    ## Generated based on boringssl/include/openssl/x509.h:5453:9
 else:
   let X509_R_INVALID_FIELD_FOR_VERSION* = 139
-    ## Generated based on boringssl/include/openssl/x509.h:5446:9
+    ## Generated based on boringssl/include/openssl/x509.h:5453:9
 when 140 is static:
   const X509_R_INVALID_VERSION* = 140
-    ## Generated based on boringssl/include/openssl/x509.h:5447:9
+    ## Generated based on boringssl/include/openssl/x509.h:5454:9
 else:
   let X509_R_INVALID_VERSION* = 140
-    ## Generated based on boringssl/include/openssl/x509.h:5447:9
+    ## Generated based on boringssl/include/openssl/x509.h:5454:9
 when 141 is static:
   const X509_R_NO_CERTIFICATE_FOUND* = 141
-    ## Generated based on boringssl/include/openssl/x509.h:5448:9
+    ## Generated based on boringssl/include/openssl/x509.h:5455:9
 else:
   let X509_R_NO_CERTIFICATE_FOUND* = 141
-    ## Generated based on boringssl/include/openssl/x509.h:5448:9
+    ## Generated based on boringssl/include/openssl/x509.h:5455:9
 when 142 is static:
   const X509_R_NO_CERTIFICATE_OR_CRL_FOUND* = 142
-    ## Generated based on boringssl/include/openssl/x509.h:5449:9
+    ## Generated based on boringssl/include/openssl/x509.h:5456:9
 else:
   let X509_R_NO_CERTIFICATE_OR_CRL_FOUND* = 142
-    ## Generated based on boringssl/include/openssl/x509.h:5449:9
+    ## Generated based on boringssl/include/openssl/x509.h:5456:9
 when 143 is static:
   const X509_R_NO_CRL_FOUND* = 143
-    ## Generated based on boringssl/include/openssl/x509.h:5450:9
+    ## Generated based on boringssl/include/openssl/x509.h:5457:9
 else:
   let X509_R_NO_CRL_FOUND* = 143
-    ## Generated based on boringssl/include/openssl/x509.h:5450:9
+    ## Generated based on boringssl/include/openssl/x509.h:5457:9
 when 144 is static:
   const X509_R_INVALID_POLICY_EXTENSION* = 144
-    ## Generated based on boringssl/include/openssl/x509.h:5451:9
+    ## Generated based on boringssl/include/openssl/x509.h:5458:9
 else:
   let X509_R_INVALID_POLICY_EXTENSION* = 144
-    ## Generated based on boringssl/include/openssl/x509.h:5451:9
+    ## Generated based on boringssl/include/openssl/x509.h:5458:9
 when 145 is static:
   const X509_R_INVALID_MTC_CA* = 145
-    ## Generated based on boringssl/include/openssl/x509.h:5452:9
+    ## Generated based on boringssl/include/openssl/x509.h:5459:9
 else:
   let X509_R_INVALID_MTC_CA* = 145
-    ## Generated based on boringssl/include/openssl/x509.h:5452:9
+    ## Generated based on boringssl/include/openssl/x509.h:5459:9
 when 146 is static:
   const X509_R_INVALID_MTC_PROOF* = 146
-    ## Generated based on boringssl/include/openssl/x509.h:5453:9
+    ## Generated based on boringssl/include/openssl/x509.h:5460:9
 else:
   let X509_R_INVALID_MTC_PROOF* = 146
-    ## Generated based on boringssl/include/openssl/x509.h:5453:9
+    ## Generated based on boringssl/include/openssl/x509.h:5460:9
 when 64 is static:
   const SHA_CBLOCK* = 64 ## Generated based on boringssl/include/openssl/sha.h:37:9
 else:
@@ -22429,1849 +22422,1803 @@ else:
     ## Generated based on boringssl/include/openssl/tls1.h:256:9
 when 1 is static:
   const SSL_KEY_UPDATE_REQUESTED* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:340:9
+    ## Generated based on boringssl/include/openssl/ssl.h:346:9
 else:
   let SSL_KEY_UPDATE_REQUESTED* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:340:9
+    ## Generated based on boringssl/include/openssl/ssl.h:346:9
 when 0 is static:
   const SSL_KEY_UPDATE_NOT_REQUESTED* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:344:9
+    ## Generated based on boringssl/include/openssl/ssl.h:350:9
 else:
   let SSL_KEY_UPDATE_NOT_REQUESTED* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:344:9
+    ## Generated based on boringssl/include/openssl/ssl.h:350:9
 when 0 is static:
-  const SSL_ERROR_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:400:9
+  const SSL_ERROR_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:406:9
 else:
-  let SSL_ERROR_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:400:9
+  let SSL_ERROR_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:406:9
 when 1 is static:
-  const SSL_ERROR_SSL* = 1 ## Generated based on boringssl/include/openssl/ssl.h:404:9
+  const SSL_ERROR_SSL* = 1 ## Generated based on boringssl/include/openssl/ssl.h:410:9
 else:
-  let SSL_ERROR_SSL* = 1 ## Generated based on boringssl/include/openssl/ssl.h:404:9
+  let SSL_ERROR_SSL* = 1 ## Generated based on boringssl/include/openssl/ssl.h:410:9
 when 2 is static:
   const SSL_ERROR_WANT_READ* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:409:9
+    ## Generated based on boringssl/include/openssl/ssl.h:415:9
 else:
   let SSL_ERROR_WANT_READ* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:409:9
+    ## Generated based on boringssl/include/openssl/ssl.h:415:9
 when 3 is static:
   const SSL_ERROR_WANT_WRITE* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:414:9
+    ## Generated based on boringssl/include/openssl/ssl.h:420:9
 else:
   let SSL_ERROR_WANT_WRITE* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:414:9
+    ## Generated based on boringssl/include/openssl/ssl.h:420:9
 when 4 is static:
   const SSL_ERROR_WANT_X509_LOOKUP* = 4
-    ## Generated based on boringssl/include/openssl/ssl.h:422:9
+    ## Generated based on boringssl/include/openssl/ssl.h:428:9
 else:
   let SSL_ERROR_WANT_X509_LOOKUP* = 4
-    ## Generated based on boringssl/include/openssl/ssl.h:422:9
+    ## Generated based on boringssl/include/openssl/ssl.h:428:9
 when 5 is static:
   const SSL_ERROR_SYSCALL* = 5
-    ## Generated based on boringssl/include/openssl/ssl.h:429:9
+    ## Generated based on boringssl/include/openssl/ssl.h:435:9
 else:
-  let SSL_ERROR_SYSCALL* = 5 ## Generated based on boringssl/include/openssl/ssl.h:429:9
+  let SSL_ERROR_SYSCALL* = 5 ## Generated based on boringssl/include/openssl/ssl.h:435:9
 when 6 is static:
   const SSL_ERROR_ZERO_RETURN* = 6
-    ## Generated based on boringssl/include/openssl/ssl.h:433:9
+    ## Generated based on boringssl/include/openssl/ssl.h:439:9
 else:
   let SSL_ERROR_ZERO_RETURN* = 6
-    ## Generated based on boringssl/include/openssl/ssl.h:433:9
+    ## Generated based on boringssl/include/openssl/ssl.h:439:9
 when 7 is static:
   const SSL_ERROR_WANT_CONNECT* = 7
-    ## Generated based on boringssl/include/openssl/ssl.h:438:9
+    ## Generated based on boringssl/include/openssl/ssl.h:444:9
 else:
   let SSL_ERROR_WANT_CONNECT* = 7
-    ## Generated based on boringssl/include/openssl/ssl.h:438:9
+    ## Generated based on boringssl/include/openssl/ssl.h:444:9
 when 8 is static:
   const SSL_ERROR_WANT_ACCEPT* = 8
-    ## Generated based on boringssl/include/openssl/ssl.h:445:9
+    ## Generated based on boringssl/include/openssl/ssl.h:451:9
 else:
   let SSL_ERROR_WANT_ACCEPT* = 8
-    ## Generated based on boringssl/include/openssl/ssl.h:445:9
+    ## Generated based on boringssl/include/openssl/ssl.h:451:9
 when 9 is static:
   const SSL_ERROR_WANT_CHANNEL_ID_LOOKUP* = 9
-    ## Generated based on boringssl/include/openssl/ssl.h:451:9
+    ## Generated based on boringssl/include/openssl/ssl.h:457:9
 else:
   let SSL_ERROR_WANT_CHANNEL_ID_LOOKUP* = 9
-    ## Generated based on boringssl/include/openssl/ssl.h:451:9
+    ## Generated based on boringssl/include/openssl/ssl.h:457:9
 when 11 is static:
   const SSL_ERROR_PENDING_SESSION* = 11
-    ## Generated based on boringssl/include/openssl/ssl.h:458:9
+    ## Generated based on boringssl/include/openssl/ssl.h:464:9
 else:
   let SSL_ERROR_PENDING_SESSION* = 11
-    ## Generated based on boringssl/include/openssl/ssl.h:458:9
+    ## Generated based on boringssl/include/openssl/ssl.h:464:9
 when 12 is static:
   const SSL_ERROR_PENDING_CERTIFICATE* = 12
-    ## Generated based on boringssl/include/openssl/ssl.h:465:9
+    ## Generated based on boringssl/include/openssl/ssl.h:471:9
 else:
   let SSL_ERROR_PENDING_CERTIFICATE* = 12
-    ## Generated based on boringssl/include/openssl/ssl.h:465:9
+    ## Generated based on boringssl/include/openssl/ssl.h:471:9
 when 13 is static:
   const SSL_ERROR_WANT_PRIVATE_KEY_OPERATION* = 13
-    ## Generated based on boringssl/include/openssl/ssl.h:473:9
+    ## Generated based on boringssl/include/openssl/ssl.h:479:9
 else:
   let SSL_ERROR_WANT_PRIVATE_KEY_OPERATION* = 13
-    ## Generated based on boringssl/include/openssl/ssl.h:473:9
+    ## Generated based on boringssl/include/openssl/ssl.h:479:9
 when 14 is static:
   const SSL_ERROR_PENDING_TICKET* = 14
-    ## Generated based on boringssl/include/openssl/ssl.h:479:9
+    ## Generated based on boringssl/include/openssl/ssl.h:485:9
 else:
   let SSL_ERROR_PENDING_TICKET* = 14
-    ## Generated based on boringssl/include/openssl/ssl.h:479:9
+    ## Generated based on boringssl/include/openssl/ssl.h:485:9
 when 15 is static:
   const SSL_ERROR_EARLY_DATA_REJECTED* = 15
-    ## Generated based on boringssl/include/openssl/ssl.h:485:9
+    ## Generated based on boringssl/include/openssl/ssl.h:491:9
 else:
   let SSL_ERROR_EARLY_DATA_REJECTED* = 15
-    ## Generated based on boringssl/include/openssl/ssl.h:485:9
+    ## Generated based on boringssl/include/openssl/ssl.h:491:9
 when 16 is static:
   const SSL_ERROR_WANT_CERTIFICATE_VERIFY* = 16
-    ## Generated based on boringssl/include/openssl/ssl.h:492:9
+    ## Generated based on boringssl/include/openssl/ssl.h:498:9
 else:
   let SSL_ERROR_WANT_CERTIFICATE_VERIFY* = 16
-    ## Generated based on boringssl/include/openssl/ssl.h:492:9
+    ## Generated based on boringssl/include/openssl/ssl.h:498:9
 when 19 is static:
   const SSL_ERROR_WANT_RENEGOTIATE* = 19
-    ## Generated based on boringssl/include/openssl/ssl.h:499:9
+    ## Generated based on boringssl/include/openssl/ssl.h:505:9
 else:
   let SSL_ERROR_WANT_RENEGOTIATE* = 19
-    ## Generated based on boringssl/include/openssl/ssl.h:499:9
+    ## Generated based on boringssl/include/openssl/ssl.h:505:9
 when 20 is static:
   const SSL_ERROR_HANDSHAKE_HINTS_READY* = 20
-    ## Generated based on boringssl/include/openssl/ssl.h:504:9
+    ## Generated based on boringssl/include/openssl/ssl.h:510:9
 else:
   let SSL_ERROR_HANDSHAKE_HINTS_READY* = 20
-    ## Generated based on boringssl/include/openssl/ssl.h:504:9
+    ## Generated based on boringssl/include/openssl/ssl.h:510:9
 when 254 is static:
   const DTLS1_VERSION_MAJOR* = 254
-    ## Generated based on boringssl/include/openssl/ssl.h:567:9
+    ## Generated based on boringssl/include/openssl/ssl.h:573:9
 else:
   let DTLS1_VERSION_MAJOR* = 254
-    ## Generated based on boringssl/include/openssl/ssl.h:567:9
+    ## Generated based on boringssl/include/openssl/ssl.h:573:9
 when 3 is static:
   const SSL3_VERSION_MAJOR* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:568:9
+    ## Generated based on boringssl/include/openssl/ssl.h:574:9
 else:
-  let SSL3_VERSION_MAJOR* = 3 ## Generated based on boringssl/include/openssl/ssl.h:568:9
+  let SSL3_VERSION_MAJOR* = 3 ## Generated based on boringssl/include/openssl/ssl.h:574:9
 when 768 is static:
-  const SSL3_VERSION* = 768 ## Generated based on boringssl/include/openssl/ssl.h:570:9
+  const SSL3_VERSION* = 768 ## Generated based on boringssl/include/openssl/ssl.h:576:9
 else:
-  let SSL3_VERSION* = 768 ## Generated based on boringssl/include/openssl/ssl.h:570:9
+  let SSL3_VERSION* = 768 ## Generated based on boringssl/include/openssl/ssl.h:576:9
 when 769 is static:
-  const TLS1_VERSION* = 769 ## Generated based on boringssl/include/openssl/ssl.h:571:9
+  const TLS1_VERSION* = 769 ## Generated based on boringssl/include/openssl/ssl.h:577:9
 else:
-  let TLS1_VERSION* = 769 ## Generated based on boringssl/include/openssl/ssl.h:571:9
+  let TLS1_VERSION* = 769 ## Generated based on boringssl/include/openssl/ssl.h:577:9
 when 770 is static:
-  const TLS1_1_VERSION* = 770 ## Generated based on boringssl/include/openssl/ssl.h:572:9
+  const TLS1_1_VERSION* = 770 ## Generated based on boringssl/include/openssl/ssl.h:578:9
 else:
-  let TLS1_1_VERSION* = 770 ## Generated based on boringssl/include/openssl/ssl.h:572:9
+  let TLS1_1_VERSION* = 770 ## Generated based on boringssl/include/openssl/ssl.h:578:9
 when 771 is static:
-  const TLS1_2_VERSION* = 771 ## Generated based on boringssl/include/openssl/ssl.h:573:9
+  const TLS1_2_VERSION* = 771 ## Generated based on boringssl/include/openssl/ssl.h:579:9
 else:
-  let TLS1_2_VERSION* = 771 ## Generated based on boringssl/include/openssl/ssl.h:573:9
+  let TLS1_2_VERSION* = 771 ## Generated based on boringssl/include/openssl/ssl.h:579:9
 when 772 is static:
-  const TLS1_3_VERSION* = 772 ## Generated based on boringssl/include/openssl/ssl.h:574:9
+  const TLS1_3_VERSION* = 772 ## Generated based on boringssl/include/openssl/ssl.h:580:9
 else:
-  let TLS1_3_VERSION* = 772 ## Generated based on boringssl/include/openssl/ssl.h:574:9
+  let TLS1_3_VERSION* = 772 ## Generated based on boringssl/include/openssl/ssl.h:580:9
 when 65279 is static:
   const DTLS1_VERSION* = 65279
-    ## Generated based on boringssl/include/openssl/ssl.h:576:9
+    ## Generated based on boringssl/include/openssl/ssl.h:582:9
 else:
-  let DTLS1_VERSION* = 65279 ## Generated based on boringssl/include/openssl/ssl.h:576:9
+  let DTLS1_VERSION* = 65279 ## Generated based on boringssl/include/openssl/ssl.h:582:9
 when 65277 is static:
   const DTLS1_2_VERSION* = 65277
-    ## Generated based on boringssl/include/openssl/ssl.h:577:9
+    ## Generated based on boringssl/include/openssl/ssl.h:583:9
 else:
   let DTLS1_2_VERSION* = 65277
-    ## Generated based on boringssl/include/openssl/ssl.h:577:9
+    ## Generated based on boringssl/include/openssl/ssl.h:583:9
 when 65276 is static:
   const DTLS1_3_VERSION* = 65276
-    ## Generated based on boringssl/include/openssl/ssl.h:578:9
+    ## Generated based on boringssl/include/openssl/ssl.h:584:9
 else:
   let DTLS1_3_VERSION* = 65276
-    ## Generated based on boringssl/include/openssl/ssl.h:578:9
+    ## Generated based on boringssl/include/openssl/ssl.h:584:9
 when cast[clong](4'i64) is static:
   const SSL_OP_LEGACY_SERVER_CONNECT* = cast[clong](4'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:630:9
+    ## Generated based on boringssl/include/openssl/ssl.h:636:9
 else:
   let SSL_OP_LEGACY_SERVER_CONNECT* = cast[clong](4'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:630:9
+    ## Generated based on boringssl/include/openssl/ssl.h:636:9
 when cast[clong](4096'i64) is static:
   const SSL_OP_NO_QUERY_MTU* = cast[clong](4096'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:634:9
+    ## Generated based on boringssl/include/openssl/ssl.h:640:9
 else:
   let SSL_OP_NO_QUERY_MTU* = cast[clong](4096'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:634:9
+    ## Generated based on boringssl/include/openssl/ssl.h:640:9
 when cast[clong](16384'i64) is static:
   const SSL_OP_NO_TICKET* = cast[clong](16384'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:637:9
+    ## Generated based on boringssl/include/openssl/ssl.h:643:9
 else:
   let SSL_OP_NO_TICKET* = cast[clong](16384'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:637:9
+    ## Generated based on boringssl/include/openssl/ssl.h:643:9
 when cast[clong](4194304'i64) is static:
   const SSL_OP_CIPHER_SERVER_PREFERENCE* = cast[clong](4194304'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:641:9
+    ## Generated based on boringssl/include/openssl/ssl.h:647:9
 else:
   let SSL_OP_CIPHER_SERVER_PREFERENCE* = cast[clong](4194304'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:641:9
+    ## Generated based on boringssl/include/openssl/ssl.h:647:9
 when SSL_OP_LEGACY_SERVER_CONNECT is typedesc:
   type SSL_OP_ALL* = SSL_OP_LEGACY_SERVER_CONNECT
-    ## Generated based on boringssl/include/openssl/ssl.h:646:9
+    ## Generated based on boringssl/include/openssl/ssl.h:652:9
 
 else:
   when SSL_OP_LEGACY_SERVER_CONNECT is static:
     const SSL_OP_ALL* = SSL_OP_LEGACY_SERVER_CONNECT
-      ## Generated based on boringssl/include/openssl/ssl.h:646:9
+      ## Generated based on boringssl/include/openssl/ssl.h:652:9
   else:
     let SSL_OP_ALL* = SSL_OP_LEGACY_SERVER_CONNECT
-      ## Generated based on boringssl/include/openssl/ssl.h:646:9
-when cast[clong](67108864'i64) is static:
-  const SSL_OP_NO_TLSv1* = cast[clong](67108864'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:651:9
-else:
-  let SSL_OP_NO_TLSv1* = cast[clong](67108864'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:651:9
-when cast[clong](134217728'i64) is static:
-  const SSL_OP_NO_TLSv1_2* = cast[clong](134217728'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:652:9
-else:
-  let SSL_OP_NO_TLSv1_2* = cast[clong](134217728'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:652:9
-when cast[clong](268435456'i64) is static:
-  const SSL_OP_NO_TLSv1_1* = cast[clong](268435456'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:653:9
-else:
-  let SSL_OP_NO_TLSv1_1* = cast[clong](268435456'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:653:9
-when cast[clong](536870912'i64) is static:
-  const SSL_OP_NO_TLSv1_3* = cast[clong](536870912'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:654:9
-else:
-  let SSL_OP_NO_TLSv1_3* = cast[clong](536870912'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:654:9
-when SSL_OP_NO_TLSv1 is typedesc:
-  type SSL_OP_NO_DTLSv1* = SSL_OP_NO_TLSv1
-    ## Generated based on boringssl/include/openssl/ssl.h:655:9
-
-else:
-  when SSL_OP_NO_TLSv1 is static:
-    const SSL_OP_NO_DTLSv1* = SSL_OP_NO_TLSv1
-      ## Generated based on boringssl/include/openssl/ssl.h:655:9
-  else:
-    let SSL_OP_NO_DTLSv1* = SSL_OP_NO_TLSv1
-      ## Generated based on boringssl/include/openssl/ssl.h:655:9
-when SSL_OP_NO_TLSv1_2 is typedesc:
-  type SSL_OP_NO_DTLSv1_2* = SSL_OP_NO_TLSv1_2
-    ## Generated based on boringssl/include/openssl/ssl.h:656:9
-
-else:
-  when SSL_OP_NO_TLSv1_2 is static:
-    const SSL_OP_NO_DTLSv1_2* = SSL_OP_NO_TLSv1_2
-      ## Generated based on boringssl/include/openssl/ssl.h:656:9
-  else:
-    let SSL_OP_NO_DTLSv1_2* = SSL_OP_NO_TLSv1_2
-      ## Generated based on boringssl/include/openssl/ssl.h:656:9
+      ## Generated based on boringssl/include/openssl/ssl.h:652:9
 when cast[clong](1'i64) is static:
   const SSL_MODE_ENABLE_PARTIAL_WRITE* = cast[clong](1'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:694:9
+    ## Generated based on boringssl/include/openssl/ssl.h:690:9
 else:
   let SSL_MODE_ENABLE_PARTIAL_WRITE* = cast[clong](1'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:694:9
+    ## Generated based on boringssl/include/openssl/ssl.h:690:9
 when cast[clong](2'i64) is static:
   const SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER* = cast[clong](2'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:701:9
+    ## Generated based on boringssl/include/openssl/ssl.h:697:9
 else:
   let SSL_MODE_ACCEPT_MOVING_WRITE_BUFFER* = cast[clong](2'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:701:9
+    ## Generated based on boringssl/include/openssl/ssl.h:697:9
 when cast[clong](8'i64) is static:
   const SSL_MODE_NO_AUTO_CHAIN* = cast[clong](8'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:707:9
+    ## Generated based on boringssl/include/openssl/ssl.h:703:9
 else:
   let SSL_MODE_NO_AUTO_CHAIN* = cast[clong](8'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:707:9
+    ## Generated based on boringssl/include/openssl/ssl.h:703:9
 when cast[clong](128'i64) is static:
   const SSL_MODE_ENABLE_FALSE_START* = cast[clong](128'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:719:9
+    ## Generated based on boringssl/include/openssl/ssl.h:715:9
 else:
   let SSL_MODE_ENABLE_FALSE_START* = cast[clong](128'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:719:9
+    ## Generated based on boringssl/include/openssl/ssl.h:715:9
 when cast[clong](256'i64) is static:
   const SSL_MODE_CBC_RECORD_SPLITTING* = cast[clong](256'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:725:9
+    ## Generated based on boringssl/include/openssl/ssl.h:721:9
 else:
   let SSL_MODE_CBC_RECORD_SPLITTING* = cast[clong](256'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:725:9
+    ## Generated based on boringssl/include/openssl/ssl.h:721:9
 when cast[clong](512'i64) is static:
   const SSL_MODE_NO_SESSION_CREATION* = cast[clong](512'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:730:9
+    ## Generated based on boringssl/include/openssl/ssl.h:726:9
 else:
   let SSL_MODE_NO_SESSION_CREATION* = cast[clong](512'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:730:9
+    ## Generated based on boringssl/include/openssl/ssl.h:726:9
 when cast[clong](1024'i64) is static:
   const SSL_MODE_SEND_FALLBACK_SCSV* = cast[clong](1024'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:738:9
+    ## Generated based on boringssl/include/openssl/ssl.h:734:9
 else:
   let SSL_MODE_SEND_FALLBACK_SCSV* = cast[clong](1024'i64)
-    ## Generated based on boringssl/include/openssl/ssl.h:738:9
+    ## Generated based on boringssl/include/openssl/ssl.h:734:9
 when 513 is static:
   const SSL_SIGN_RSA_PKCS1_SHA1* = 513
-    ## Generated based on boringssl/include/openssl/ssl.h:1226:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1222:9
 else:
   let SSL_SIGN_RSA_PKCS1_SHA1* = 513
-    ## Generated based on boringssl/include/openssl/ssl.h:1226:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1222:9
 when 1025 is static:
   const SSL_SIGN_RSA_PKCS1_SHA256* = 1025
-    ## Generated based on boringssl/include/openssl/ssl.h:1227:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1223:9
 else:
   let SSL_SIGN_RSA_PKCS1_SHA256* = 1025
-    ## Generated based on boringssl/include/openssl/ssl.h:1227:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1223:9
 when 1281 is static:
   const SSL_SIGN_RSA_PKCS1_SHA384* = 1281
-    ## Generated based on boringssl/include/openssl/ssl.h:1228:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1224:9
 else:
   let SSL_SIGN_RSA_PKCS1_SHA384* = 1281
-    ## Generated based on boringssl/include/openssl/ssl.h:1228:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1224:9
 when 1537 is static:
   const SSL_SIGN_RSA_PKCS1_SHA512* = 1537
-    ## Generated based on boringssl/include/openssl/ssl.h:1229:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1225:9
 else:
   let SSL_SIGN_RSA_PKCS1_SHA512* = 1537
-    ## Generated based on boringssl/include/openssl/ssl.h:1229:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1225:9
 when 515 is static:
   const SSL_SIGN_ECDSA_SHA1* = 515
-    ## Generated based on boringssl/include/openssl/ssl.h:1230:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1226:9
 else:
   let SSL_SIGN_ECDSA_SHA1* = 515
-    ## Generated based on boringssl/include/openssl/ssl.h:1230:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1226:9
 when 1027 is static:
   const SSL_SIGN_ECDSA_SECP256R1_SHA256* = 1027
-    ## Generated based on boringssl/include/openssl/ssl.h:1231:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1227:9
 else:
   let SSL_SIGN_ECDSA_SECP256R1_SHA256* = 1027
-    ## Generated based on boringssl/include/openssl/ssl.h:1231:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1227:9
 when 1283 is static:
   const SSL_SIGN_ECDSA_SECP384R1_SHA384* = 1283
-    ## Generated based on boringssl/include/openssl/ssl.h:1232:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1228:9
 else:
   let SSL_SIGN_ECDSA_SECP384R1_SHA384* = 1283
-    ## Generated based on boringssl/include/openssl/ssl.h:1232:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1228:9
 when 1539 is static:
   const SSL_SIGN_ECDSA_SECP521R1_SHA512* = 1539
-    ## Generated based on boringssl/include/openssl/ssl.h:1233:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1229:9
 else:
   let SSL_SIGN_ECDSA_SECP521R1_SHA512* = 1539
-    ## Generated based on boringssl/include/openssl/ssl.h:1233:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1229:9
 when 2052 is static:
   const SSL_SIGN_RSA_PSS_RSAE_SHA256* = 2052
-    ## Generated based on boringssl/include/openssl/ssl.h:1234:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1230:9
 else:
   let SSL_SIGN_RSA_PSS_RSAE_SHA256* = 2052
-    ## Generated based on boringssl/include/openssl/ssl.h:1234:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1230:9
 when 2053 is static:
   const SSL_SIGN_RSA_PSS_RSAE_SHA384* = 2053
-    ## Generated based on boringssl/include/openssl/ssl.h:1235:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1231:9
 else:
   let SSL_SIGN_RSA_PSS_RSAE_SHA384* = 2053
-    ## Generated based on boringssl/include/openssl/ssl.h:1235:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1231:9
 when 2054 is static:
   const SSL_SIGN_RSA_PSS_RSAE_SHA512* = 2054
-    ## Generated based on boringssl/include/openssl/ssl.h:1236:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1232:9
 else:
   let SSL_SIGN_RSA_PSS_RSAE_SHA512* = 2054
-    ## Generated based on boringssl/include/openssl/ssl.h:1236:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1232:9
 when 2055 is static:
   const SSL_SIGN_ED25519* = 2055
-    ## Generated based on boringssl/include/openssl/ssl.h:1237:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1233:9
 else:
   let SSL_SIGN_ED25519* = 2055
-    ## Generated based on boringssl/include/openssl/ssl.h:1237:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1233:9
 when 2308 is static:
   const SSL_SIGN_ML_DSA_44* = 2308
-    ## Generated based on boringssl/include/openssl/ssl.h:1238:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1234:9
 else:
   let SSL_SIGN_ML_DSA_44* = 2308
-    ## Generated based on boringssl/include/openssl/ssl.h:1238:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1234:9
 when 2309 is static:
   const SSL_SIGN_ML_DSA_65* = 2309
-    ## Generated based on boringssl/include/openssl/ssl.h:1239:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1235:9
 else:
   let SSL_SIGN_ML_DSA_65* = 2309
-    ## Generated based on boringssl/include/openssl/ssl.h:1239:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1235:9
 when 2310 is static:
   const SSL_SIGN_ML_DSA_87* = 2310
-    ## Generated based on boringssl/include/openssl/ssl.h:1240:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1236:9
 else:
   let SSL_SIGN_ML_DSA_87* = 2310
-    ## Generated based on boringssl/include/openssl/ssl.h:1240:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1236:9
 when 1056 is static:
   const SSL_SIGN_RSA_PKCS1_SHA256_LEGACY* = 1056
-    ## Generated based on boringssl/include/openssl/ssl.h:1245:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1241:9
 else:
   let SSL_SIGN_RSA_PKCS1_SHA256_LEGACY* = 1056
-    ## Generated based on boringssl/include/openssl/ssl.h:1245:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1241:9
 when 65281 is static:
   const SSL_SIGN_RSA_PKCS1_MD5_SHA1* = 65281
-    ## Generated based on boringssl/include/openssl/ssl.h:1250:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1246:9
 else:
   let SSL_SIGN_RSA_PKCS1_MD5_SHA1* = 65281
-    ## Generated based on boringssl/include/openssl/ssl.h:1250:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1246:9
 when 1 is static:
   const SSL_FILETYPE_PEM* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:1395:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1391:9
 else:
-  let SSL_FILETYPE_PEM* = 1 ## Generated based on boringssl/include/openssl/ssl.h:1395:9
+  let SSL_FILETYPE_PEM* = 1 ## Generated based on boringssl/include/openssl/ssl.h:1391:9
 when 2 is static:
   const SSL_FILETYPE_ASN1* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:1396:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1392:9
 else:
-  let SSL_FILETYPE_ASN1* = 2 ## Generated based on boringssl/include/openssl/ssl.h:1396:9
+  let SSL_FILETYPE_ASN1* = 2 ## Generated based on boringssl/include/openssl/ssl.h:1392:9
 when 4865 is static:
   const SSL_CIPHER_AES_128_GCM_SHA256* = 4865
-    ## Generated based on boringssl/include/openssl/ssl.h:1560:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1556:9
 else:
   let SSL_CIPHER_AES_128_GCM_SHA256* = 4865
-    ## Generated based on boringssl/include/openssl/ssl.h:1560:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1556:9
 when 4866 is static:
   const SSL_CIPHER_AES_256_GCM_SHA384* = 4866
-    ## Generated based on boringssl/include/openssl/ssl.h:1561:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1557:9
 else:
   let SSL_CIPHER_AES_256_GCM_SHA384* = 4866
-    ## Generated based on boringssl/include/openssl/ssl.h:1561:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1557:9
 when 4867 is static:
   const SSL_CIPHER_CHACHA20_POLY1305_SHA256* = 4867
-    ## Generated based on boringssl/include/openssl/ssl.h:1562:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1558:9
 else:
   let SSL_CIPHER_CHACHA20_POLY1305_SHA256* = 4867
-    ## Generated based on boringssl/include/openssl/ssl.h:1562:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1558:9
 when 49195 is static:
   const SSL_CIPHER_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256* = 49195
-    ## Generated based on boringssl/include/openssl/ssl.h:1563:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1559:9
 else:
   let SSL_CIPHER_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256* = 49195
-    ## Generated based on boringssl/include/openssl/ssl.h:1563:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1559:9
 when 49196 is static:
   const SSL_CIPHER_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384* = 49196
-    ## Generated based on boringssl/include/openssl/ssl.h:1564:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1560:9
 else:
   let SSL_CIPHER_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384* = 49196
-    ## Generated based on boringssl/include/openssl/ssl.h:1564:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1560:9
 when 49199 is static:
   const SSL_CIPHER_ECDHE_RSA_WITH_AES_128_GCM_SHA256* = 49199
-    ## Generated based on boringssl/include/openssl/ssl.h:1565:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1561:9
 else:
   let SSL_CIPHER_ECDHE_RSA_WITH_AES_128_GCM_SHA256* = 49199
-    ## Generated based on boringssl/include/openssl/ssl.h:1565:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1561:9
 when 49200 is static:
   const SSL_CIPHER_ECDHE_RSA_WITH_AES_256_GCM_SHA384* = 49200
-    ## Generated based on boringssl/include/openssl/ssl.h:1566:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1562:9
 else:
   let SSL_CIPHER_ECDHE_RSA_WITH_AES_256_GCM_SHA384* = 49200
-    ## Generated based on boringssl/include/openssl/ssl.h:1566:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1562:9
 when 52392 is static:
   const SSL_CIPHER_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256* = 52392
-    ## Generated based on boringssl/include/openssl/ssl.h:1567:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1563:9
 else:
   let SSL_CIPHER_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256* = 52392
-    ## Generated based on boringssl/include/openssl/ssl.h:1567:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1563:9
 when 52393 is static:
   const SSL_CIPHER_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256* = 52393
-    ## Generated based on boringssl/include/openssl/ssl.h:1568:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1564:9
 else:
   let SSL_CIPHER_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256* = 52393
-    ## Generated based on boringssl/include/openssl/ssl.h:1568:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1564:9
 when 52396 is static:
   const SSL_CIPHER_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256* = 52396
-    ## Generated based on boringssl/include/openssl/ssl.h:1569:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1565:9
 else:
   let SSL_CIPHER_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256* = 52396
-    ## Generated based on boringssl/include/openssl/ssl.h:1569:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1565:9
 when 49161 is static:
   const SSL_CIPHER_ECDHE_ECDSA_WITH_AES_128_CBC_SHA* = 49161
-    ## Generated based on boringssl/include/openssl/ssl.h:1570:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1566:9
 else:
   let SSL_CIPHER_ECDHE_ECDSA_WITH_AES_128_CBC_SHA* = 49161
-    ## Generated based on boringssl/include/openssl/ssl.h:1570:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1566:9
 when 49162 is static:
   const SSL_CIPHER_ECDHE_ECDSA_WITH_AES_256_CBC_SHA* = 49162
-    ## Generated based on boringssl/include/openssl/ssl.h:1571:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1567:9
 else:
   let SSL_CIPHER_ECDHE_ECDSA_WITH_AES_256_CBC_SHA* = 49162
-    ## Generated based on boringssl/include/openssl/ssl.h:1571:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1567:9
 when 49171 is static:
   const SSL_CIPHER_ECDHE_RSA_WITH_AES_128_CBC_SHA* = 49171
-    ## Generated based on boringssl/include/openssl/ssl.h:1572:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1568:9
 else:
   let SSL_CIPHER_ECDHE_RSA_WITH_AES_128_CBC_SHA* = 49171
-    ## Generated based on boringssl/include/openssl/ssl.h:1572:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1568:9
 when 49172 is static:
   const SSL_CIPHER_ECDHE_RSA_WITH_AES_256_CBC_SHA* = 49172
-    ## Generated based on boringssl/include/openssl/ssl.h:1573:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1569:9
 else:
   let SSL_CIPHER_ECDHE_RSA_WITH_AES_256_CBC_SHA* = 49172
-    ## Generated based on boringssl/include/openssl/ssl.h:1573:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1569:9
 when 49205 is static:
   const SSL_CIPHER_ECDHE_PSK_WITH_AES_128_CBC_SHA* = 49205
-    ## Generated based on boringssl/include/openssl/ssl.h:1574:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1570:9
 else:
   let SSL_CIPHER_ECDHE_PSK_WITH_AES_128_CBC_SHA* = 49205
-    ## Generated based on boringssl/include/openssl/ssl.h:1574:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1570:9
 when 49206 is static:
   const SSL_CIPHER_ECDHE_PSK_WITH_AES_256_CBC_SHA* = 49206
-    ## Generated based on boringssl/include/openssl/ssl.h:1575:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1571:9
 else:
   let SSL_CIPHER_ECDHE_PSK_WITH_AES_256_CBC_SHA* = 49206
-    ## Generated based on boringssl/include/openssl/ssl.h:1575:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1571:9
 when 49187 is static:
   const SSL_CIPHER_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256* = 49187
-    ## Generated based on boringssl/include/openssl/ssl.h:1576:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1572:9
 else:
   let SSL_CIPHER_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256* = 49187
-    ## Generated based on boringssl/include/openssl/ssl.h:1576:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1572:9
 when 49191 is static:
   const SSL_CIPHER_ECDHE_RSA_WITH_AES_128_CBC_SHA256* = 49191
-    ## Generated based on boringssl/include/openssl/ssl.h:1577:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1573:9
 else:
   let SSL_CIPHER_ECDHE_RSA_WITH_AES_128_CBC_SHA256* = 49191
-    ## Generated based on boringssl/include/openssl/ssl.h:1577:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1573:9
 when 156 is static:
   const SSL_CIPHER_RSA_WITH_AES_128_GCM_SHA256* = 156
-    ## Generated based on boringssl/include/openssl/ssl.h:1578:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1574:9
 else:
   let SSL_CIPHER_RSA_WITH_AES_128_GCM_SHA256* = 156
-    ## Generated based on boringssl/include/openssl/ssl.h:1578:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1574:9
 when 157 is static:
   const SSL_CIPHER_RSA_WITH_AES_256_GCM_SHA384* = 157
-    ## Generated based on boringssl/include/openssl/ssl.h:1579:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1575:9
 else:
   let SSL_CIPHER_RSA_WITH_AES_256_GCM_SHA384* = 157
-    ## Generated based on boringssl/include/openssl/ssl.h:1579:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1575:9
 when 47 is static:
   const SSL_CIPHER_RSA_WITH_AES_128_CBC_SHA* = 47
-    ## Generated based on boringssl/include/openssl/ssl.h:1580:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1576:9
 else:
   let SSL_CIPHER_RSA_WITH_AES_128_CBC_SHA* = 47
-    ## Generated based on boringssl/include/openssl/ssl.h:1580:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1576:9
 when 53 is static:
   const SSL_CIPHER_RSA_WITH_AES_256_CBC_SHA* = 53
-    ## Generated based on boringssl/include/openssl/ssl.h:1581:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1577:9
 else:
   let SSL_CIPHER_RSA_WITH_AES_256_CBC_SHA* = 53
-    ## Generated based on boringssl/include/openssl/ssl.h:1581:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1577:9
 when 140 is static:
   const SSL_CIPHER_PSK_WITH_AES_128_CBC_SHA* = 140
-    ## Generated based on boringssl/include/openssl/ssl.h:1582:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1578:9
 else:
   let SSL_CIPHER_PSK_WITH_AES_128_CBC_SHA* = 140
-    ## Generated based on boringssl/include/openssl/ssl.h:1582:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1578:9
 when 141 is static:
   const SSL_CIPHER_PSK_WITH_AES_256_CBC_SHA* = 141
-    ## Generated based on boringssl/include/openssl/ssl.h:1583:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1579:9
 else:
   let SSL_CIPHER_PSK_WITH_AES_256_CBC_SHA* = 141
-    ## Generated based on boringssl/include/openssl/ssl.h:1583:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1579:9
 when 10 is static:
   const SSL_CIPHER_RSA_WITH_3DES_EDE_CBC_SHA* = 10
-    ## Generated based on boringssl/include/openssl/ssl.h:1584:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1580:9
 else:
   let SSL_CIPHER_RSA_WITH_3DES_EDE_CBC_SHA* = 10
-    ## Generated based on boringssl/include/openssl/ssl.h:1584:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1580:9
 when 255 is static:
   const SSL_CIPHER_EMPTY_RENEGOTIATION_INFO_SCSV* = 255
-    ## Generated based on boringssl/include/openssl/ssl.h:1588:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1584:9
 else:
   let SSL_CIPHER_EMPTY_RENEGOTIATION_INFO_SCSV* = 255
-    ## Generated based on boringssl/include/openssl/ssl.h:1588:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1584:9
 when 22016 is static:
   const SSL_CIPHER_FALLBACK_SCSV* = 22016
-    ## Generated based on boringssl/include/openssl/ssl.h:1589:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1585:9
 else:
   let SSL_CIPHER_FALLBACK_SCSV* = 22016
-    ## Generated based on boringssl/include/openssl/ssl.h:1589:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1585:9
 when "ALL" is static:
   const SSL_DEFAULT_CIPHER_LIST* = "ALL"
-    ## Generated based on boringssl/include/openssl/ssl.h:1798:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1794:9
 else:
   let SSL_DEFAULT_CIPHER_LIST* = "ALL"
-    ## Generated based on boringssl/include/openssl/ssl.h:1798:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1794:9
 when 1 is static:
   const SSL_CIPHER_FLAG_EQUAL_PREFERENCE_WITH_NEXT* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:1850:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1846:9
 else:
   let SSL_CIPHER_FLAG_EQUAL_PREFERENCE_WITH_NEXT* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:1850:9
+    ## Generated based on boringssl/include/openssl/ssl.h:1846:9
 when 32 is static:
   const SSL_MAX_SSL_SESSION_ID_LENGTH* = 32
-    ## Generated based on boringssl/include/openssl/ssl.h:2091:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2087:9
 else:
   let SSL_MAX_SSL_SESSION_ID_LENGTH* = 32
-    ## Generated based on boringssl/include/openssl/ssl.h:2091:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2087:9
 when 48 is static:
   const SSL_MAX_MASTER_KEY_LENGTH* = 48
-    ## Generated based on boringssl/include/openssl/ssl.h:2162:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2158:9
 else:
   let SSL_MAX_MASTER_KEY_LENGTH* = 48
-    ## Generated based on boringssl/include/openssl/ssl.h:2162:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2158:9
 when 0 is static:
   const SSL_SESS_CACHE_OFF* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:2307:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2303:9
 else:
   let SSL_SESS_CACHE_OFF* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:2307:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2303:9
 when 1 is static:
   const SSL_SESS_CACHE_CLIENT* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:2311:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2307:9
 else:
   let SSL_SESS_CACHE_CLIENT* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:2311:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2307:9
 when 2 is static:
   const SSL_SESS_CACHE_SERVER* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:2314:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2310:9
 else:
   let SSL_SESS_CACHE_SERVER* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:2314:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2310:9
 when 128 is static:
   const SSL_SESS_CACHE_NO_AUTO_CLEAR* = 128
-    ## Generated based on boringssl/include/openssl/ssl.h:2321:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2317:9
 else:
   let SSL_SESS_CACHE_NO_AUTO_CLEAR* = 128
-    ## Generated based on boringssl/include/openssl/ssl.h:2321:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2317:9
 when 256 is static:
   const SSL_SESS_CACHE_NO_INTERNAL_LOOKUP* = 256
-    ## Generated based on boringssl/include/openssl/ssl.h:2325:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2321:9
 else:
   let SSL_SESS_CACHE_NO_INTERNAL_LOOKUP* = 256
-    ## Generated based on boringssl/include/openssl/ssl.h:2325:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2321:9
 when 512 is static:
   const SSL_SESS_CACHE_NO_INTERNAL_STORE* = 512
-    ## Generated based on boringssl/include/openssl/ssl.h:2329:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2325:9
 else:
   let SSL_SESS_CACHE_NO_INTERNAL_STORE* = 512
-    ## Generated based on boringssl/include/openssl/ssl.h:2329:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2325:9
 when 32 is static:
   const SSL_MAX_SID_CTX_LENGTH* = 32
-    ## Generated based on boringssl/include/openssl/ssl.h:2384:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2380:9
 else:
   let SSL_MAX_SID_CTX_LENGTH* = 32
-    ## Generated based on boringssl/include/openssl/ssl.h:2384:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2380:9
 when 16 is static:
   const SSL_TICKET_KEY_NAME_LEN* = 16
-    ## Generated based on boringssl/include/openssl/ssl.h:2602:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2598:9
 else:
   let SSL_TICKET_KEY_NAME_LEN* = 16
-    ## Generated based on boringssl/include/openssl/ssl.h:2602:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2598:9
 when 23 is static:
   const SSL_GROUP_SECP256R1* = 23
-    ## Generated based on boringssl/include/openssl/ssl.h:2728:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2724:9
 else:
   let SSL_GROUP_SECP256R1* = 23
-    ## Generated based on boringssl/include/openssl/ssl.h:2728:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2724:9
 when 24 is static:
   const SSL_GROUP_SECP384R1* = 24
-    ## Generated based on boringssl/include/openssl/ssl.h:2729:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2725:9
 else:
   let SSL_GROUP_SECP384R1* = 24
-    ## Generated based on boringssl/include/openssl/ssl.h:2729:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2725:9
 when 25 is static:
   const SSL_GROUP_SECP521R1* = 25
-    ## Generated based on boringssl/include/openssl/ssl.h:2730:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2726:9
 else:
   let SSL_GROUP_SECP521R1* = 25
-    ## Generated based on boringssl/include/openssl/ssl.h:2730:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2726:9
 when 29 is static:
   const SSL_GROUP_X25519* = 29
-    ## Generated based on boringssl/include/openssl/ssl.h:2731:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2727:9
 else:
-  let SSL_GROUP_X25519* = 29 ## Generated based on boringssl/include/openssl/ssl.h:2731:9
+  let SSL_GROUP_X25519* = 29 ## Generated based on boringssl/include/openssl/ssl.h:2727:9
 when 4588 is static:
   const SSL_GROUP_X25519_MLKEM768* = 4588
-    ## Generated based on boringssl/include/openssl/ssl.h:2732:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2728:9
 else:
   let SSL_GROUP_X25519_MLKEM768* = 4588
-    ## Generated based on boringssl/include/openssl/ssl.h:2732:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2728:9
 when 514 is static:
   const SSL_GROUP_MLKEM1024* = 514
-    ## Generated based on boringssl/include/openssl/ssl.h:2733:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2729:9
 else:
   let SSL_GROUP_MLKEM1024* = 514
-    ## Generated based on boringssl/include/openssl/ssl.h:2733:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2729:9
 when 1 is static:
   const SSL_GROUP_FLAG_EQUAL_PREFERENCE_WITH_NEXT* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:2758:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2754:9
 else:
   let SSL_GROUP_FLAG_EQUAL_PREFERENCE_WITH_NEXT* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:2758:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2754:9
 when 0 is static:
-  const SSL_VERIFY_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:2936:9
+  const SSL_VERIFY_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:2932:9
 else:
-  let SSL_VERIFY_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:2936:9
+  let SSL_VERIFY_NONE* = 0 ## Generated based on boringssl/include/openssl/ssl.h:2932:9
 when 1 is static:
-  const SSL_VERIFY_PEER* = 1 ## Generated based on boringssl/include/openssl/ssl.h:2942:9
+  const SSL_VERIFY_PEER* = 1 ## Generated based on boringssl/include/openssl/ssl.h:2938:9
 else:
-  let SSL_VERIFY_PEER* = 1 ## Generated based on boringssl/include/openssl/ssl.h:2942:9
+  let SSL_VERIFY_PEER* = 1 ## Generated based on boringssl/include/openssl/ssl.h:2938:9
 when 2 is static:
   const SSL_VERIFY_FAIL_IF_NO_PEER_CERT* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:2947:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2943:9
 else:
   let SSL_VERIFY_FAIL_IF_NO_PEER_CERT* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:2947:9
+    ## Generated based on boringssl/include/openssl/ssl.h:2943:9
 when 0 is static:
   const TLSEXT_NAMETYPE_host_name* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:3477:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3473:9
 else:
   let TLSEXT_NAMETYPE_host_name* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:3477:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3473:9
 when 0 is static:
   const SSL_TLSEXT_ERR_OK* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:3511:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3507:9
 else:
-  let SSL_TLSEXT_ERR_OK* = 0 ## Generated based on boringssl/include/openssl/ssl.h:3511:9
+  let SSL_TLSEXT_ERR_OK* = 0 ## Generated based on boringssl/include/openssl/ssl.h:3507:9
 when 1 is static:
   const SSL_TLSEXT_ERR_ALERT_WARNING* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:3512:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3508:9
 else:
   let SSL_TLSEXT_ERR_ALERT_WARNING* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:3512:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3508:9
 when 2 is static:
   const SSL_TLSEXT_ERR_ALERT_FATAL* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:3513:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3509:9
 else:
   let SSL_TLSEXT_ERR_ALERT_FATAL* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:3513:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3509:9
 when 3 is static:
   const SSL_TLSEXT_ERR_NOACK* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:3514:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3510:9
 else:
   let SSL_TLSEXT_ERR_NOACK* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:3514:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3510:9
 when 0 is static:
   const OPENSSL_NPN_UNSUPPORTED* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:3831:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3827:9
 else:
   let OPENSSL_NPN_UNSUPPORTED* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:3831:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3827:9
 when 1 is static:
   const OPENSSL_NPN_NEGOTIATED* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:3832:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3828:9
 else:
   let OPENSSL_NPN_NEGOTIATED* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:3832:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3828:9
 when 2 is static:
   const OPENSSL_NPN_NO_OVERLAP* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:3833:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3829:9
 else:
   let OPENSSL_NPN_NO_OVERLAP* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:3833:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3829:9
 when 1 is static:
   const SRTP_AES128_CM_SHA1_80* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:3886:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3882:9
 else:
   let SRTP_AES128_CM_SHA1_80* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:3886:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3882:9
 when 2 is static:
   const SRTP_AES128_CM_SHA1_32* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:3887:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3883:9
 else:
   let SRTP_AES128_CM_SHA1_32* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:3887:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3883:9
 when 3 is static:
   const SRTP_AES128_F8_SHA1_80* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:3888:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3884:9
 else:
   let SRTP_AES128_F8_SHA1_80* = 3
-    ## Generated based on boringssl/include/openssl/ssl.h:3888:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3884:9
 when 4 is static:
   const SRTP_AES128_F8_SHA1_32* = 4
-    ## Generated based on boringssl/include/openssl/ssl.h:3889:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3885:9
 else:
   let SRTP_AES128_F8_SHA1_32* = 4
-    ## Generated based on boringssl/include/openssl/ssl.h:3889:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3885:9
 when 5 is static:
   const SRTP_NULL_SHA1_80* = 5
-    ## Generated based on boringssl/include/openssl/ssl.h:3890:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3886:9
 else:
-  let SRTP_NULL_SHA1_80* = 5 ## Generated based on boringssl/include/openssl/ssl.h:3890:9
+  let SRTP_NULL_SHA1_80* = 5 ## Generated based on boringssl/include/openssl/ssl.h:3886:9
 when 6 is static:
   const SRTP_NULL_SHA1_32* = 6
-    ## Generated based on boringssl/include/openssl/ssl.h:3891:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3887:9
 else:
-  let SRTP_NULL_SHA1_32* = 6 ## Generated based on boringssl/include/openssl/ssl.h:3891:9
+  let SRTP_NULL_SHA1_32* = 6 ## Generated based on boringssl/include/openssl/ssl.h:3887:9
 when 7 is static:
   const SRTP_AEAD_AES_128_GCM* = 7
-    ## Generated based on boringssl/include/openssl/ssl.h:3892:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3888:9
 else:
   let SRTP_AEAD_AES_128_GCM* = 7
-    ## Generated based on boringssl/include/openssl/ssl.h:3892:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3888:9
 when 8 is static:
   const SRTP_AEAD_AES_256_GCM* = 8
-    ## Generated based on boringssl/include/openssl/ssl.h:3893:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3889:9
 else:
   let SRTP_AEAD_AES_256_GCM* = 8
-    ## Generated based on boringssl/include/openssl/ssl.h:3893:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3889:9
 when 128 is static:
   const PSK_MAX_IDENTITY_LEN* = 128
-    ## Generated based on boringssl/include/openssl/ssl.h:4000:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3996:9
 else:
   let PSK_MAX_IDENTITY_LEN* = 128
-    ## Generated based on boringssl/include/openssl/ssl.h:4000:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3996:9
 when 256 is static:
   const PSK_MAX_PSK_LEN* = 256
-    ## Generated based on boringssl/include/openssl/ssl.h:4003:9
+    ## Generated based on boringssl/include/openssl/ssl.h:3999:9
 else:
-  let PSK_MAX_PSK_LEN* = 256 ## Generated based on boringssl/include/openssl/ssl.h:4003:9
+  let PSK_MAX_PSK_LEN* = 256 ## Generated based on boringssl/include/openssl/ssl.h:3999:9
 when 0 is static:
   const TLSEXT_cert_type_x509* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:4122:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4119:9
 else:
   let TLSEXT_cert_type_x509* = 0
-    ## Generated based on boringssl/include/openssl/ssl.h:4122:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4119:9
 when 2 is static:
   const TLSEXT_cert_type_rpk* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:4123:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4120:9
 else:
   let TLSEXT_cert_type_rpk* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:4123:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4120:9
 when 32150 is static:
   const SSL_PAKE_SPAKE2PLUSV1* = 32150
-    ## Generated based on boringssl/include/openssl/ssl.h:4237:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4235:9
 else:
   let SSL_PAKE_SPAKE2PLUSV1* = 32150
-    ## Generated based on boringssl/include/openssl/ssl.h:4237:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4235:9
 when 1000 is static:
   const SSL_AD_REASON_OFFSET* = 1000
-    ## Generated based on boringssl/include/openssl/ssl.h:4907:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4905:9
 else:
   let SSL_AD_REASON_OFFSET* = 1000
-    ## Generated based on boringssl/include/openssl/ssl.h:4907:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4905:9
 when SSL3_AD_CLOSE_NOTIFY is typedesc:
   type SSL_AD_CLOSE_NOTIFY* = SSL3_AD_CLOSE_NOTIFY
-    ## Generated based on boringssl/include/openssl/ssl.h:4910:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4908:9
 
 else:
   when SSL3_AD_CLOSE_NOTIFY is static:
     const SSL_AD_CLOSE_NOTIFY* = SSL3_AD_CLOSE_NOTIFY
-      ## Generated based on boringssl/include/openssl/ssl.h:4910:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4908:9
   else:
     let SSL_AD_CLOSE_NOTIFY* = SSL3_AD_CLOSE_NOTIFY
-      ## Generated based on boringssl/include/openssl/ssl.h:4910:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4908:9
 when SSL3_AD_UNEXPECTED_MESSAGE is typedesc:
   type SSL_AD_UNEXPECTED_MESSAGE* = SSL3_AD_UNEXPECTED_MESSAGE
-    ## Generated based on boringssl/include/openssl/ssl.h:4911:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4909:9
 
 else:
   when SSL3_AD_UNEXPECTED_MESSAGE is static:
     const SSL_AD_UNEXPECTED_MESSAGE* = SSL3_AD_UNEXPECTED_MESSAGE
-      ## Generated based on boringssl/include/openssl/ssl.h:4911:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4909:9
   else:
     let SSL_AD_UNEXPECTED_MESSAGE* = SSL3_AD_UNEXPECTED_MESSAGE
-      ## Generated based on boringssl/include/openssl/ssl.h:4911:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4909:9
 when SSL3_AD_BAD_RECORD_MAC is typedesc:
   type SSL_AD_BAD_RECORD_MAC* = SSL3_AD_BAD_RECORD_MAC
-    ## Generated based on boringssl/include/openssl/ssl.h:4912:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4910:9
 
 else:
   when SSL3_AD_BAD_RECORD_MAC is static:
     const SSL_AD_BAD_RECORD_MAC* = SSL3_AD_BAD_RECORD_MAC
-      ## Generated based on boringssl/include/openssl/ssl.h:4912:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4910:9
   else:
     let SSL_AD_BAD_RECORD_MAC* = SSL3_AD_BAD_RECORD_MAC
-      ## Generated based on boringssl/include/openssl/ssl.h:4912:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4910:9
 when TLS1_AD_DECRYPTION_FAILED is typedesc:
   type SSL_AD_DECRYPTION_FAILED* = TLS1_AD_DECRYPTION_FAILED
-    ## Generated based on boringssl/include/openssl/ssl.h:4913:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4911:9
 
 else:
   when TLS1_AD_DECRYPTION_FAILED is static:
     const SSL_AD_DECRYPTION_FAILED* = TLS1_AD_DECRYPTION_FAILED
-      ## Generated based on boringssl/include/openssl/ssl.h:4913:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4911:9
   else:
     let SSL_AD_DECRYPTION_FAILED* = TLS1_AD_DECRYPTION_FAILED
-      ## Generated based on boringssl/include/openssl/ssl.h:4913:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4911:9
 when TLS1_AD_RECORD_OVERFLOW is typedesc:
   type SSL_AD_RECORD_OVERFLOW* = TLS1_AD_RECORD_OVERFLOW
-    ## Generated based on boringssl/include/openssl/ssl.h:4914:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4912:9
 
 else:
   when TLS1_AD_RECORD_OVERFLOW is static:
     const SSL_AD_RECORD_OVERFLOW* = TLS1_AD_RECORD_OVERFLOW
-      ## Generated based on boringssl/include/openssl/ssl.h:4914:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4912:9
   else:
     let SSL_AD_RECORD_OVERFLOW* = TLS1_AD_RECORD_OVERFLOW
-      ## Generated based on boringssl/include/openssl/ssl.h:4914:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4912:9
 when SSL3_AD_DECOMPRESSION_FAILURE is typedesc:
   type SSL_AD_DECOMPRESSION_FAILURE* = SSL3_AD_DECOMPRESSION_FAILURE
-    ## Generated based on boringssl/include/openssl/ssl.h:4915:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4913:9
 
 else:
   when SSL3_AD_DECOMPRESSION_FAILURE is static:
     const SSL_AD_DECOMPRESSION_FAILURE* = SSL3_AD_DECOMPRESSION_FAILURE
-      ## Generated based on boringssl/include/openssl/ssl.h:4915:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4913:9
   else:
     let SSL_AD_DECOMPRESSION_FAILURE* = SSL3_AD_DECOMPRESSION_FAILURE
-      ## Generated based on boringssl/include/openssl/ssl.h:4915:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4913:9
 when SSL3_AD_HANDSHAKE_FAILURE is typedesc:
   type SSL_AD_HANDSHAKE_FAILURE* = SSL3_AD_HANDSHAKE_FAILURE
-    ## Generated based on boringssl/include/openssl/ssl.h:4916:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4914:9
 
 else:
   when SSL3_AD_HANDSHAKE_FAILURE is static:
     const SSL_AD_HANDSHAKE_FAILURE* = SSL3_AD_HANDSHAKE_FAILURE
-      ## Generated based on boringssl/include/openssl/ssl.h:4916:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4914:9
   else:
     let SSL_AD_HANDSHAKE_FAILURE* = SSL3_AD_HANDSHAKE_FAILURE
-      ## Generated based on boringssl/include/openssl/ssl.h:4916:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4914:9
 when SSL3_AD_NO_CERTIFICATE is typedesc:
   type SSL_AD_NO_CERTIFICATE* = SSL3_AD_NO_CERTIFICATE
-    ## Generated based on boringssl/include/openssl/ssl.h:4917:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4915:9
 
 else:
   when SSL3_AD_NO_CERTIFICATE is static:
     const SSL_AD_NO_CERTIFICATE* = SSL3_AD_NO_CERTIFICATE
-      ## Generated based on boringssl/include/openssl/ssl.h:4917:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4915:9
   else:
     let SSL_AD_NO_CERTIFICATE* = SSL3_AD_NO_CERTIFICATE
-      ## Generated based on boringssl/include/openssl/ssl.h:4917:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4915:9
 when SSL3_AD_BAD_CERTIFICATE is typedesc:
   type SSL_AD_BAD_CERTIFICATE* = SSL3_AD_BAD_CERTIFICATE
-    ## Generated based on boringssl/include/openssl/ssl.h:4918:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4916:9
 
 else:
   when SSL3_AD_BAD_CERTIFICATE is static:
     const SSL_AD_BAD_CERTIFICATE* = SSL3_AD_BAD_CERTIFICATE
-      ## Generated based on boringssl/include/openssl/ssl.h:4918:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4916:9
   else:
     let SSL_AD_BAD_CERTIFICATE* = SSL3_AD_BAD_CERTIFICATE
-      ## Generated based on boringssl/include/openssl/ssl.h:4918:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4916:9
 when SSL3_AD_UNSUPPORTED_CERTIFICATE is typedesc:
   type SSL_AD_UNSUPPORTED_CERTIFICATE* = SSL3_AD_UNSUPPORTED_CERTIFICATE
-    ## Generated based on boringssl/include/openssl/ssl.h:4919:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4917:9
 
 else:
   when SSL3_AD_UNSUPPORTED_CERTIFICATE is static:
     const SSL_AD_UNSUPPORTED_CERTIFICATE* = SSL3_AD_UNSUPPORTED_CERTIFICATE
-      ## Generated based on boringssl/include/openssl/ssl.h:4919:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4917:9
   else:
     let SSL_AD_UNSUPPORTED_CERTIFICATE* = SSL3_AD_UNSUPPORTED_CERTIFICATE
-      ## Generated based on boringssl/include/openssl/ssl.h:4919:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4917:9
 when SSL3_AD_CERTIFICATE_REVOKED is typedesc:
   type SSL_AD_CERTIFICATE_REVOKED* = SSL3_AD_CERTIFICATE_REVOKED
-    ## Generated based on boringssl/include/openssl/ssl.h:4920:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4918:9
 
 else:
   when SSL3_AD_CERTIFICATE_REVOKED is static:
     const SSL_AD_CERTIFICATE_REVOKED* = SSL3_AD_CERTIFICATE_REVOKED
-      ## Generated based on boringssl/include/openssl/ssl.h:4920:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4918:9
   else:
     let SSL_AD_CERTIFICATE_REVOKED* = SSL3_AD_CERTIFICATE_REVOKED
-      ## Generated based on boringssl/include/openssl/ssl.h:4920:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4918:9
 when SSL3_AD_CERTIFICATE_EXPIRED is typedesc:
   type SSL_AD_CERTIFICATE_EXPIRED* = SSL3_AD_CERTIFICATE_EXPIRED
-    ## Generated based on boringssl/include/openssl/ssl.h:4921:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4919:9
 
 else:
   when SSL3_AD_CERTIFICATE_EXPIRED is static:
     const SSL_AD_CERTIFICATE_EXPIRED* = SSL3_AD_CERTIFICATE_EXPIRED
-      ## Generated based on boringssl/include/openssl/ssl.h:4921:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4919:9
   else:
     let SSL_AD_CERTIFICATE_EXPIRED* = SSL3_AD_CERTIFICATE_EXPIRED
-      ## Generated based on boringssl/include/openssl/ssl.h:4921:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4919:9
 when SSL3_AD_CERTIFICATE_UNKNOWN is typedesc:
   type SSL_AD_CERTIFICATE_UNKNOWN* = SSL3_AD_CERTIFICATE_UNKNOWN
-    ## Generated based on boringssl/include/openssl/ssl.h:4922:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4920:9
 
 else:
   when SSL3_AD_CERTIFICATE_UNKNOWN is static:
     const SSL_AD_CERTIFICATE_UNKNOWN* = SSL3_AD_CERTIFICATE_UNKNOWN
-      ## Generated based on boringssl/include/openssl/ssl.h:4922:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4920:9
   else:
     let SSL_AD_CERTIFICATE_UNKNOWN* = SSL3_AD_CERTIFICATE_UNKNOWN
-      ## Generated based on boringssl/include/openssl/ssl.h:4922:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4920:9
 when SSL3_AD_ILLEGAL_PARAMETER is typedesc:
   type SSL_AD_ILLEGAL_PARAMETER* = SSL3_AD_ILLEGAL_PARAMETER
-    ## Generated based on boringssl/include/openssl/ssl.h:4923:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4921:9
 
 else:
   when SSL3_AD_ILLEGAL_PARAMETER is static:
     const SSL_AD_ILLEGAL_PARAMETER* = SSL3_AD_ILLEGAL_PARAMETER
-      ## Generated based on boringssl/include/openssl/ssl.h:4923:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4921:9
   else:
     let SSL_AD_ILLEGAL_PARAMETER* = SSL3_AD_ILLEGAL_PARAMETER
-      ## Generated based on boringssl/include/openssl/ssl.h:4923:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4921:9
 when TLS1_AD_UNKNOWN_CA is typedesc:
   type SSL_AD_UNKNOWN_CA* = TLS1_AD_UNKNOWN_CA
-    ## Generated based on boringssl/include/openssl/ssl.h:4924:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4922:9
 
 else:
   when TLS1_AD_UNKNOWN_CA is static:
     const SSL_AD_UNKNOWN_CA* = TLS1_AD_UNKNOWN_CA
-      ## Generated based on boringssl/include/openssl/ssl.h:4924:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4922:9
   else:
     let SSL_AD_UNKNOWN_CA* = TLS1_AD_UNKNOWN_CA
-      ## Generated based on boringssl/include/openssl/ssl.h:4924:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4922:9
 when TLS1_AD_ACCESS_DENIED is typedesc:
   type SSL_AD_ACCESS_DENIED* = TLS1_AD_ACCESS_DENIED
-    ## Generated based on boringssl/include/openssl/ssl.h:4925:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4923:9
 
 else:
   when TLS1_AD_ACCESS_DENIED is static:
     const SSL_AD_ACCESS_DENIED* = TLS1_AD_ACCESS_DENIED
-      ## Generated based on boringssl/include/openssl/ssl.h:4925:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4923:9
   else:
     let SSL_AD_ACCESS_DENIED* = TLS1_AD_ACCESS_DENIED
-      ## Generated based on boringssl/include/openssl/ssl.h:4925:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4923:9
 when TLS1_AD_DECODE_ERROR is typedesc:
   type SSL_AD_DECODE_ERROR* = TLS1_AD_DECODE_ERROR
-    ## Generated based on boringssl/include/openssl/ssl.h:4926:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4924:9
 
 else:
   when TLS1_AD_DECODE_ERROR is static:
     const SSL_AD_DECODE_ERROR* = TLS1_AD_DECODE_ERROR
-      ## Generated based on boringssl/include/openssl/ssl.h:4926:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4924:9
   else:
     let SSL_AD_DECODE_ERROR* = TLS1_AD_DECODE_ERROR
-      ## Generated based on boringssl/include/openssl/ssl.h:4926:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4924:9
 when TLS1_AD_DECRYPT_ERROR is typedesc:
   type SSL_AD_DECRYPT_ERROR* = TLS1_AD_DECRYPT_ERROR
-    ## Generated based on boringssl/include/openssl/ssl.h:4927:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4925:9
 
 else:
   when TLS1_AD_DECRYPT_ERROR is static:
     const SSL_AD_DECRYPT_ERROR* = TLS1_AD_DECRYPT_ERROR
-      ## Generated based on boringssl/include/openssl/ssl.h:4927:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4925:9
   else:
     let SSL_AD_DECRYPT_ERROR* = TLS1_AD_DECRYPT_ERROR
-      ## Generated based on boringssl/include/openssl/ssl.h:4927:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4925:9
 when TLS1_AD_EXPORT_RESTRICTION is typedesc:
   type SSL_AD_EXPORT_RESTRICTION* = TLS1_AD_EXPORT_RESTRICTION
-    ## Generated based on boringssl/include/openssl/ssl.h:4928:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4926:9
 
 else:
   when TLS1_AD_EXPORT_RESTRICTION is static:
     const SSL_AD_EXPORT_RESTRICTION* = TLS1_AD_EXPORT_RESTRICTION
-      ## Generated based on boringssl/include/openssl/ssl.h:4928:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4926:9
   else:
     let SSL_AD_EXPORT_RESTRICTION* = TLS1_AD_EXPORT_RESTRICTION
-      ## Generated based on boringssl/include/openssl/ssl.h:4928:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4926:9
 when TLS1_AD_PROTOCOL_VERSION is typedesc:
   type SSL_AD_PROTOCOL_VERSION* = TLS1_AD_PROTOCOL_VERSION
-    ## Generated based on boringssl/include/openssl/ssl.h:4929:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4927:9
 
 else:
   when TLS1_AD_PROTOCOL_VERSION is static:
     const SSL_AD_PROTOCOL_VERSION* = TLS1_AD_PROTOCOL_VERSION
-      ## Generated based on boringssl/include/openssl/ssl.h:4929:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4927:9
   else:
     let SSL_AD_PROTOCOL_VERSION* = TLS1_AD_PROTOCOL_VERSION
-      ## Generated based on boringssl/include/openssl/ssl.h:4929:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4927:9
 when TLS1_AD_INSUFFICIENT_SECURITY is typedesc:
   type SSL_AD_INSUFFICIENT_SECURITY* = TLS1_AD_INSUFFICIENT_SECURITY
-    ## Generated based on boringssl/include/openssl/ssl.h:4930:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4928:9
 
 else:
   when TLS1_AD_INSUFFICIENT_SECURITY is static:
     const SSL_AD_INSUFFICIENT_SECURITY* = TLS1_AD_INSUFFICIENT_SECURITY
-      ## Generated based on boringssl/include/openssl/ssl.h:4930:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4928:9
   else:
     let SSL_AD_INSUFFICIENT_SECURITY* = TLS1_AD_INSUFFICIENT_SECURITY
-      ## Generated based on boringssl/include/openssl/ssl.h:4930:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4928:9
 when TLS1_AD_INTERNAL_ERROR is typedesc:
   type SSL_AD_INTERNAL_ERROR* = TLS1_AD_INTERNAL_ERROR
-    ## Generated based on boringssl/include/openssl/ssl.h:4931:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4929:9
 
 else:
   when TLS1_AD_INTERNAL_ERROR is static:
     const SSL_AD_INTERNAL_ERROR* = TLS1_AD_INTERNAL_ERROR
-      ## Generated based on boringssl/include/openssl/ssl.h:4931:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4929:9
   else:
     let SSL_AD_INTERNAL_ERROR* = TLS1_AD_INTERNAL_ERROR
-      ## Generated based on boringssl/include/openssl/ssl.h:4931:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4929:9
 when SSL3_AD_INAPPROPRIATE_FALLBACK is typedesc:
   type SSL_AD_INAPPROPRIATE_FALLBACK* = SSL3_AD_INAPPROPRIATE_FALLBACK
-    ## Generated based on boringssl/include/openssl/ssl.h:4932:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4930:9
 
 else:
   when SSL3_AD_INAPPROPRIATE_FALLBACK is static:
     const SSL_AD_INAPPROPRIATE_FALLBACK* = SSL3_AD_INAPPROPRIATE_FALLBACK
-      ## Generated based on boringssl/include/openssl/ssl.h:4932:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4930:9
   else:
     let SSL_AD_INAPPROPRIATE_FALLBACK* = SSL3_AD_INAPPROPRIATE_FALLBACK
-      ## Generated based on boringssl/include/openssl/ssl.h:4932:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4930:9
 when TLS1_AD_USER_CANCELLED is typedesc:
   type SSL_AD_USER_CANCELLED* = TLS1_AD_USER_CANCELLED
-    ## Generated based on boringssl/include/openssl/ssl.h:4933:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4931:9
 
 else:
   when TLS1_AD_USER_CANCELLED is static:
     const SSL_AD_USER_CANCELLED* = TLS1_AD_USER_CANCELLED
-      ## Generated based on boringssl/include/openssl/ssl.h:4933:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4931:9
   else:
     let SSL_AD_USER_CANCELLED* = TLS1_AD_USER_CANCELLED
-      ## Generated based on boringssl/include/openssl/ssl.h:4933:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4931:9
 when TLS1_AD_NO_RENEGOTIATION is typedesc:
   type SSL_AD_NO_RENEGOTIATION* = TLS1_AD_NO_RENEGOTIATION
-    ## Generated based on boringssl/include/openssl/ssl.h:4934:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4932:9
 
 else:
   when TLS1_AD_NO_RENEGOTIATION is static:
     const SSL_AD_NO_RENEGOTIATION* = TLS1_AD_NO_RENEGOTIATION
-      ## Generated based on boringssl/include/openssl/ssl.h:4934:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4932:9
   else:
     let SSL_AD_NO_RENEGOTIATION* = TLS1_AD_NO_RENEGOTIATION
-      ## Generated based on boringssl/include/openssl/ssl.h:4934:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4932:9
 when TLS1_AD_MISSING_EXTENSION is typedesc:
   type SSL_AD_MISSING_EXTENSION* = TLS1_AD_MISSING_EXTENSION
-    ## Generated based on boringssl/include/openssl/ssl.h:4935:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4933:9
 
 else:
   when TLS1_AD_MISSING_EXTENSION is static:
     const SSL_AD_MISSING_EXTENSION* = TLS1_AD_MISSING_EXTENSION
-      ## Generated based on boringssl/include/openssl/ssl.h:4935:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4933:9
   else:
     let SSL_AD_MISSING_EXTENSION* = TLS1_AD_MISSING_EXTENSION
-      ## Generated based on boringssl/include/openssl/ssl.h:4935:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4933:9
 when TLS1_AD_UNSUPPORTED_EXTENSION is typedesc:
   type SSL_AD_UNSUPPORTED_EXTENSION* = TLS1_AD_UNSUPPORTED_EXTENSION
-    ## Generated based on boringssl/include/openssl/ssl.h:4936:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4934:9
 
 else:
   when TLS1_AD_UNSUPPORTED_EXTENSION is static:
     const SSL_AD_UNSUPPORTED_EXTENSION* = TLS1_AD_UNSUPPORTED_EXTENSION
-      ## Generated based on boringssl/include/openssl/ssl.h:4936:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4934:9
   else:
     let SSL_AD_UNSUPPORTED_EXTENSION* = TLS1_AD_UNSUPPORTED_EXTENSION
-      ## Generated based on boringssl/include/openssl/ssl.h:4936:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4934:9
 when TLS1_AD_CERTIFICATE_UNOBTAINABLE is typedesc:
   type SSL_AD_CERTIFICATE_UNOBTAINABLE* = TLS1_AD_CERTIFICATE_UNOBTAINABLE
-    ## Generated based on boringssl/include/openssl/ssl.h:4937:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4935:9
 
 else:
   when TLS1_AD_CERTIFICATE_UNOBTAINABLE is static:
     const SSL_AD_CERTIFICATE_UNOBTAINABLE* = TLS1_AD_CERTIFICATE_UNOBTAINABLE
-      ## Generated based on boringssl/include/openssl/ssl.h:4937:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4935:9
   else:
     let SSL_AD_CERTIFICATE_UNOBTAINABLE* = TLS1_AD_CERTIFICATE_UNOBTAINABLE
-      ## Generated based on boringssl/include/openssl/ssl.h:4937:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4935:9
 when TLS1_AD_UNRECOGNIZED_NAME is typedesc:
   type SSL_AD_UNRECOGNIZED_NAME* = TLS1_AD_UNRECOGNIZED_NAME
-    ## Generated based on boringssl/include/openssl/ssl.h:4938:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4936:9
 
 else:
   when TLS1_AD_UNRECOGNIZED_NAME is static:
     const SSL_AD_UNRECOGNIZED_NAME* = TLS1_AD_UNRECOGNIZED_NAME
-      ## Generated based on boringssl/include/openssl/ssl.h:4938:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4936:9
   else:
     let SSL_AD_UNRECOGNIZED_NAME* = TLS1_AD_UNRECOGNIZED_NAME
-      ## Generated based on boringssl/include/openssl/ssl.h:4938:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4936:9
 when TLS1_AD_BAD_CERTIFICATE_HASH_VALUE is typedesc:
   type SSL_AD_BAD_CERTIFICATE_HASH_VALUE* = TLS1_AD_BAD_CERTIFICATE_HASH_VALUE
-    ## Generated based on boringssl/include/openssl/ssl.h:4941:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4939:9
 
 else:
   when TLS1_AD_BAD_CERTIFICATE_HASH_VALUE is static:
     const SSL_AD_BAD_CERTIFICATE_HASH_VALUE* = TLS1_AD_BAD_CERTIFICATE_HASH_VALUE
-      ## Generated based on boringssl/include/openssl/ssl.h:4941:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4939:9
   else:
     let SSL_AD_BAD_CERTIFICATE_HASH_VALUE* = TLS1_AD_BAD_CERTIFICATE_HASH_VALUE
-      ## Generated based on boringssl/include/openssl/ssl.h:4941:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4939:9
 when TLS1_AD_UNKNOWN_PSK_IDENTITY is typedesc:
   type SSL_AD_UNKNOWN_PSK_IDENTITY* = TLS1_AD_UNKNOWN_PSK_IDENTITY
-    ## Generated based on boringssl/include/openssl/ssl.h:4942:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4940:9
 
 else:
   when TLS1_AD_UNKNOWN_PSK_IDENTITY is static:
     const SSL_AD_UNKNOWN_PSK_IDENTITY* = TLS1_AD_UNKNOWN_PSK_IDENTITY
-      ## Generated based on boringssl/include/openssl/ssl.h:4942:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4940:9
   else:
     let SSL_AD_UNKNOWN_PSK_IDENTITY* = TLS1_AD_UNKNOWN_PSK_IDENTITY
-      ## Generated based on boringssl/include/openssl/ssl.h:4942:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4940:9
 when TLS1_AD_CERTIFICATE_REQUIRED is typedesc:
   type SSL_AD_CERTIFICATE_REQUIRED* = TLS1_AD_CERTIFICATE_REQUIRED
-    ## Generated based on boringssl/include/openssl/ssl.h:4943:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4941:9
 
 else:
   when TLS1_AD_CERTIFICATE_REQUIRED is static:
     const SSL_AD_CERTIFICATE_REQUIRED* = TLS1_AD_CERTIFICATE_REQUIRED
-      ## Generated based on boringssl/include/openssl/ssl.h:4943:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4941:9
   else:
     let SSL_AD_CERTIFICATE_REQUIRED* = TLS1_AD_CERTIFICATE_REQUIRED
-      ## Generated based on boringssl/include/openssl/ssl.h:4943:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4941:9
 when TLS1_AD_NO_APPLICATION_PROTOCOL is typedesc:
   type SSL_AD_NO_APPLICATION_PROTOCOL* = TLS1_AD_NO_APPLICATION_PROTOCOL
-    ## Generated based on boringssl/include/openssl/ssl.h:4944:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4942:9
 
 else:
   when TLS1_AD_NO_APPLICATION_PROTOCOL is static:
     const SSL_AD_NO_APPLICATION_PROTOCOL* = TLS1_AD_NO_APPLICATION_PROTOCOL
-      ## Generated based on boringssl/include/openssl/ssl.h:4944:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4942:9
   else:
     let SSL_AD_NO_APPLICATION_PROTOCOL* = TLS1_AD_NO_APPLICATION_PROTOCOL
-      ## Generated based on boringssl/include/openssl/ssl.h:4944:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4942:9
 when TLS1_AD_ECH_REQUIRED is typedesc:
   type SSL_AD_ECH_REQUIRED* = TLS1_AD_ECH_REQUIRED
-    ## Generated based on boringssl/include/openssl/ssl.h:4945:9
+    ## Generated based on boringssl/include/openssl/ssl.h:4943:9
 
 else:
   when TLS1_AD_ECH_REQUIRED is static:
     const SSL_AD_ECH_REQUIRED* = TLS1_AD_ECH_REQUIRED
-      ## Generated based on boringssl/include/openssl/ssl.h:4945:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4943:9
   else:
     let SSL_AD_ECH_REQUIRED* = TLS1_AD_ECH_REQUIRED
-      ## Generated based on boringssl/include/openssl/ssl.h:4945:9
+      ## Generated based on boringssl/include/openssl/ssl.h:4943:9
 when 4096 is static:
   const SSL_ST_CONNECT* = 4096
-    ## Generated based on boringssl/include/openssl/ssl.h:5533:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5531:9
 else:
-  let SSL_ST_CONNECT* = 4096 ## Generated based on boringssl/include/openssl/ssl.h:5533:9
+  let SSL_ST_CONNECT* = 4096 ## Generated based on boringssl/include/openssl/ssl.h:5531:9
 when 8192 is static:
   const SSL_ST_ACCEPT* = 8192
-    ## Generated based on boringssl/include/openssl/ssl.h:5534:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5532:9
 else:
-  let SSL_ST_ACCEPT* = 8192 ## Generated based on boringssl/include/openssl/ssl.h:5534:9
+  let SSL_ST_ACCEPT* = 8192 ## Generated based on boringssl/include/openssl/ssl.h:5532:9
 when 4095 is static:
-  const SSL_ST_MASK* = 4095 ## Generated based on boringssl/include/openssl/ssl.h:5535:9
+  const SSL_ST_MASK* = 4095 ## Generated based on boringssl/include/openssl/ssl.h:5533:9
 else:
-  let SSL_ST_MASK* = 4095 ## Generated based on boringssl/include/openssl/ssl.h:5535:9
+  let SSL_ST_MASK* = 4095 ## Generated based on boringssl/include/openssl/ssl.h:5533:9
 when 3 is static:
-  const SSL_ST_OK* = 3 ## Generated based on boringssl/include/openssl/ssl.h:5537:9
+  const SSL_ST_OK* = 3 ## Generated based on boringssl/include/openssl/ssl.h:5535:9
 else:
-  let SSL_ST_OK* = 3 ## Generated based on boringssl/include/openssl/ssl.h:5537:9
+  let SSL_ST_OK* = 3 ## Generated based on boringssl/include/openssl/ssl.h:5535:9
 when SSL_ST_OK is typedesc:
   type TLS_ST_OK* = SSL_ST_OK
-    ## Generated based on boringssl/include/openssl/ssl.h:5542:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5540:9
 
 else:
   when SSL_ST_OK is static:
     const TLS_ST_OK* = SSL_ST_OK
-      ## Generated based on boringssl/include/openssl/ssl.h:5542:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5540:9
   else:
     let TLS_ST_OK* = SSL_ST_OK
-      ## Generated based on boringssl/include/openssl/ssl.h:5542:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5540:9
 when SSL_ST_BEFORE is typedesc:
   type TLS_ST_BEFORE* = SSL_ST_BEFORE
-    ## Generated based on boringssl/include/openssl/ssl.h:5543:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5541:9
 
 else:
   when SSL_ST_BEFORE is static:
     const TLS_ST_BEFORE* = SSL_ST_BEFORE
-      ## Generated based on boringssl/include/openssl/ssl.h:5543:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5541:9
   else:
     let TLS_ST_BEFORE* = SSL_ST_BEFORE
-      ## Generated based on boringssl/include/openssl/ssl.h:5543:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5541:9
 when 1 is static:
-  const SSL_CB_LOOP* = 1 ## Generated based on boringssl/include/openssl/ssl.h:5547:9
+  const SSL_CB_LOOP* = 1 ## Generated based on boringssl/include/openssl/ssl.h:5545:9
 else:
-  let SSL_CB_LOOP* = 1 ## Generated based on boringssl/include/openssl/ssl.h:5547:9
+  let SSL_CB_LOOP* = 1 ## Generated based on boringssl/include/openssl/ssl.h:5545:9
 when 2 is static:
-  const SSL_CB_EXIT* = 2 ## Generated based on boringssl/include/openssl/ssl.h:5548:9
+  const SSL_CB_EXIT* = 2 ## Generated based on boringssl/include/openssl/ssl.h:5546:9
 else:
-  let SSL_CB_EXIT* = 2 ## Generated based on boringssl/include/openssl/ssl.h:5548:9
+  let SSL_CB_EXIT* = 2 ## Generated based on boringssl/include/openssl/ssl.h:5546:9
 when 4 is static:
-  const SSL_CB_READ* = 4 ## Generated based on boringssl/include/openssl/ssl.h:5549:9
+  const SSL_CB_READ* = 4 ## Generated based on boringssl/include/openssl/ssl.h:5547:9
 else:
-  let SSL_CB_READ* = 4 ## Generated based on boringssl/include/openssl/ssl.h:5549:9
+  let SSL_CB_READ* = 4 ## Generated based on boringssl/include/openssl/ssl.h:5547:9
 when 8 is static:
-  const SSL_CB_WRITE* = 8 ## Generated based on boringssl/include/openssl/ssl.h:5550:9
+  const SSL_CB_WRITE* = 8 ## Generated based on boringssl/include/openssl/ssl.h:5548:9
 else:
-  let SSL_CB_WRITE* = 8 ## Generated based on boringssl/include/openssl/ssl.h:5550:9
+  let SSL_CB_WRITE* = 8 ## Generated based on boringssl/include/openssl/ssl.h:5548:9
 when 16384 is static:
   const SSL_CB_ALERT* = 16384
-    ## Generated based on boringssl/include/openssl/ssl.h:5551:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5549:9
 else:
-  let SSL_CB_ALERT* = 16384 ## Generated based on boringssl/include/openssl/ssl.h:5551:9
+  let SSL_CB_ALERT* = 16384 ## Generated based on boringssl/include/openssl/ssl.h:5549:9
 when 16 is static:
   const SSL_CB_HANDSHAKE_START* = 16
-    ## Generated based on boringssl/include/openssl/ssl.h:5558:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5556:9
 else:
   let SSL_CB_HANDSHAKE_START* = 16
-    ## Generated based on boringssl/include/openssl/ssl.h:5558:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5556:9
 when 32 is static:
   const SSL_CB_HANDSHAKE_DONE* = 32
-    ## Generated based on boringssl/include/openssl/ssl.h:5559:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5557:9
 else:
   let SSL_CB_HANDSHAKE_DONE* = 32
-    ## Generated based on boringssl/include/openssl/ssl.h:5559:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5557:9
 when 1 is static:
   const SSL_SENT_SHUTDOWN* = 1
-    ## Generated based on boringssl/include/openssl/ssl.h:5618:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5616:9
 else:
-  let SSL_SENT_SHUTDOWN* = 1 ## Generated based on boringssl/include/openssl/ssl.h:5618:9
+  let SSL_SENT_SHUTDOWN* = 1 ## Generated based on boringssl/include/openssl/ssl.h:5616:9
 when 2 is static:
   const SSL_RECEIVED_SHUTDOWN* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:5619:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5617:9
 else:
   let SSL_RECEIVED_SHUTDOWN* = 2
-    ## Generated based on boringssl/include/openssl/ssl.h:5619:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5617:9
 when doesnt_exist is typedesc:
   type DTLS_CTRL_GET_TIMEOUT* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5889:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5767:9
 
 else:
   when doesnt_exist is static:
     const DTLS_CTRL_GET_TIMEOUT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5889:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5767:9
   else:
     let DTLS_CTRL_GET_TIMEOUT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5889:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5767:9
 when doesnt_exist is typedesc:
   type DTLS_CTRL_HANDLE_TIMEOUT* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5890:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5768:9
 
 else:
   when doesnt_exist is static:
     const DTLS_CTRL_HANDLE_TIMEOUT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5890:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5768:9
   else:
     let DTLS_CTRL_HANDLE_TIMEOUT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5890:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5768:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_CHAIN* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5891:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5769:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_CHAIN* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5891:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5769:9
   else:
     let SSL_CTRL_CHAIN* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5891:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5769:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_CHAIN_CERT* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5892:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5770:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_CHAIN_CERT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5892:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5770:9
   else:
     let SSL_CTRL_CHAIN_CERT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5892:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5770:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_CHANNEL_ID* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5893:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5771:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_CHANNEL_ID* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5893:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5771:9
   else:
     let SSL_CTRL_CHANNEL_ID* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5893:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5771:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_CLEAR_EXTRA_CHAIN_CERTS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5894:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5772:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_CLEAR_EXTRA_CHAIN_CERTS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5894:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5772:9
   else:
     let SSL_CTRL_CLEAR_EXTRA_CHAIN_CERTS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5894:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5772:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_CLEAR_MODE* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5895:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5773:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_CLEAR_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5895:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5773:9
   else:
     let SSL_CTRL_CLEAR_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5895:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5773:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_CLEAR_OPTIONS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5896:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5774:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_CLEAR_OPTIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5896:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5774:9
   else:
     let SSL_CTRL_CLEAR_OPTIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5896:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5774:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_EXTRA_CHAIN_CERT* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5897:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5775:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_EXTRA_CHAIN_CERT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5897:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5775:9
   else:
     let SSL_CTRL_EXTRA_CHAIN_CERT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5897:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5775:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_CHAIN_CERTS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5898:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5776:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_CHAIN_CERTS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5898:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5776:9
   else:
     let SSL_CTRL_GET_CHAIN_CERTS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5898:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5776:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_CHANNEL_ID* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5899:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5777:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_CHANNEL_ID* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5899:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5777:9
   else:
     let SSL_CTRL_GET_CHANNEL_ID* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5899:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5777:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_CLIENT_CERT_TYPES* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5900:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5778:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_CLIENT_CERT_TYPES* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5900:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5778:9
   else:
     let SSL_CTRL_GET_CLIENT_CERT_TYPES* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5900:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5778:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_EXTRA_CHAIN_CERTS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5901:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5779:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_EXTRA_CHAIN_CERTS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5901:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5779:9
   else:
     let SSL_CTRL_GET_EXTRA_CHAIN_CERTS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5901:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5779:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_MAX_CERT_LIST* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5902:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5780:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_MAX_CERT_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5902:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5780:9
   else:
     let SSL_CTRL_GET_MAX_CERT_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5902:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5780:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_NEGOTIATED_GROUP* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5903:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5781:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_NEGOTIATED_GROUP* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5903:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5781:9
   else:
     let SSL_CTRL_GET_NEGOTIATED_GROUP* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5903:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5781:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_NUM_RENEGOTIATIONS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5904:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5782:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_NUM_RENEGOTIATIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5904:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5782:9
   else:
     let SSL_CTRL_GET_NUM_RENEGOTIATIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5904:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5782:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_READ_AHEAD* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5905:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5783:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_READ_AHEAD* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5905:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5783:9
   else:
     let SSL_CTRL_GET_READ_AHEAD* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5905:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5783:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_RI_SUPPORT* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5906:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5784:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_RI_SUPPORT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5906:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5784:9
   else:
     let SSL_CTRL_GET_RI_SUPPORT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5906:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5784:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_SERVER_TMP_KEY* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5907:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5785:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_SERVER_TMP_KEY* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5907:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5785:9
   else:
     let SSL_CTRL_GET_SERVER_TMP_KEY* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5907:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5785:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_SESSION_REUSED* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5908:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5786:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_SESSION_REUSED* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5908:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5786:9
   else:
     let SSL_CTRL_GET_SESSION_REUSED* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5908:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5786:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_SESS_CACHE_MODE* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5909:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5787:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_SESS_CACHE_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5909:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5787:9
   else:
     let SSL_CTRL_GET_SESS_CACHE_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5909:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5787:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_SESS_CACHE_SIZE* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5910:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5788:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_SESS_CACHE_SIZE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5910:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5788:9
   else:
     let SSL_CTRL_GET_SESS_CACHE_SIZE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5910:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5788:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_TLSEXT_TICKET_KEYS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5911:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5789:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_TLSEXT_TICKET_KEYS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5911:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5789:9
   else:
     let SSL_CTRL_GET_TLSEXT_TICKET_KEYS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5911:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5789:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_GET_TOTAL_RENEGOTIATIONS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5912:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5790:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_GET_TOTAL_RENEGOTIATIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5912:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5790:9
   else:
     let SSL_CTRL_GET_TOTAL_RENEGOTIATIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5912:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5790:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_MODE* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5913:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5791:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5913:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5791:9
   else:
     let SSL_CTRL_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5913:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5791:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_NEED_TMP_RSA* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5914:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5792:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_NEED_TMP_RSA* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5914:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5792:9
   else:
     let SSL_CTRL_NEED_TMP_RSA* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5914:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5792:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_OPTIONS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5915:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5793:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_OPTIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5915:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5793:9
   else:
     let SSL_CTRL_OPTIONS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5915:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5793:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SESS_NUMBER* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5916:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5794:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SESS_NUMBER* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5916:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5794:9
   else:
     let SSL_CTRL_SESS_NUMBER* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5916:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5794:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_CURVES* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5917:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5795:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_CURVES* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5917:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5795:9
   else:
     let SSL_CTRL_SET_CURVES* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5917:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5795:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_CURVES_LIST* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5918:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5796:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_CURVES_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5918:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5796:9
   else:
     let SSL_CTRL_SET_CURVES_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5918:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5796:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_ECDH_AUTO* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5919:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5797:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_ECDH_AUTO* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5919:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5797:9
   else:
     let SSL_CTRL_SET_ECDH_AUTO* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5919:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5797:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_GROUPS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5920:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5798:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_GROUPS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5920:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5798:9
   else:
     let SSL_CTRL_SET_GROUPS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5920:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5798:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_GROUPS_LIST* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5921:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5799:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_GROUPS_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5921:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5799:9
   else:
     let SSL_CTRL_SET_GROUPS_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5921:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5799:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_MAX_CERT_LIST* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5922:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5800:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_MAX_CERT_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5922:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5800:9
   else:
     let SSL_CTRL_SET_MAX_CERT_LIST* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5922:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5800:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_MAX_SEND_FRAGMENT* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5923:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5801:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_MAX_SEND_FRAGMENT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5923:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5801:9
   else:
     let SSL_CTRL_SET_MAX_SEND_FRAGMENT* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5923:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5801:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_MSG_CALLBACK* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5924:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5802:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_MSG_CALLBACK* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5924:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5802:9
   else:
     let SSL_CTRL_SET_MSG_CALLBACK* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5924:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5802:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_MSG_CALLBACK_ARG* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5925:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5803:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_MSG_CALLBACK_ARG* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5925:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5803:9
   else:
     let SSL_CTRL_SET_MSG_CALLBACK_ARG* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5925:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5803:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_MTU* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5926:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5804:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_MTU* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5926:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5804:9
   else:
     let SSL_CTRL_SET_MTU* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5926:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5804:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_READ_AHEAD* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5927:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5805:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_READ_AHEAD* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5927:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5805:9
   else:
     let SSL_CTRL_SET_READ_AHEAD* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5927:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5805:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_SESS_CACHE_MODE* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5928:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5806:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_SESS_CACHE_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5928:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5806:9
   else:
     let SSL_CTRL_SET_SESS_CACHE_MODE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5928:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5806:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_SESS_CACHE_SIZE* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5929:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5807:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_SESS_CACHE_SIZE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5929:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5807:9
   else:
     let SSL_CTRL_SET_SESS_CACHE_SIZE* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5929:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5807:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TLSEXT_HOSTNAME* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5930:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5808:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TLSEXT_HOSTNAME* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5930:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5808:9
   else:
     let SSL_CTRL_SET_TLSEXT_HOSTNAME* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5930:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5808:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TLSEXT_SERVERNAME_ARG* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5931:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5809:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TLSEXT_SERVERNAME_ARG* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5931:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5809:9
   else:
     let SSL_CTRL_SET_TLSEXT_SERVERNAME_ARG* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5931:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5809:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TLSEXT_SERVERNAME_CB* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5932:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5810:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TLSEXT_SERVERNAME_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5932:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5810:9
   else:
     let SSL_CTRL_SET_TLSEXT_SERVERNAME_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5932:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5810:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TLSEXT_TICKET_KEYS* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5933:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5811:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TLSEXT_TICKET_KEYS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5933:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5811:9
   else:
     let SSL_CTRL_SET_TLSEXT_TICKET_KEYS* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5933:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5811:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TLSEXT_TICKET_KEY_CB* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5934:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5812:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TLSEXT_TICKET_KEY_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5934:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5812:9
   else:
     let SSL_CTRL_SET_TLSEXT_TICKET_KEY_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5934:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5812:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TMP_DH* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5935:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5813:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TMP_DH* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5935:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5813:9
   else:
     let SSL_CTRL_SET_TMP_DH* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5935:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5813:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TMP_DH_CB* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5936:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5814:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TMP_DH_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5936:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5814:9
   else:
     let SSL_CTRL_SET_TMP_DH_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5936:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5814:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TMP_ECDH* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5937:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5815:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TMP_ECDH* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5937:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5815:9
   else:
     let SSL_CTRL_SET_TMP_ECDH* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5937:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5815:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TMP_ECDH_CB* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5938:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5816:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TMP_ECDH_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5938:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5816:9
   else:
     let SSL_CTRL_SET_TMP_ECDH_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5938:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5816:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TMP_RSA* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5939:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5817:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TMP_RSA* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5939:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5817:9
   else:
     let SSL_CTRL_SET_TMP_RSA* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5939:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5817:9
 when doesnt_exist is typedesc:
   type SSL_CTRL_SET_TMP_RSA_CB* = doesnt_exist
-    ## Generated based on boringssl/include/openssl/ssl.h:5940:9
+    ## Generated based on boringssl/include/openssl/ssl.h:5818:9
 
 else:
   when doesnt_exist is static:
     const SSL_CTRL_SET_TMP_RSA_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5940:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5818:9
   else:
     let SSL_CTRL_SET_TMP_RSA_CB* = doesnt_exist
-      ## Generated based on boringssl/include/openssl/ssl.h:5940:9
+      ## Generated based on boringssl/include/openssl/ssl.h:5818:9
 proc DTLSv1_get_timeout*(
   ssl: ptr SSL, out_arg: ptr struct_timeval
 ): cint {.cdecl, importc: "DTLSv1_get_timeout".}
@@ -24715,2012 +24662,2058 @@ when 0 is static:
 else:
   let SSL_VERIFY_CLIENT_ONCE* = 0
     ## Generated based on boringssl/include/openssl/ssl_deprecated.h:393:9
+when cast[clong](67108864'i64) is static:
+  const SSL_OP_NO_TLSv1* = cast[clong](67108864'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:398:9
+else:
+  let SSL_OP_NO_TLSv1* = cast[clong](67108864'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:398:9
+when cast[clong](134217728'i64) is static:
+  const SSL_OP_NO_TLSv1_2* = cast[clong](134217728'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:399:9
+else:
+  let SSL_OP_NO_TLSv1_2* = cast[clong](134217728'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:399:9
+when cast[clong](268435456'i64) is static:
+  const SSL_OP_NO_TLSv1_1* = cast[clong](268435456'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:400:9
+else:
+  let SSL_OP_NO_TLSv1_1* = cast[clong](268435456'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:400:9
+when cast[clong](536870912'i64) is static:
+  const SSL_OP_NO_TLSv1_3* = cast[clong](536870912'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:401:9
+else:
+  let SSL_OP_NO_TLSv1_3* = cast[clong](536870912'i64)
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:401:9
+when SSL_OP_NO_TLSv1 is typedesc:
+  type SSL_OP_NO_DTLSv1* = SSL_OP_NO_TLSv1
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:402:9
+
+else:
+  when SSL_OP_NO_TLSv1 is static:
+    const SSL_OP_NO_DTLSv1* = SSL_OP_NO_TLSv1
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:402:9
+  else:
+    let SSL_OP_NO_DTLSv1* = SSL_OP_NO_TLSv1
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:402:9
+when SSL_OP_NO_TLSv1_2 is typedesc:
+  type SSL_OP_NO_DTLSv1_2* = SSL_OP_NO_TLSv1_2
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:403:9
+
+else:
+  when SSL_OP_NO_TLSv1_2 is static:
+    const SSL_OP_NO_DTLSv1_2* = SSL_OP_NO_TLSv1_2
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:403:9
+  else:
+    let SSL_OP_NO_DTLSv1_2* = SSL_OP_NO_TLSv1_2
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:403:9
 when SSL_ERROR_NONE is typedesc:
   type SSL_NOTHING* = SSL_ERROR_NONE
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:441:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:451:9
 
 else:
   when SSL_ERROR_NONE is static:
     const SSL_NOTHING* = SSL_ERROR_NONE
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:441:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:451:9
   else:
     let SSL_NOTHING* = SSL_ERROR_NONE
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:441:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:451:9
 when SSL_ERROR_WANT_WRITE is typedesc:
   type SSL_WRITING* = SSL_ERROR_WANT_WRITE
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:442:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:452:9
 
 else:
   when SSL_ERROR_WANT_WRITE is static:
     const SSL_WRITING* = SSL_ERROR_WANT_WRITE
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:442:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:452:9
   else:
     let SSL_WRITING* = SSL_ERROR_WANT_WRITE
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:442:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:452:9
 when SSL_ERROR_WANT_READ is typedesc:
   type SSL_READING* = SSL_ERROR_WANT_READ
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:443:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:453:9
 
 else:
   when SSL_ERROR_WANT_READ is static:
     const SSL_READING* = SSL_ERROR_WANT_READ
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:443:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:453:9
   else:
     let SSL_READING* = SSL_ERROR_WANT_READ
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:443:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:453:9
 when "MEDIUM" is static:
   const SSL_TXT_MEDIUM* = "MEDIUM"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:481:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:491:9
 else:
   let SSL_TXT_MEDIUM* = "MEDIUM"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:481:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:491:9
 when "HIGH" is static:
   const SSL_TXT_HIGH* = "HIGH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:482:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:492:9
 else:
   let SSL_TXT_HIGH* = "HIGH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:482:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:492:9
 when "FIPS" is static:
   const SSL_TXT_FIPS* = "FIPS"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:483:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:493:9
 else:
   let SSL_TXT_FIPS* = "FIPS"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:483:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:493:9
 when "kRSA" is static:
   const SSL_TXT_kRSA* = "kRSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:484:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:494:9
 else:
   let SSL_TXT_kRSA* = "kRSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:484:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:494:9
 when "kDHE" is static:
   const SSL_TXT_kDHE* = "kDHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:485:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:495:9
 else:
   let SSL_TXT_kDHE* = "kDHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:485:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:495:9
 when "kEDH" is static:
   const SSL_TXT_kEDH* = "kEDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:486:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:496:9
 else:
   let SSL_TXT_kEDH* = "kEDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:486:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:496:9
 when "kECDHE" is static:
   const SSL_TXT_kECDHE* = "kECDHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:487:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:497:9
 else:
   let SSL_TXT_kECDHE* = "kECDHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:487:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:497:9
 when "kEECDH" is static:
   const SSL_TXT_kEECDH* = "kEECDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:488:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:498:9
 else:
   let SSL_TXT_kEECDH* = "kEECDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:488:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:498:9
 when "kPSK" is static:
   const SSL_TXT_kPSK* = "kPSK"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:489:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:499:9
 else:
   let SSL_TXT_kPSK* = "kPSK"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:489:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:499:9
 when "aRSA" is static:
   const SSL_TXT_aRSA* = "aRSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:490:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:500:9
 else:
   let SSL_TXT_aRSA* = "aRSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:490:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:500:9
 when "aECDSA" is static:
   const SSL_TXT_aECDSA* = "aECDSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:491:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:501:9
 else:
   let SSL_TXT_aECDSA* = "aECDSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:491:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:501:9
 when "aPSK" is static:
   const SSL_TXT_aPSK* = "aPSK"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:492:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:502:9
 else:
   let SSL_TXT_aPSK* = "aPSK"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:492:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:502:9
 when "DH" is static:
   const SSL_TXT_DH* = "DH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:493:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:503:9
 else:
   let SSL_TXT_DH* = "DH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:493:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:503:9
 when "DHE" is static:
   const SSL_TXT_DHE* = "DHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:494:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:504:9
 else:
   let SSL_TXT_DHE* = "DHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:494:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:504:9
 when "EDH" is static:
   const SSL_TXT_EDH* = "EDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:495:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:505:9
 else:
   let SSL_TXT_EDH* = "EDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:495:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:505:9
 when "RSA" is static:
   const SSL_TXT_RSA* = "RSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:496:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:506:9
 else:
   let SSL_TXT_RSA* = "RSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:496:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:506:9
 when "ECDH" is static:
   const SSL_TXT_ECDH* = "ECDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:497:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:507:9
 else:
   let SSL_TXT_ECDH* = "ECDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:497:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:507:9
 when "ECDHE" is static:
   const SSL_TXT_ECDHE* = "ECDHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:498:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:508:9
 else:
   let SSL_TXT_ECDHE* = "ECDHE"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:498:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:508:9
 when "EECDH" is static:
   const SSL_TXT_EECDH* = "EECDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:499:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:509:9
 else:
   let SSL_TXT_EECDH* = "EECDH"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:499:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:509:9
 when "ECDSA" is static:
   const SSL_TXT_ECDSA* = "ECDSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:500:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:510:9
 else:
   let SSL_TXT_ECDSA* = "ECDSA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:500:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:510:9
 when "PSK" is static:
   const SSL_TXT_PSK* = "PSK"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:501:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:511:9
 else:
   let SSL_TXT_PSK* = "PSK"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:501:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:511:9
 when "3DES" is static:
   const SSL_TXT_3DES* = "3DES"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:502:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:512:9
 else:
   let SSL_TXT_3DES* = "3DES"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:502:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:512:9
 when "RC4" is static:
   const SSL_TXT_RC4* = "RC4"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:503:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:513:9
 else:
   let SSL_TXT_RC4* = "RC4"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:503:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:513:9
 when "AES128" is static:
   const SSL_TXT_AES128* = "AES128"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:504:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:514:9
 else:
   let SSL_TXT_AES128* = "AES128"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:504:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:514:9
 when "AES256" is static:
   const SSL_TXT_AES256* = "AES256"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:505:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:515:9
 else:
   let SSL_TXT_AES256* = "AES256"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:505:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:515:9
 when "AES" is static:
   const SSL_TXT_AES* = "AES"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:506:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:516:9
 else:
   let SSL_TXT_AES* = "AES"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:506:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:516:9
 when "AESGCM" is static:
   const SSL_TXT_AES_GCM* = "AESGCM"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:507:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:517:9
 else:
   let SSL_TXT_AES_GCM* = "AESGCM"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:507:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:517:9
 when "CHACHA20" is static:
   const SSL_TXT_CHACHA20* = "CHACHA20"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:508:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:518:9
 else:
   let SSL_TXT_CHACHA20* = "CHACHA20"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:508:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:518:9
 when "MD5" is static:
   const SSL_TXT_MD5* = "MD5"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:509:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:519:9
 else:
   let SSL_TXT_MD5* = "MD5"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:509:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:519:9
 when "SHA1" is static:
   const SSL_TXT_SHA1* = "SHA1"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:510:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:520:9
 else:
   let SSL_TXT_SHA1* = "SHA1"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:510:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:520:9
 when "SHA" is static:
   const SSL_TXT_SHA* = "SHA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:511:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:521:9
 else:
   let SSL_TXT_SHA* = "SHA"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:511:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:521:9
 when "SHA256" is static:
   const SSL_TXT_SHA256* = "SHA256"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:512:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:522:9
 else:
   let SSL_TXT_SHA256* = "SHA256"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:512:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:522:9
 when "SHA384" is static:
   const SSL_TXT_SHA384* = "SHA384"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:513:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:523:9
 else:
   let SSL_TXT_SHA384* = "SHA384"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:513:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:523:9
 when "SSLv3" is static:
   const SSL_TXT_SSLV3* = "SSLv3"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:514:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:524:9
 else:
   let SSL_TXT_SSLV3* = "SSLv3"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:514:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:524:9
 when "TLSv1" is static:
   const SSL_TXT_TLSV1* = "TLSv1"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:515:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:525:9
 else:
   let SSL_TXT_TLSV1* = "TLSv1"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:515:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:525:9
 when "TLSv1.1" is static:
   const SSL_TXT_TLSV1_1* = "TLSv1.1"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:516:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:526:9
 else:
   let SSL_TXT_TLSV1_1* = "TLSv1.1"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:516:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:526:9
 when "TLSv1.2" is static:
   const SSL_TXT_TLSV1_2* = "TLSv1.2"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:517:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:527:9
 else:
   let SSL_TXT_TLSV1_2* = "TLSv1.2"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:517:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:527:9
 when "TLSv1.3" is static:
   const SSL_TXT_TLSV1_3* = "TLSv1.3"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:518:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:528:9
 else:
   let SSL_TXT_TLSV1_3* = "TLSv1.3"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:518:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:528:9
 when "ALL" is static:
   const SSL_TXT_ALL* = "ALL"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:519:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:529:9
 else:
   let SSL_TXT_ALL* = "ALL"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:519:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:529:9
 when "COMPLEMENTOFDEFAULT" is static:
   const SSL_TXT_CMPDEF* = "COMPLEMENTOFDEFAULT"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:520:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:530:9
 else:
   let SSL_TXT_CMPDEF* = "COMPLEMENTOFDEFAULT"
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:520:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:530:9
 proc SSL_get_session*(
   ssl: ptr SSL
 ): ptr SSL_SESSION {.cdecl, importc: "SSL_get_session".}
 
 when 0 is static:
   const OPENSSL_INIT_NO_LOAD_SSL_STRINGS* = 0
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:609:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:619:9
 else:
   let OPENSSL_INIT_NO_LOAD_SSL_STRINGS* = 0
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:609:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:619:9
 when 0 is static:
   const OPENSSL_INIT_LOAD_SSL_STRINGS* = 0
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:610:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:620:9
 else:
   let OPENSSL_INIT_LOAD_SSL_STRINGS* = 0
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:610:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:620:9
 when 0 is static:
   const OPENSSL_INIT_SSL_DEFAULT* = 0
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:611:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:621:9
 else:
   let OPENSSL_INIT_SSL_DEFAULT* = 0
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:611:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:621:9
 when SSL_SIGN_RSA_PSS_RSAE_SHA256 is typedesc:
   type SSL_SIGN_RSA_PSS_SHA256* = SSL_SIGN_RSA_PSS_RSAE_SHA256
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:619:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:629:9
 
 else:
   when SSL_SIGN_RSA_PSS_RSAE_SHA256 is static:
     const SSL_SIGN_RSA_PSS_SHA256* = SSL_SIGN_RSA_PSS_RSAE_SHA256
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:619:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:629:9
   else:
     let SSL_SIGN_RSA_PSS_SHA256* = SSL_SIGN_RSA_PSS_RSAE_SHA256
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:619:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:629:9
 when SSL_SIGN_RSA_PSS_RSAE_SHA384 is typedesc:
   type SSL_SIGN_RSA_PSS_SHA384* = SSL_SIGN_RSA_PSS_RSAE_SHA384
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:620:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:630:9
 
 else:
   when SSL_SIGN_RSA_PSS_RSAE_SHA384 is static:
     const SSL_SIGN_RSA_PSS_SHA384* = SSL_SIGN_RSA_PSS_RSAE_SHA384
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:620:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:630:9
   else:
     let SSL_SIGN_RSA_PSS_SHA384* = SSL_SIGN_RSA_PSS_RSAE_SHA384
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:620:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:630:9
 when SSL_SIGN_RSA_PSS_RSAE_SHA512 is typedesc:
   type SSL_SIGN_RSA_PSS_SHA512* = SSL_SIGN_RSA_PSS_RSAE_SHA512
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:621:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:631:9
 
 else:
   when SSL_SIGN_RSA_PSS_RSAE_SHA512 is static:
     const SSL_SIGN_RSA_PSS_SHA512* = SSL_SIGN_RSA_PSS_RSAE_SHA512
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:621:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:631:9
   else:
     let SSL_SIGN_RSA_PSS_SHA512* = SSL_SIGN_RSA_PSS_RSAE_SHA512
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:621:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:631:9
 when 1112 is static:
   const SSL_R_TLSV1_ALERT_UNRECOGNIZED_NAME* = 1112
-    ## Generated based on boringssl/include/openssl/ssl.h:6464:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6342:9
 else:
   let SSL_R_TLSV1_ALERT_UNRECOGNIZED_NAME* = 1112
-    ## Generated based on boringssl/include/openssl/ssl.h:6464:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6342:9
 when 1116 is static:
   const SSL_R_TLSV1_ALERT_CERTIFICATE_REQUIRED* = 1116
-    ## Generated based on boringssl/include/openssl/ssl.h:6468:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6346:9
 else:
   let SSL_R_TLSV1_ALERT_CERTIFICATE_REQUIRED* = 1116
-    ## Generated based on boringssl/include/openssl/ssl.h:6468:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6346:9
 when SSL_GROUP_SECP256R1 is typedesc:
   type SSL_CURVE_SECP256R1* = SSL_GROUP_SECP256R1
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:701:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:711:9
 
 else:
   when SSL_GROUP_SECP256R1 is static:
     const SSL_CURVE_SECP256R1* = SSL_GROUP_SECP256R1
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:701:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:711:9
   else:
     let SSL_CURVE_SECP256R1* = SSL_GROUP_SECP256R1
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:701:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:711:9
 when SSL_GROUP_SECP384R1 is typedesc:
   type SSL_CURVE_SECP384R1* = SSL_GROUP_SECP384R1
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:702:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:712:9
 
 else:
   when SSL_GROUP_SECP384R1 is static:
     const SSL_CURVE_SECP384R1* = SSL_GROUP_SECP384R1
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:702:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:712:9
   else:
     let SSL_CURVE_SECP384R1* = SSL_GROUP_SECP384R1
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:702:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:712:9
 when SSL_GROUP_SECP521R1 is typedesc:
   type SSL_CURVE_SECP521R1* = SSL_GROUP_SECP521R1
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:703:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:713:9
 
 else:
   when SSL_GROUP_SECP521R1 is static:
     const SSL_CURVE_SECP521R1* = SSL_GROUP_SECP521R1
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:703:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:713:9
   else:
     let SSL_CURVE_SECP521R1* = SSL_GROUP_SECP521R1
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:703:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:713:9
 when SSL_GROUP_X25519 is typedesc:
   type SSL_CURVE_X25519* = SSL_GROUP_X25519
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:704:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:714:9
 
 else:
   when SSL_GROUP_X25519 is static:
     const SSL_CURVE_X25519* = SSL_GROUP_X25519
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:704:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:714:9
   else:
     let SSL_CURVE_X25519* = SSL_GROUP_X25519
-      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:704:9
+      ## Generated based on boringssl/include/openssl/ssl_deprecated.h:714:9
 when 16777216 is static:
   const TLSEXT_nid_unknown* = 16777216
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:732:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:742:9
 else:
   let TLSEXT_nid_unknown* = 16777216
-    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:732:9
+    ## Generated based on boringssl/include/openssl/ssl_deprecated.h:742:9
 when 100 is static:
   const SSL_R_APP_DATA_IN_HANDSHAKE* = 100
-    ## Generated based on boringssl/include/openssl/ssl.h:6199:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6077:9
 else:
   let SSL_R_APP_DATA_IN_HANDSHAKE* = 100
-    ## Generated based on boringssl/include/openssl/ssl.h:6199:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6077:9
 when 101 is static:
   const SSL_R_ATTEMPT_TO_REUSE_SESSION_IN_DIFFERENT_CONTEXT* = 101
-    ## Generated based on boringssl/include/openssl/ssl.h:6200:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6078:9
 else:
   let SSL_R_ATTEMPT_TO_REUSE_SESSION_IN_DIFFERENT_CONTEXT* = 101
-    ## Generated based on boringssl/include/openssl/ssl.h:6200:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6078:9
 when 102 is static:
   const SSL_R_BAD_ALERT* = 102
-    ## Generated based on boringssl/include/openssl/ssl.h:6201:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6079:9
 else:
-  let SSL_R_BAD_ALERT* = 102 ## Generated based on boringssl/include/openssl/ssl.h:6201:9
+  let SSL_R_BAD_ALERT* = 102 ## Generated based on boringssl/include/openssl/ssl.h:6079:9
 when 103 is static:
   const SSL_R_BAD_CHANGE_CIPHER_SPEC* = 103
-    ## Generated based on boringssl/include/openssl/ssl.h:6202:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6080:9
 else:
   let SSL_R_BAD_CHANGE_CIPHER_SPEC* = 103
-    ## Generated based on boringssl/include/openssl/ssl.h:6202:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6080:9
 when 104 is static:
   const SSL_R_BAD_DATA_RETURNED_BY_CALLBACK* = 104
-    ## Generated based on boringssl/include/openssl/ssl.h:6203:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6081:9
 else:
   let SSL_R_BAD_DATA_RETURNED_BY_CALLBACK* = 104
-    ## Generated based on boringssl/include/openssl/ssl.h:6203:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6081:9
 when 105 is static:
   const SSL_R_BAD_DH_P_LENGTH* = 105
-    ## Generated based on boringssl/include/openssl/ssl.h:6204:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6082:9
 else:
   let SSL_R_BAD_DH_P_LENGTH* = 105
-    ## Generated based on boringssl/include/openssl/ssl.h:6204:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6082:9
 when 106 is static:
   const SSL_R_BAD_DIGEST_LENGTH* = 106
-    ## Generated based on boringssl/include/openssl/ssl.h:6205:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6083:9
 else:
   let SSL_R_BAD_DIGEST_LENGTH* = 106
-    ## Generated based on boringssl/include/openssl/ssl.h:6205:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6083:9
 when 107 is static:
   const SSL_R_BAD_ECC_CERT* = 107
-    ## Generated based on boringssl/include/openssl/ssl.h:6206:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6084:9
 else:
   let SSL_R_BAD_ECC_CERT* = 107
-    ## Generated based on boringssl/include/openssl/ssl.h:6206:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6084:9
 when 108 is static:
   const SSL_R_BAD_ECPOINT* = 108
-    ## Generated based on boringssl/include/openssl/ssl.h:6207:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6085:9
 else:
   let SSL_R_BAD_ECPOINT* = 108
-    ## Generated based on boringssl/include/openssl/ssl.h:6207:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6085:9
 when 109 is static:
   const SSL_R_BAD_HANDSHAKE_RECORD* = 109
-    ## Generated based on boringssl/include/openssl/ssl.h:6208:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6086:9
 else:
   let SSL_R_BAD_HANDSHAKE_RECORD* = 109
-    ## Generated based on boringssl/include/openssl/ssl.h:6208:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6086:9
 when 110 is static:
   const SSL_R_BAD_HELLO_REQUEST* = 110
-    ## Generated based on boringssl/include/openssl/ssl.h:6209:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6087:9
 else:
   let SSL_R_BAD_HELLO_REQUEST* = 110
-    ## Generated based on boringssl/include/openssl/ssl.h:6209:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6087:9
 when 111 is static:
   const SSL_R_BAD_LENGTH* = 111
-    ## Generated based on boringssl/include/openssl/ssl.h:6210:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6088:9
 else:
   let SSL_R_BAD_LENGTH* = 111
-    ## Generated based on boringssl/include/openssl/ssl.h:6210:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6088:9
 when 112 is static:
   const SSL_R_BAD_PACKET_LENGTH* = 112
-    ## Generated based on boringssl/include/openssl/ssl.h:6211:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6089:9
 else:
   let SSL_R_BAD_PACKET_LENGTH* = 112
-    ## Generated based on boringssl/include/openssl/ssl.h:6211:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6089:9
 when 113 is static:
   const SSL_R_BAD_RSA_ENCRYPT* = 113
-    ## Generated based on boringssl/include/openssl/ssl.h:6212:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6090:9
 else:
   let SSL_R_BAD_RSA_ENCRYPT* = 113
-    ## Generated based on boringssl/include/openssl/ssl.h:6212:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6090:9
 when 114 is static:
   const SSL_R_BAD_SIGNATURE* = 114
-    ## Generated based on boringssl/include/openssl/ssl.h:6213:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6091:9
 else:
   let SSL_R_BAD_SIGNATURE* = 114
-    ## Generated based on boringssl/include/openssl/ssl.h:6213:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6091:9
 when 115 is static:
   const SSL_R_BAD_SRTP_MKI_VALUE* = 115
-    ## Generated based on boringssl/include/openssl/ssl.h:6214:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6092:9
 else:
   let SSL_R_BAD_SRTP_MKI_VALUE* = 115
-    ## Generated based on boringssl/include/openssl/ssl.h:6214:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6092:9
 when 116 is static:
   const SSL_R_BAD_SRTP_PROTECTION_PROFILE_LIST* = 116
-    ## Generated based on boringssl/include/openssl/ssl.h:6215:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6093:9
 else:
   let SSL_R_BAD_SRTP_PROTECTION_PROFILE_LIST* = 116
-    ## Generated based on boringssl/include/openssl/ssl.h:6215:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6093:9
 when 117 is static:
   const SSL_R_BAD_SSL_FILETYPE* = 117
-    ## Generated based on boringssl/include/openssl/ssl.h:6216:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6094:9
 else:
   let SSL_R_BAD_SSL_FILETYPE* = 117
-    ## Generated based on boringssl/include/openssl/ssl.h:6216:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6094:9
 when 118 is static:
   const SSL_R_BAD_WRITE_RETRY* = 118
-    ## Generated based on boringssl/include/openssl/ssl.h:6217:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6095:9
 else:
   let SSL_R_BAD_WRITE_RETRY* = 118
-    ## Generated based on boringssl/include/openssl/ssl.h:6217:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6095:9
 when 119 is static:
   const SSL_R_BIO_NOT_SET* = 119
-    ## Generated based on boringssl/include/openssl/ssl.h:6218:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6096:9
 else:
   let SSL_R_BIO_NOT_SET* = 119
-    ## Generated based on boringssl/include/openssl/ssl.h:6218:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6096:9
 when 120 is static:
-  const SSL_R_BN_LIB* = 120 ## Generated based on boringssl/include/openssl/ssl.h:6219:9
+  const SSL_R_BN_LIB* = 120 ## Generated based on boringssl/include/openssl/ssl.h:6097:9
 else:
-  let SSL_R_BN_LIB* = 120 ## Generated based on boringssl/include/openssl/ssl.h:6219:9
+  let SSL_R_BN_LIB* = 120 ## Generated based on boringssl/include/openssl/ssl.h:6097:9
 when 121 is static:
   const SSL_R_BUFFER_TOO_SMALL* = 121
-    ## Generated based on boringssl/include/openssl/ssl.h:6220:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6098:9
 else:
   let SSL_R_BUFFER_TOO_SMALL* = 121
-    ## Generated based on boringssl/include/openssl/ssl.h:6220:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6098:9
 when 122 is static:
   const SSL_R_CA_DN_LENGTH_MISMATCH* = 122
-    ## Generated based on boringssl/include/openssl/ssl.h:6221:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6099:9
 else:
   let SSL_R_CA_DN_LENGTH_MISMATCH* = 122
-    ## Generated based on boringssl/include/openssl/ssl.h:6221:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6099:9
 when 123 is static:
   const SSL_R_CA_DN_TOO_LONG* = 123
-    ## Generated based on boringssl/include/openssl/ssl.h:6222:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6100:9
 else:
   let SSL_R_CA_DN_TOO_LONG* = 123
-    ## Generated based on boringssl/include/openssl/ssl.h:6222:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6100:9
 when 124 is static:
   const SSL_R_CCS_RECEIVED_EARLY* = 124
-    ## Generated based on boringssl/include/openssl/ssl.h:6223:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6101:9
 else:
   let SSL_R_CCS_RECEIVED_EARLY* = 124
-    ## Generated based on boringssl/include/openssl/ssl.h:6223:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6101:9
 when 125 is static:
   const SSL_R_CERTIFICATE_VERIFY_FAILED* = 125
-    ## Generated based on boringssl/include/openssl/ssl.h:6224:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6102:9
 else:
   let SSL_R_CERTIFICATE_VERIFY_FAILED* = 125
-    ## Generated based on boringssl/include/openssl/ssl.h:6224:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6102:9
 when 126 is static:
   const SSL_R_CERT_CB_ERROR* = 126
-    ## Generated based on boringssl/include/openssl/ssl.h:6225:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6103:9
 else:
   let SSL_R_CERT_CB_ERROR* = 126
-    ## Generated based on boringssl/include/openssl/ssl.h:6225:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6103:9
 when 127 is static:
   const SSL_R_CERT_LENGTH_MISMATCH* = 127
-    ## Generated based on boringssl/include/openssl/ssl.h:6226:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6104:9
 else:
   let SSL_R_CERT_LENGTH_MISMATCH* = 127
-    ## Generated based on boringssl/include/openssl/ssl.h:6226:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6104:9
 when 128 is static:
   const SSL_R_CHANNEL_ID_NOT_P256* = 128
-    ## Generated based on boringssl/include/openssl/ssl.h:6227:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6105:9
 else:
   let SSL_R_CHANNEL_ID_NOT_P256* = 128
-    ## Generated based on boringssl/include/openssl/ssl.h:6227:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6105:9
 when 129 is static:
   const SSL_R_CHANNEL_ID_SIGNATURE_INVALID* = 129
-    ## Generated based on boringssl/include/openssl/ssl.h:6228:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6106:9
 else:
   let SSL_R_CHANNEL_ID_SIGNATURE_INVALID* = 129
-    ## Generated based on boringssl/include/openssl/ssl.h:6228:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6106:9
 when 130 is static:
   const SSL_R_CIPHER_OR_HASH_UNAVAILABLE* = 130
-    ## Generated based on boringssl/include/openssl/ssl.h:6229:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6107:9
 else:
   let SSL_R_CIPHER_OR_HASH_UNAVAILABLE* = 130
-    ## Generated based on boringssl/include/openssl/ssl.h:6229:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6107:9
 when 131 is static:
   const SSL_R_CLIENTHELLO_PARSE_FAILED* = 131
-    ## Generated based on boringssl/include/openssl/ssl.h:6230:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6108:9
 else:
   let SSL_R_CLIENTHELLO_PARSE_FAILED* = 131
-    ## Generated based on boringssl/include/openssl/ssl.h:6230:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6108:9
 when 132 is static:
   const SSL_R_CLIENTHELLO_TLSEXT* = 132
-    ## Generated based on boringssl/include/openssl/ssl.h:6231:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6109:9
 else:
   let SSL_R_CLIENTHELLO_TLSEXT* = 132
-    ## Generated based on boringssl/include/openssl/ssl.h:6231:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6109:9
 when 133 is static:
   const SSL_R_CONNECTION_REJECTED* = 133
-    ## Generated based on boringssl/include/openssl/ssl.h:6232:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6110:9
 else:
   let SSL_R_CONNECTION_REJECTED* = 133
-    ## Generated based on boringssl/include/openssl/ssl.h:6232:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6110:9
 when 134 is static:
   const SSL_R_CONNECTION_TYPE_NOT_SET* = 134
-    ## Generated based on boringssl/include/openssl/ssl.h:6233:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6111:9
 else:
   let SSL_R_CONNECTION_TYPE_NOT_SET* = 134
-    ## Generated based on boringssl/include/openssl/ssl.h:6233:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6111:9
 when 135 is static:
   const SSL_R_CUSTOM_EXTENSION_ERROR* = 135
-    ## Generated based on boringssl/include/openssl/ssl.h:6234:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6112:9
 else:
   let SSL_R_CUSTOM_EXTENSION_ERROR* = 135
-    ## Generated based on boringssl/include/openssl/ssl.h:6234:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6112:9
 when 136 is static:
   const SSL_R_DATA_LENGTH_TOO_LONG* = 136
-    ## Generated based on boringssl/include/openssl/ssl.h:6235:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6113:9
 else:
   let SSL_R_DATA_LENGTH_TOO_LONG* = 136
-    ## Generated based on boringssl/include/openssl/ssl.h:6235:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6113:9
 when 137 is static:
   const SSL_R_DECODE_ERROR* = 137
-    ## Generated based on boringssl/include/openssl/ssl.h:6236:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6114:9
 else:
   let SSL_R_DECODE_ERROR* = 137
-    ## Generated based on boringssl/include/openssl/ssl.h:6236:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6114:9
 when 138 is static:
   const SSL_R_DECRYPTION_FAILED* = 138
-    ## Generated based on boringssl/include/openssl/ssl.h:6237:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6115:9
 else:
   let SSL_R_DECRYPTION_FAILED* = 138
-    ## Generated based on boringssl/include/openssl/ssl.h:6237:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6115:9
 when 139 is static:
   const SSL_R_DECRYPTION_FAILED_OR_BAD_RECORD_MAC* = 139
-    ## Generated based on boringssl/include/openssl/ssl.h:6238:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6116:9
 else:
   let SSL_R_DECRYPTION_FAILED_OR_BAD_RECORD_MAC* = 139
-    ## Generated based on boringssl/include/openssl/ssl.h:6238:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6116:9
 when 140 is static:
   const SSL_R_DH_PUBLIC_VALUE_LENGTH_IS_WRONG* = 140
-    ## Generated based on boringssl/include/openssl/ssl.h:6239:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6117:9
 else:
   let SSL_R_DH_PUBLIC_VALUE_LENGTH_IS_WRONG* = 140
-    ## Generated based on boringssl/include/openssl/ssl.h:6239:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6117:9
 when 141 is static:
   const SSL_R_DH_P_TOO_LONG* = 141
-    ## Generated based on boringssl/include/openssl/ssl.h:6240:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6118:9
 else:
   let SSL_R_DH_P_TOO_LONG* = 141
-    ## Generated based on boringssl/include/openssl/ssl.h:6240:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6118:9
 when 142 is static:
   const SSL_R_DIGEST_CHECK_FAILED* = 142
-    ## Generated based on boringssl/include/openssl/ssl.h:6241:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6119:9
 else:
   let SSL_R_DIGEST_CHECK_FAILED* = 142
-    ## Generated based on boringssl/include/openssl/ssl.h:6241:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6119:9
 when 143 is static:
   const SSL_R_DTLS_MESSAGE_TOO_BIG* = 143
-    ## Generated based on boringssl/include/openssl/ssl.h:6242:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6120:9
 else:
   let SSL_R_DTLS_MESSAGE_TOO_BIG* = 143
-    ## Generated based on boringssl/include/openssl/ssl.h:6242:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6120:9
 when 144 is static:
   const SSL_R_ECC_CERT_NOT_FOR_SIGNING* = 144
-    ## Generated based on boringssl/include/openssl/ssl.h:6243:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6121:9
 else:
   let SSL_R_ECC_CERT_NOT_FOR_SIGNING* = 144
-    ## Generated based on boringssl/include/openssl/ssl.h:6243:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6121:9
 when 145 is static:
   const SSL_R_EMS_STATE_INCONSISTENT* = 145
-    ## Generated based on boringssl/include/openssl/ssl.h:6244:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6122:9
 else:
   let SSL_R_EMS_STATE_INCONSISTENT* = 145
-    ## Generated based on boringssl/include/openssl/ssl.h:6244:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6122:9
 when 146 is static:
   const SSL_R_ENCRYPTED_LENGTH_TOO_LONG* = 146
-    ## Generated based on boringssl/include/openssl/ssl.h:6245:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6123:9
 else:
   let SSL_R_ENCRYPTED_LENGTH_TOO_LONG* = 146
-    ## Generated based on boringssl/include/openssl/ssl.h:6245:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6123:9
 when 147 is static:
   const SSL_R_ERROR_ADDING_EXTENSION* = 147
-    ## Generated based on boringssl/include/openssl/ssl.h:6246:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6124:9
 else:
   let SSL_R_ERROR_ADDING_EXTENSION* = 147
-    ## Generated based on boringssl/include/openssl/ssl.h:6246:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6124:9
 when 148 is static:
   const SSL_R_ERROR_IN_RECEIVED_CIPHER_LIST* = 148
-    ## Generated based on boringssl/include/openssl/ssl.h:6247:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6125:9
 else:
   let SSL_R_ERROR_IN_RECEIVED_CIPHER_LIST* = 148
-    ## Generated based on boringssl/include/openssl/ssl.h:6247:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6125:9
 when 149 is static:
   const SSL_R_ERROR_PARSING_EXTENSION* = 149
-    ## Generated based on boringssl/include/openssl/ssl.h:6248:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6126:9
 else:
   let SSL_R_ERROR_PARSING_EXTENSION* = 149
-    ## Generated based on boringssl/include/openssl/ssl.h:6248:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6126:9
 when 150 is static:
   const SSL_R_EXCESSIVE_MESSAGE_SIZE* = 150
-    ## Generated based on boringssl/include/openssl/ssl.h:6249:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6127:9
 else:
   let SSL_R_EXCESSIVE_MESSAGE_SIZE* = 150
-    ## Generated based on boringssl/include/openssl/ssl.h:6249:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6127:9
 when 151 is static:
   const SSL_R_EXTRA_DATA_IN_MESSAGE* = 151
-    ## Generated based on boringssl/include/openssl/ssl.h:6250:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6128:9
 else:
   let SSL_R_EXTRA_DATA_IN_MESSAGE* = 151
-    ## Generated based on boringssl/include/openssl/ssl.h:6250:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6128:9
 when 152 is static:
   const SSL_R_FRAGMENT_MISMATCH* = 152
-    ## Generated based on boringssl/include/openssl/ssl.h:6251:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6129:9
 else:
   let SSL_R_FRAGMENT_MISMATCH* = 152
-    ## Generated based on boringssl/include/openssl/ssl.h:6251:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6129:9
 when 153 is static:
   const SSL_R_GOT_NEXT_PROTO_WITHOUT_EXTENSION* = 153
-    ## Generated based on boringssl/include/openssl/ssl.h:6252:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6130:9
 else:
   let SSL_R_GOT_NEXT_PROTO_WITHOUT_EXTENSION* = 153
-    ## Generated based on boringssl/include/openssl/ssl.h:6252:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6130:9
 when 154 is static:
   const SSL_R_HANDSHAKE_FAILURE_ON_CLIENT_HELLO* = 154
-    ## Generated based on boringssl/include/openssl/ssl.h:6253:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6131:9
 else:
   let SSL_R_HANDSHAKE_FAILURE_ON_CLIENT_HELLO* = 154
-    ## Generated based on boringssl/include/openssl/ssl.h:6253:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6131:9
 when 155 is static:
   const SSL_R_HTTPS_PROXY_REQUEST* = 155
-    ## Generated based on boringssl/include/openssl/ssl.h:6254:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6132:9
 else:
   let SSL_R_HTTPS_PROXY_REQUEST* = 155
-    ## Generated based on boringssl/include/openssl/ssl.h:6254:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6132:9
 when 156 is static:
   const SSL_R_HTTP_REQUEST* = 156
-    ## Generated based on boringssl/include/openssl/ssl.h:6255:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6133:9
 else:
   let SSL_R_HTTP_REQUEST* = 156
-    ## Generated based on boringssl/include/openssl/ssl.h:6255:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6133:9
 when 157 is static:
   const SSL_R_INAPPROPRIATE_FALLBACK* = 157
-    ## Generated based on boringssl/include/openssl/ssl.h:6256:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6134:9
 else:
   let SSL_R_INAPPROPRIATE_FALLBACK* = 157
-    ## Generated based on boringssl/include/openssl/ssl.h:6256:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6134:9
 when 158 is static:
   const SSL_R_INVALID_COMMAND* = 158
-    ## Generated based on boringssl/include/openssl/ssl.h:6257:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6135:9
 else:
   let SSL_R_INVALID_COMMAND* = 158
-    ## Generated based on boringssl/include/openssl/ssl.h:6257:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6135:9
 when 159 is static:
   const SSL_R_INVALID_MESSAGE* = 159
-    ## Generated based on boringssl/include/openssl/ssl.h:6258:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6136:9
 else:
   let SSL_R_INVALID_MESSAGE* = 159
-    ## Generated based on boringssl/include/openssl/ssl.h:6258:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6136:9
 when 160 is static:
   const SSL_R_INVALID_SSL_SESSION* = 160
-    ## Generated based on boringssl/include/openssl/ssl.h:6259:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6137:9
 else:
   let SSL_R_INVALID_SSL_SESSION* = 160
-    ## Generated based on boringssl/include/openssl/ssl.h:6259:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6137:9
 when 161 is static:
   const SSL_R_INVALID_TICKET_KEYS_LENGTH* = 161
-    ## Generated based on boringssl/include/openssl/ssl.h:6260:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6138:9
 else:
   let SSL_R_INVALID_TICKET_KEYS_LENGTH* = 161
-    ## Generated based on boringssl/include/openssl/ssl.h:6260:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6138:9
 when 162 is static:
   const SSL_R_LENGTH_MISMATCH* = 162
-    ## Generated based on boringssl/include/openssl/ssl.h:6261:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6139:9
 else:
   let SSL_R_LENGTH_MISMATCH* = 162
-    ## Generated based on boringssl/include/openssl/ssl.h:6261:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6139:9
 when 164 is static:
   const SSL_R_MISSING_EXTENSION* = 164
-    ## Generated based on boringssl/include/openssl/ssl.h:6262:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6140:9
 else:
   let SSL_R_MISSING_EXTENSION* = 164
-    ## Generated based on boringssl/include/openssl/ssl.h:6262:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6140:9
 when 165 is static:
   const SSL_R_MISSING_RSA_CERTIFICATE* = 165
-    ## Generated based on boringssl/include/openssl/ssl.h:6263:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6141:9
 else:
   let SSL_R_MISSING_RSA_CERTIFICATE* = 165
-    ## Generated based on boringssl/include/openssl/ssl.h:6263:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6141:9
 when 166 is static:
   const SSL_R_MISSING_TMP_DH_KEY* = 166
-    ## Generated based on boringssl/include/openssl/ssl.h:6264:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6142:9
 else:
   let SSL_R_MISSING_TMP_DH_KEY* = 166
-    ## Generated based on boringssl/include/openssl/ssl.h:6264:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6142:9
 when 167 is static:
   const SSL_R_MISSING_TMP_ECDH_KEY* = 167
-    ## Generated based on boringssl/include/openssl/ssl.h:6265:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6143:9
 else:
   let SSL_R_MISSING_TMP_ECDH_KEY* = 167
-    ## Generated based on boringssl/include/openssl/ssl.h:6265:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6143:9
 when 168 is static:
   const SSL_R_MIXED_SPECIAL_OPERATOR_WITH_GROUPS* = 168
-    ## Generated based on boringssl/include/openssl/ssl.h:6266:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6144:9
 else:
   let SSL_R_MIXED_SPECIAL_OPERATOR_WITH_GROUPS* = 168
-    ## Generated based on boringssl/include/openssl/ssl.h:6266:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6144:9
 when 169 is static:
   const SSL_R_MTU_TOO_SMALL* = 169
-    ## Generated based on boringssl/include/openssl/ssl.h:6267:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6145:9
 else:
   let SSL_R_MTU_TOO_SMALL* = 169
-    ## Generated based on boringssl/include/openssl/ssl.h:6267:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6145:9
 when 170 is static:
   const SSL_R_NEGOTIATED_BOTH_NPN_AND_ALPN* = 170
-    ## Generated based on boringssl/include/openssl/ssl.h:6268:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6146:9
 else:
   let SSL_R_NEGOTIATED_BOTH_NPN_AND_ALPN* = 170
-    ## Generated based on boringssl/include/openssl/ssl.h:6268:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6146:9
 when 171 is static:
   const SSL_R_NESTED_GROUP* = 171
-    ## Generated based on boringssl/include/openssl/ssl.h:6269:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6147:9
 else:
   let SSL_R_NESTED_GROUP* = 171
-    ## Generated based on boringssl/include/openssl/ssl.h:6269:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6147:9
 when 172 is static:
   const SSL_R_NO_CERTIFICATES_RETURNED* = 172
-    ## Generated based on boringssl/include/openssl/ssl.h:6270:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6148:9
 else:
   let SSL_R_NO_CERTIFICATES_RETURNED* = 172
-    ## Generated based on boringssl/include/openssl/ssl.h:6270:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6148:9
 when 173 is static:
   const SSL_R_NO_CERTIFICATE_ASSIGNED* = 173
-    ## Generated based on boringssl/include/openssl/ssl.h:6271:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6149:9
 else:
   let SSL_R_NO_CERTIFICATE_ASSIGNED* = 173
-    ## Generated based on boringssl/include/openssl/ssl.h:6271:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6149:9
 when 174 is static:
   const SSL_R_NO_CERTIFICATE_SET* = 174
-    ## Generated based on boringssl/include/openssl/ssl.h:6272:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6150:9
 else:
   let SSL_R_NO_CERTIFICATE_SET* = 174
-    ## Generated based on boringssl/include/openssl/ssl.h:6272:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6150:9
 when 175 is static:
   const SSL_R_NO_CIPHERS_AVAILABLE* = 175
-    ## Generated based on boringssl/include/openssl/ssl.h:6273:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6151:9
 else:
   let SSL_R_NO_CIPHERS_AVAILABLE* = 175
-    ## Generated based on boringssl/include/openssl/ssl.h:6273:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6151:9
 when 176 is static:
   const SSL_R_NO_CIPHERS_PASSED* = 176
-    ## Generated based on boringssl/include/openssl/ssl.h:6274:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6152:9
 else:
   let SSL_R_NO_CIPHERS_PASSED* = 176
-    ## Generated based on boringssl/include/openssl/ssl.h:6274:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6152:9
 when 177 is static:
   const SSL_R_NO_CIPHER_MATCH* = 177
-    ## Generated based on boringssl/include/openssl/ssl.h:6275:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6153:9
 else:
   let SSL_R_NO_CIPHER_MATCH* = 177
-    ## Generated based on boringssl/include/openssl/ssl.h:6275:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6153:9
 when 178 is static:
   const SSL_R_NO_COMPRESSION_SPECIFIED* = 178
-    ## Generated based on boringssl/include/openssl/ssl.h:6276:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6154:9
 else:
   let SSL_R_NO_COMPRESSION_SPECIFIED* = 178
-    ## Generated based on boringssl/include/openssl/ssl.h:6276:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6154:9
 when 179 is static:
   const SSL_R_NO_METHOD_SPECIFIED* = 179
-    ## Generated based on boringssl/include/openssl/ssl.h:6277:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6155:9
 else:
   let SSL_R_NO_METHOD_SPECIFIED* = 179
-    ## Generated based on boringssl/include/openssl/ssl.h:6277:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6155:9
 when 181 is static:
   const SSL_R_NO_PRIVATE_KEY_ASSIGNED* = 181
-    ## Generated based on boringssl/include/openssl/ssl.h:6278:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6156:9
 else:
   let SSL_R_NO_PRIVATE_KEY_ASSIGNED* = 181
-    ## Generated based on boringssl/include/openssl/ssl.h:6278:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6156:9
 when 182 is static:
   const SSL_R_NO_RENEGOTIATION* = 182
-    ## Generated based on boringssl/include/openssl/ssl.h:6279:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6157:9
 else:
   let SSL_R_NO_RENEGOTIATION* = 182
-    ## Generated based on boringssl/include/openssl/ssl.h:6279:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6157:9
 when 183 is static:
   const SSL_R_NO_REQUIRED_DIGEST* = 183
-    ## Generated based on boringssl/include/openssl/ssl.h:6280:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6158:9
 else:
   let SSL_R_NO_REQUIRED_DIGEST* = 183
-    ## Generated based on boringssl/include/openssl/ssl.h:6280:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6158:9
 when 184 is static:
   const SSL_R_NO_SHARED_CIPHER* = 184
-    ## Generated based on boringssl/include/openssl/ssl.h:6281:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6159:9
 else:
   let SSL_R_NO_SHARED_CIPHER* = 184
-    ## Generated based on boringssl/include/openssl/ssl.h:6281:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6159:9
 when 185 is static:
   const SSL_R_NULL_SSL_CTX* = 185
-    ## Generated based on boringssl/include/openssl/ssl.h:6282:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6160:9
 else:
   let SSL_R_NULL_SSL_CTX* = 185
-    ## Generated based on boringssl/include/openssl/ssl.h:6282:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6160:9
 when 186 is static:
   const SSL_R_NULL_SSL_METHOD_PASSED* = 186
-    ## Generated based on boringssl/include/openssl/ssl.h:6283:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6161:9
 else:
   let SSL_R_NULL_SSL_METHOD_PASSED* = 186
-    ## Generated based on boringssl/include/openssl/ssl.h:6283:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6161:9
 when 187 is static:
   const SSL_R_OLD_SESSION_CIPHER_NOT_RETURNED* = 187
-    ## Generated based on boringssl/include/openssl/ssl.h:6284:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6162:9
 else:
   let SSL_R_OLD_SESSION_CIPHER_NOT_RETURNED* = 187
-    ## Generated based on boringssl/include/openssl/ssl.h:6284:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6162:9
 when 188 is static:
   const SSL_R_OLD_SESSION_VERSION_NOT_RETURNED* = 188
-    ## Generated based on boringssl/include/openssl/ssl.h:6285:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6163:9
 else:
   let SSL_R_OLD_SESSION_VERSION_NOT_RETURNED* = 188
-    ## Generated based on boringssl/include/openssl/ssl.h:6285:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6163:9
 when 189 is static:
   const SSL_R_OUTPUT_ALIASES_INPUT* = 189
-    ## Generated based on boringssl/include/openssl/ssl.h:6286:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6164:9
 else:
   let SSL_R_OUTPUT_ALIASES_INPUT* = 189
-    ## Generated based on boringssl/include/openssl/ssl.h:6286:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6164:9
 when 190 is static:
   const SSL_R_PARSE_TLSEXT* = 190
-    ## Generated based on boringssl/include/openssl/ssl.h:6287:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6165:9
 else:
   let SSL_R_PARSE_TLSEXT* = 190
-    ## Generated based on boringssl/include/openssl/ssl.h:6287:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6165:9
 when 191 is static:
   const SSL_R_PATH_TOO_LONG* = 191
-    ## Generated based on boringssl/include/openssl/ssl.h:6288:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6166:9
 else:
   let SSL_R_PATH_TOO_LONG* = 191
-    ## Generated based on boringssl/include/openssl/ssl.h:6288:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6166:9
 when 192 is static:
   const SSL_R_PEER_DID_NOT_RETURN_A_CERTIFICATE* = 192
-    ## Generated based on boringssl/include/openssl/ssl.h:6289:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6167:9
 else:
   let SSL_R_PEER_DID_NOT_RETURN_A_CERTIFICATE* = 192
-    ## Generated based on boringssl/include/openssl/ssl.h:6289:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6167:9
 when 193 is static:
   const SSL_R_PEER_ERROR_UNSUPPORTED_CERTIFICATE_TYPE* = 193
-    ## Generated based on boringssl/include/openssl/ssl.h:6290:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6168:9
 else:
   let SSL_R_PEER_ERROR_UNSUPPORTED_CERTIFICATE_TYPE* = 193
-    ## Generated based on boringssl/include/openssl/ssl.h:6290:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6168:9
 when 194 is static:
   const SSL_R_PROTOCOL_IS_SHUTDOWN* = 194
-    ## Generated based on boringssl/include/openssl/ssl.h:6291:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6169:9
 else:
   let SSL_R_PROTOCOL_IS_SHUTDOWN* = 194
-    ## Generated based on boringssl/include/openssl/ssl.h:6291:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6169:9
 when 195 is static:
   const SSL_R_PSK_IDENTITY_NOT_FOUND* = 195
-    ## Generated based on boringssl/include/openssl/ssl.h:6292:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6170:9
 else:
   let SSL_R_PSK_IDENTITY_NOT_FOUND* = 195
-    ## Generated based on boringssl/include/openssl/ssl.h:6292:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6170:9
 when 196 is static:
   const SSL_R_PSK_NO_CLIENT_CB* = 196
-    ## Generated based on boringssl/include/openssl/ssl.h:6293:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6171:9
 else:
   let SSL_R_PSK_NO_CLIENT_CB* = 196
-    ## Generated based on boringssl/include/openssl/ssl.h:6293:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6171:9
 when 197 is static:
   const SSL_R_PSK_NO_SERVER_CB* = 197
-    ## Generated based on boringssl/include/openssl/ssl.h:6294:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6172:9
 else:
   let SSL_R_PSK_NO_SERVER_CB* = 197
-    ## Generated based on boringssl/include/openssl/ssl.h:6294:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6172:9
 when 198 is static:
   const SSL_R_READ_TIMEOUT_EXPIRED* = 198
-    ## Generated based on boringssl/include/openssl/ssl.h:6295:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6173:9
 else:
   let SSL_R_READ_TIMEOUT_EXPIRED* = 198
-    ## Generated based on boringssl/include/openssl/ssl.h:6295:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6173:9
 when 199 is static:
   const SSL_R_RECORD_LENGTH_MISMATCH* = 199
-    ## Generated based on boringssl/include/openssl/ssl.h:6296:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6174:9
 else:
   let SSL_R_RECORD_LENGTH_MISMATCH* = 199
-    ## Generated based on boringssl/include/openssl/ssl.h:6296:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6174:9
 when 200 is static:
   const SSL_R_RECORD_TOO_LARGE* = 200
-    ## Generated based on boringssl/include/openssl/ssl.h:6297:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6175:9
 else:
   let SSL_R_RECORD_TOO_LARGE* = 200
-    ## Generated based on boringssl/include/openssl/ssl.h:6297:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6175:9
 when 201 is static:
   const SSL_R_RENEGOTIATION_ENCODING_ERR* = 201
-    ## Generated based on boringssl/include/openssl/ssl.h:6298:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6176:9
 else:
   let SSL_R_RENEGOTIATION_ENCODING_ERR* = 201
-    ## Generated based on boringssl/include/openssl/ssl.h:6298:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6176:9
 when 202 is static:
   const SSL_R_RENEGOTIATION_MISMATCH* = 202
-    ## Generated based on boringssl/include/openssl/ssl.h:6299:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6177:9
 else:
   let SSL_R_RENEGOTIATION_MISMATCH* = 202
-    ## Generated based on boringssl/include/openssl/ssl.h:6299:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6177:9
 when 203 is static:
   const SSL_R_REQUIRED_CIPHER_MISSING* = 203
-    ## Generated based on boringssl/include/openssl/ssl.h:6300:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6178:9
 else:
   let SSL_R_REQUIRED_CIPHER_MISSING* = 203
-    ## Generated based on boringssl/include/openssl/ssl.h:6300:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6178:9
 when 204 is static:
   const SSL_R_RESUMED_EMS_SESSION_WITHOUT_EMS_EXTENSION* = 204
-    ## Generated based on boringssl/include/openssl/ssl.h:6301:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6179:9
 else:
   let SSL_R_RESUMED_EMS_SESSION_WITHOUT_EMS_EXTENSION* = 204
-    ## Generated based on boringssl/include/openssl/ssl.h:6301:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6179:9
 when 205 is static:
   const SSL_R_RESUMED_NON_EMS_SESSION_WITH_EMS_EXTENSION* = 205
-    ## Generated based on boringssl/include/openssl/ssl.h:6302:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6180:9
 else:
   let SSL_R_RESUMED_NON_EMS_SESSION_WITH_EMS_EXTENSION* = 205
-    ## Generated based on boringssl/include/openssl/ssl.h:6302:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6180:9
 when 206 is static:
   const SSL_R_SCSV_RECEIVED_WHEN_RENEGOTIATING* = 206
-    ## Generated based on boringssl/include/openssl/ssl.h:6303:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6181:9
 else:
   let SSL_R_SCSV_RECEIVED_WHEN_RENEGOTIATING* = 206
-    ## Generated based on boringssl/include/openssl/ssl.h:6303:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6181:9
 when 207 is static:
   const SSL_R_SERVERHELLO_TLSEXT* = 207
-    ## Generated based on boringssl/include/openssl/ssl.h:6304:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6182:9
 else:
   let SSL_R_SERVERHELLO_TLSEXT* = 207
-    ## Generated based on boringssl/include/openssl/ssl.h:6304:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6182:9
 when 208 is static:
   const SSL_R_SESSION_ID_CONTEXT_UNINITIALIZED* = 208
-    ## Generated based on boringssl/include/openssl/ssl.h:6305:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6183:9
 else:
   let SSL_R_SESSION_ID_CONTEXT_UNINITIALIZED* = 208
-    ## Generated based on boringssl/include/openssl/ssl.h:6305:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6183:9
 when 209 is static:
   const SSL_R_SESSION_MAY_NOT_BE_CREATED* = 209
-    ## Generated based on boringssl/include/openssl/ssl.h:6306:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6184:9
 else:
   let SSL_R_SESSION_MAY_NOT_BE_CREATED* = 209
-    ## Generated based on boringssl/include/openssl/ssl.h:6306:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6184:9
 when 210 is static:
   const SSL_R_SIGNATURE_ALGORITHMS_EXTENSION_SENT_BY_SERVER* = 210
-    ## Generated based on boringssl/include/openssl/ssl.h:6307:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6185:9
 else:
   let SSL_R_SIGNATURE_ALGORITHMS_EXTENSION_SENT_BY_SERVER* = 210
-    ## Generated based on boringssl/include/openssl/ssl.h:6307:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6185:9
 when 211 is static:
   const SSL_R_SRTP_COULD_NOT_ALLOCATE_PROFILES* = 211
-    ## Generated based on boringssl/include/openssl/ssl.h:6308:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6186:9
 else:
   let SSL_R_SRTP_COULD_NOT_ALLOCATE_PROFILES* = 211
-    ## Generated based on boringssl/include/openssl/ssl.h:6308:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6186:9
 when 212 is static:
   const SSL_R_SRTP_UNKNOWN_PROTECTION_PROFILE* = 212
-    ## Generated based on boringssl/include/openssl/ssl.h:6309:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6187:9
 else:
   let SSL_R_SRTP_UNKNOWN_PROTECTION_PROFILE* = 212
-    ## Generated based on boringssl/include/openssl/ssl.h:6309:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6187:9
 when 213 is static:
   const SSL_R_SSL3_EXT_INVALID_SERVERNAME* = 213
-    ## Generated based on boringssl/include/openssl/ssl.h:6310:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6188:9
 else:
   let SSL_R_SSL3_EXT_INVALID_SERVERNAME* = 213
-    ## Generated based on boringssl/include/openssl/ssl.h:6310:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6188:9
 when 214 is static:
   const SSL_R_SSL_CTX_HAS_NO_DEFAULT_SSL_VERSION* = 214
-    ## Generated based on boringssl/include/openssl/ssl.h:6311:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6189:9
 else:
   let SSL_R_SSL_CTX_HAS_NO_DEFAULT_SSL_VERSION* = 214
-    ## Generated based on boringssl/include/openssl/ssl.h:6311:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6189:9
 when 215 is static:
   const SSL_R_SSL_HANDSHAKE_FAILURE* = 215
-    ## Generated based on boringssl/include/openssl/ssl.h:6312:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6190:9
 else:
   let SSL_R_SSL_HANDSHAKE_FAILURE* = 215
-    ## Generated based on boringssl/include/openssl/ssl.h:6312:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6190:9
 when 216 is static:
   const SSL_R_SSL_SESSION_ID_CONTEXT_TOO_LONG* = 216
-    ## Generated based on boringssl/include/openssl/ssl.h:6313:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6191:9
 else:
   let SSL_R_SSL_SESSION_ID_CONTEXT_TOO_LONG* = 216
-    ## Generated based on boringssl/include/openssl/ssl.h:6313:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6191:9
 when 217 is static:
   const SSL_R_TLS_PEER_DID_NOT_RESPOND_WITH_CERTIFICATE_LIST* = 217
-    ## Generated based on boringssl/include/openssl/ssl.h:6314:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6192:9
 else:
   let SSL_R_TLS_PEER_DID_NOT_RESPOND_WITH_CERTIFICATE_LIST* = 217
-    ## Generated based on boringssl/include/openssl/ssl.h:6314:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6192:9
 when 218 is static:
   const SSL_R_TLS_RSA_ENCRYPTED_VALUE_LENGTH_IS_WRONG* = 218
-    ## Generated based on boringssl/include/openssl/ssl.h:6315:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6193:9
 else:
   let SSL_R_TLS_RSA_ENCRYPTED_VALUE_LENGTH_IS_WRONG* = 218
-    ## Generated based on boringssl/include/openssl/ssl.h:6315:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6193:9
 when 219 is static:
   const SSL_R_TOO_MANY_EMPTY_FRAGMENTS* = 219
-    ## Generated based on boringssl/include/openssl/ssl.h:6316:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6194:9
 else:
   let SSL_R_TOO_MANY_EMPTY_FRAGMENTS* = 219
-    ## Generated based on boringssl/include/openssl/ssl.h:6316:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6194:9
 when 220 is static:
   const SSL_R_TOO_MANY_WARNING_ALERTS* = 220
-    ## Generated based on boringssl/include/openssl/ssl.h:6317:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6195:9
 else:
   let SSL_R_TOO_MANY_WARNING_ALERTS* = 220
-    ## Generated based on boringssl/include/openssl/ssl.h:6317:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6195:9
 when 221 is static:
   const SSL_R_UNABLE_TO_FIND_ECDH_PARAMETERS* = 221
-    ## Generated based on boringssl/include/openssl/ssl.h:6318:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6196:9
 else:
   let SSL_R_UNABLE_TO_FIND_ECDH_PARAMETERS* = 221
-    ## Generated based on boringssl/include/openssl/ssl.h:6318:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6196:9
 when 222 is static:
   const SSL_R_UNEXPECTED_EXTENSION* = 222
-    ## Generated based on boringssl/include/openssl/ssl.h:6319:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6197:9
 else:
   let SSL_R_UNEXPECTED_EXTENSION* = 222
-    ## Generated based on boringssl/include/openssl/ssl.h:6319:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6197:9
 when 223 is static:
   const SSL_R_UNEXPECTED_MESSAGE* = 223
-    ## Generated based on boringssl/include/openssl/ssl.h:6320:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6198:9
 else:
   let SSL_R_UNEXPECTED_MESSAGE* = 223
-    ## Generated based on boringssl/include/openssl/ssl.h:6320:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6198:9
 when 224 is static:
   const SSL_R_UNEXPECTED_OPERATOR_IN_GROUP* = 224
-    ## Generated based on boringssl/include/openssl/ssl.h:6321:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6199:9
 else:
   let SSL_R_UNEXPECTED_OPERATOR_IN_GROUP* = 224
-    ## Generated based on boringssl/include/openssl/ssl.h:6321:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6199:9
 when 225 is static:
   const SSL_R_UNEXPECTED_RECORD* = 225
-    ## Generated based on boringssl/include/openssl/ssl.h:6322:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6200:9
 else:
   let SSL_R_UNEXPECTED_RECORD* = 225
-    ## Generated based on boringssl/include/openssl/ssl.h:6322:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6200:9
 when 226 is static:
   const SSL_R_UNINITIALIZED* = 226
-    ## Generated based on boringssl/include/openssl/ssl.h:6323:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6201:9
 else:
   let SSL_R_UNINITIALIZED* = 226
-    ## Generated based on boringssl/include/openssl/ssl.h:6323:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6201:9
 when 227 is static:
   const SSL_R_UNKNOWN_ALERT_TYPE* = 227
-    ## Generated based on boringssl/include/openssl/ssl.h:6324:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6202:9
 else:
   let SSL_R_UNKNOWN_ALERT_TYPE* = 227
-    ## Generated based on boringssl/include/openssl/ssl.h:6324:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6202:9
 when 228 is static:
   const SSL_R_UNKNOWN_CERTIFICATE_TYPE* = 228
-    ## Generated based on boringssl/include/openssl/ssl.h:6325:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6203:9
 else:
   let SSL_R_UNKNOWN_CERTIFICATE_TYPE* = 228
-    ## Generated based on boringssl/include/openssl/ssl.h:6325:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6203:9
 when 229 is static:
   const SSL_R_UNKNOWN_CIPHER_RETURNED* = 229
-    ## Generated based on boringssl/include/openssl/ssl.h:6326:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6204:9
 else:
   let SSL_R_UNKNOWN_CIPHER_RETURNED* = 229
-    ## Generated based on boringssl/include/openssl/ssl.h:6326:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6204:9
 when 230 is static:
   const SSL_R_UNKNOWN_CIPHER_TYPE* = 230
-    ## Generated based on boringssl/include/openssl/ssl.h:6327:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6205:9
 else:
   let SSL_R_UNKNOWN_CIPHER_TYPE* = 230
-    ## Generated based on boringssl/include/openssl/ssl.h:6327:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6205:9
 when 231 is static:
   const SSL_R_UNKNOWN_DIGEST* = 231
-    ## Generated based on boringssl/include/openssl/ssl.h:6328:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6206:9
 else:
   let SSL_R_UNKNOWN_DIGEST* = 231
-    ## Generated based on boringssl/include/openssl/ssl.h:6328:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6206:9
 when 232 is static:
   const SSL_R_UNKNOWN_KEY_EXCHANGE_TYPE* = 232
-    ## Generated based on boringssl/include/openssl/ssl.h:6329:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6207:9
 else:
   let SSL_R_UNKNOWN_KEY_EXCHANGE_TYPE* = 232
-    ## Generated based on boringssl/include/openssl/ssl.h:6329:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6207:9
 when 233 is static:
   const SSL_R_UNKNOWN_PROTOCOL* = 233
-    ## Generated based on boringssl/include/openssl/ssl.h:6330:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6208:9
 else:
   let SSL_R_UNKNOWN_PROTOCOL* = 233
-    ## Generated based on boringssl/include/openssl/ssl.h:6330:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6208:9
 when 234 is static:
   const SSL_R_UNKNOWN_SSL_VERSION* = 234
-    ## Generated based on boringssl/include/openssl/ssl.h:6331:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6209:9
 else:
   let SSL_R_UNKNOWN_SSL_VERSION* = 234
-    ## Generated based on boringssl/include/openssl/ssl.h:6331:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6209:9
 when 235 is static:
   const SSL_R_UNKNOWN_STATE* = 235
-    ## Generated based on boringssl/include/openssl/ssl.h:6332:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6210:9
 else:
   let SSL_R_UNKNOWN_STATE* = 235
-    ## Generated based on boringssl/include/openssl/ssl.h:6332:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6210:9
 when 236 is static:
   const SSL_R_UNSAFE_LEGACY_RENEGOTIATION_DISABLED* = 236
-    ## Generated based on boringssl/include/openssl/ssl.h:6333:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6211:9
 else:
   let SSL_R_UNSAFE_LEGACY_RENEGOTIATION_DISABLED* = 236
-    ## Generated based on boringssl/include/openssl/ssl.h:6333:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6211:9
 when 237 is static:
   const SSL_R_UNSUPPORTED_CIPHER* = 237
-    ## Generated based on boringssl/include/openssl/ssl.h:6334:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6212:9
 else:
   let SSL_R_UNSUPPORTED_CIPHER* = 237
-    ## Generated based on boringssl/include/openssl/ssl.h:6334:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6212:9
 when 238 is static:
   const SSL_R_UNSUPPORTED_COMPRESSION_ALGORITHM* = 238
-    ## Generated based on boringssl/include/openssl/ssl.h:6335:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6213:9
 else:
   let SSL_R_UNSUPPORTED_COMPRESSION_ALGORITHM* = 238
-    ## Generated based on boringssl/include/openssl/ssl.h:6335:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6213:9
 when 239 is static:
   const SSL_R_UNSUPPORTED_ELLIPTIC_CURVE* = 239
-    ## Generated based on boringssl/include/openssl/ssl.h:6336:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6214:9
 else:
   let SSL_R_UNSUPPORTED_ELLIPTIC_CURVE* = 239
-    ## Generated based on boringssl/include/openssl/ssl.h:6336:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6214:9
 when 240 is static:
   const SSL_R_UNSUPPORTED_PROTOCOL* = 240
-    ## Generated based on boringssl/include/openssl/ssl.h:6337:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6215:9
 else:
   let SSL_R_UNSUPPORTED_PROTOCOL* = 240
-    ## Generated based on boringssl/include/openssl/ssl.h:6337:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6215:9
 when 241 is static:
   const SSL_R_WRONG_CERTIFICATE_TYPE* = 241
-    ## Generated based on boringssl/include/openssl/ssl.h:6338:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6216:9
 else:
   let SSL_R_WRONG_CERTIFICATE_TYPE* = 241
-    ## Generated based on boringssl/include/openssl/ssl.h:6338:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6216:9
 when 242 is static:
   const SSL_R_WRONG_CIPHER_RETURNED* = 242
-    ## Generated based on boringssl/include/openssl/ssl.h:6339:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6217:9
 else:
   let SSL_R_WRONG_CIPHER_RETURNED* = 242
-    ## Generated based on boringssl/include/openssl/ssl.h:6339:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6217:9
 when 243 is static:
   const SSL_R_WRONG_CURVE* = 243
-    ## Generated based on boringssl/include/openssl/ssl.h:6340:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6218:9
 else:
   let SSL_R_WRONG_CURVE* = 243
-    ## Generated based on boringssl/include/openssl/ssl.h:6340:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6218:9
 when 244 is static:
   const SSL_R_WRONG_MESSAGE_TYPE* = 244
-    ## Generated based on boringssl/include/openssl/ssl.h:6341:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6219:9
 else:
   let SSL_R_WRONG_MESSAGE_TYPE* = 244
-    ## Generated based on boringssl/include/openssl/ssl.h:6341:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6219:9
 when 245 is static:
   const SSL_R_WRONG_SIGNATURE_TYPE* = 245
-    ## Generated based on boringssl/include/openssl/ssl.h:6342:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6220:9
 else:
   let SSL_R_WRONG_SIGNATURE_TYPE* = 245
-    ## Generated based on boringssl/include/openssl/ssl.h:6342:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6220:9
 when 246 is static:
   const SSL_R_WRONG_SSL_VERSION* = 246
-    ## Generated based on boringssl/include/openssl/ssl.h:6343:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6221:9
 else:
   let SSL_R_WRONG_SSL_VERSION* = 246
-    ## Generated based on boringssl/include/openssl/ssl.h:6343:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6221:9
 when 247 is static:
   const SSL_R_WRONG_VERSION_NUMBER* = 247
-    ## Generated based on boringssl/include/openssl/ssl.h:6344:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6222:9
 else:
   let SSL_R_WRONG_VERSION_NUMBER* = 247
-    ## Generated based on boringssl/include/openssl/ssl.h:6344:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6222:9
 when 248 is static:
   const SSL_R_X509_LIB* = 248
-    ## Generated based on boringssl/include/openssl/ssl.h:6345:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6223:9
 else:
-  let SSL_R_X509_LIB* = 248 ## Generated based on boringssl/include/openssl/ssl.h:6345:9
+  let SSL_R_X509_LIB* = 248 ## Generated based on boringssl/include/openssl/ssl.h:6223:9
 when 249 is static:
   const SSL_R_X509_VERIFICATION_SETUP_PROBLEMS* = 249
-    ## Generated based on boringssl/include/openssl/ssl.h:6346:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6224:9
 else:
   let SSL_R_X509_VERIFICATION_SETUP_PROBLEMS* = 249
-    ## Generated based on boringssl/include/openssl/ssl.h:6346:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6224:9
 when 250 is static:
   const SSL_R_SHUTDOWN_WHILE_IN_INIT* = 250
-    ## Generated based on boringssl/include/openssl/ssl.h:6347:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6225:9
 else:
   let SSL_R_SHUTDOWN_WHILE_IN_INIT* = 250
-    ## Generated based on boringssl/include/openssl/ssl.h:6347:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6225:9
 when 251 is static:
   const SSL_R_INVALID_OUTER_RECORD_TYPE* = 251
-    ## Generated based on boringssl/include/openssl/ssl.h:6348:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6226:9
 else:
   let SSL_R_INVALID_OUTER_RECORD_TYPE* = 251
-    ## Generated based on boringssl/include/openssl/ssl.h:6348:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6226:9
 when 252 is static:
   const SSL_R_UNSUPPORTED_PROTOCOL_FOR_CUSTOM_KEY* = 252
-    ## Generated based on boringssl/include/openssl/ssl.h:6349:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6227:9
 else:
   let SSL_R_UNSUPPORTED_PROTOCOL_FOR_CUSTOM_KEY* = 252
-    ## Generated based on boringssl/include/openssl/ssl.h:6349:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6227:9
 when 253 is static:
   const SSL_R_NO_COMMON_SIGNATURE_ALGORITHMS* = 253
-    ## Generated based on boringssl/include/openssl/ssl.h:6350:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6228:9
 else:
   let SSL_R_NO_COMMON_SIGNATURE_ALGORITHMS* = 253
-    ## Generated based on boringssl/include/openssl/ssl.h:6350:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6228:9
 when 254 is static:
   const SSL_R_DOWNGRADE_DETECTED* = 254
-    ## Generated based on boringssl/include/openssl/ssl.h:6351:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6229:9
 else:
   let SSL_R_DOWNGRADE_DETECTED* = 254
-    ## Generated based on boringssl/include/openssl/ssl.h:6351:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6229:9
 when 255 is static:
   const SSL_R_EXCESS_HANDSHAKE_DATA* = 255
-    ## Generated based on boringssl/include/openssl/ssl.h:6352:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6230:9
 else:
   let SSL_R_EXCESS_HANDSHAKE_DATA* = 255
-    ## Generated based on boringssl/include/openssl/ssl.h:6352:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6230:9
 when 256 is static:
   const SSL_R_INVALID_COMPRESSION_LIST* = 256
-    ## Generated based on boringssl/include/openssl/ssl.h:6353:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6231:9
 else:
   let SSL_R_INVALID_COMPRESSION_LIST* = 256
-    ## Generated based on boringssl/include/openssl/ssl.h:6353:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6231:9
 when 257 is static:
   const SSL_R_DUPLICATE_EXTENSION* = 257
-    ## Generated based on boringssl/include/openssl/ssl.h:6354:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6232:9
 else:
   let SSL_R_DUPLICATE_EXTENSION* = 257
-    ## Generated based on boringssl/include/openssl/ssl.h:6354:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6232:9
 when 258 is static:
   const SSL_R_MISSING_KEY_SHARE* = 258
-    ## Generated based on boringssl/include/openssl/ssl.h:6355:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6233:9
 else:
   let SSL_R_MISSING_KEY_SHARE* = 258
-    ## Generated based on boringssl/include/openssl/ssl.h:6355:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6233:9
 when 259 is static:
   const SSL_R_INVALID_ALPN_PROTOCOL* = 259
-    ## Generated based on boringssl/include/openssl/ssl.h:6356:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6234:9
 else:
   let SSL_R_INVALID_ALPN_PROTOCOL* = 259
-    ## Generated based on boringssl/include/openssl/ssl.h:6356:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6234:9
 when 260 is static:
   const SSL_R_TOO_MANY_KEY_UPDATES* = 260
-    ## Generated based on boringssl/include/openssl/ssl.h:6357:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6235:9
 else:
   let SSL_R_TOO_MANY_KEY_UPDATES* = 260
-    ## Generated based on boringssl/include/openssl/ssl.h:6357:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6235:9
 when 261 is static:
   const SSL_R_BLOCK_CIPHER_PAD_IS_WRONG* = 261
-    ## Generated based on boringssl/include/openssl/ssl.h:6358:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6236:9
 else:
   let SSL_R_BLOCK_CIPHER_PAD_IS_WRONG* = 261
-    ## Generated based on boringssl/include/openssl/ssl.h:6358:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6236:9
 when 262 is static:
   const SSL_R_NO_CIPHERS_SPECIFIED* = 262
-    ## Generated based on boringssl/include/openssl/ssl.h:6359:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6237:9
 else:
   let SSL_R_NO_CIPHERS_SPECIFIED* = 262
-    ## Generated based on boringssl/include/openssl/ssl.h:6359:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6237:9
 when 263 is static:
   const SSL_R_RENEGOTIATION_EMS_MISMATCH* = 263
-    ## Generated based on boringssl/include/openssl/ssl.h:6360:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6238:9
 else:
   let SSL_R_RENEGOTIATION_EMS_MISMATCH* = 263
-    ## Generated based on boringssl/include/openssl/ssl.h:6360:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6238:9
 when 264 is static:
   const SSL_R_DUPLICATE_KEY_SHARE* = 264
-    ## Generated based on boringssl/include/openssl/ssl.h:6361:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6239:9
 else:
   let SSL_R_DUPLICATE_KEY_SHARE* = 264
-    ## Generated based on boringssl/include/openssl/ssl.h:6361:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6239:9
 when 265 is static:
   const SSL_R_NO_GROUPS_SPECIFIED* = 265
-    ## Generated based on boringssl/include/openssl/ssl.h:6362:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6240:9
 else:
   let SSL_R_NO_GROUPS_SPECIFIED* = 265
-    ## Generated based on boringssl/include/openssl/ssl.h:6362:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6240:9
 when 266 is static:
   const SSL_R_NO_SHARED_GROUP* = 266
-    ## Generated based on boringssl/include/openssl/ssl.h:6363:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6241:9
 else:
   let SSL_R_NO_SHARED_GROUP* = 266
-    ## Generated based on boringssl/include/openssl/ssl.h:6363:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6241:9
 when 267 is static:
   const SSL_R_PRE_SHARED_KEY_MUST_BE_LAST* = 267
-    ## Generated based on boringssl/include/openssl/ssl.h:6364:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6242:9
 else:
   let SSL_R_PRE_SHARED_KEY_MUST_BE_LAST* = 267
-    ## Generated based on boringssl/include/openssl/ssl.h:6364:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6242:9
 when 268 is static:
   const SSL_R_OLD_SESSION_PRF_HASH_MISMATCH* = 268
-    ## Generated based on boringssl/include/openssl/ssl.h:6365:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6243:9
 else:
   let SSL_R_OLD_SESSION_PRF_HASH_MISMATCH* = 268
-    ## Generated based on boringssl/include/openssl/ssl.h:6365:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6243:9
 when 269 is static:
   const SSL_R_INVALID_SCT_LIST* = 269
-    ## Generated based on boringssl/include/openssl/ssl.h:6366:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6244:9
 else:
   let SSL_R_INVALID_SCT_LIST* = 269
-    ## Generated based on boringssl/include/openssl/ssl.h:6366:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6244:9
 when 270 is static:
   const SSL_R_TOO_MUCH_SKIPPED_EARLY_DATA* = 270
-    ## Generated based on boringssl/include/openssl/ssl.h:6367:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6245:9
 else:
   let SSL_R_TOO_MUCH_SKIPPED_EARLY_DATA* = 270
-    ## Generated based on boringssl/include/openssl/ssl.h:6367:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6245:9
 when 271 is static:
   const SSL_R_PSK_IDENTITY_BINDER_COUNT_MISMATCH* = 271
-    ## Generated based on boringssl/include/openssl/ssl.h:6368:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6246:9
 else:
   let SSL_R_PSK_IDENTITY_BINDER_COUNT_MISMATCH* = 271
-    ## Generated based on boringssl/include/openssl/ssl.h:6368:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6246:9
 when 272 is static:
   const SSL_R_CANNOT_PARSE_LEAF_CERT* = 272
-    ## Generated based on boringssl/include/openssl/ssl.h:6369:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6247:9
 else:
   let SSL_R_CANNOT_PARSE_LEAF_CERT* = 272
-    ## Generated based on boringssl/include/openssl/ssl.h:6369:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6247:9
 when 273 is static:
   const SSL_R_SERVER_CERT_CHANGED* = 273
-    ## Generated based on boringssl/include/openssl/ssl.h:6370:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6248:9
 else:
   let SSL_R_SERVER_CERT_CHANGED* = 273
-    ## Generated based on boringssl/include/openssl/ssl.h:6370:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6248:9
 when 274 is static:
   const SSL_R_CERTIFICATE_AND_PRIVATE_KEY_MISMATCH* = 274
-    ## Generated based on boringssl/include/openssl/ssl.h:6371:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6249:9
 else:
   let SSL_R_CERTIFICATE_AND_PRIVATE_KEY_MISMATCH* = 274
-    ## Generated based on boringssl/include/openssl/ssl.h:6371:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6249:9
 when 275 is static:
   const SSL_R_CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD* = 275
-    ## Generated based on boringssl/include/openssl/ssl.h:6372:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6250:9
 else:
   let SSL_R_CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD* = 275
-    ## Generated based on boringssl/include/openssl/ssl.h:6372:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6250:9
 when 276 is static:
   const SSL_R_TICKET_ENCRYPTION_FAILED* = 276
-    ## Generated based on boringssl/include/openssl/ssl.h:6373:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6251:9
 else:
   let SSL_R_TICKET_ENCRYPTION_FAILED* = 276
-    ## Generated based on boringssl/include/openssl/ssl.h:6373:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6251:9
 when 277 is static:
   const SSL_R_ALPN_MISMATCH_ON_EARLY_DATA* = 277
-    ## Generated based on boringssl/include/openssl/ssl.h:6374:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6252:9
 else:
   let SSL_R_ALPN_MISMATCH_ON_EARLY_DATA* = 277
-    ## Generated based on boringssl/include/openssl/ssl.h:6374:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6252:9
 when 278 is static:
   const SSL_R_WRONG_VERSION_ON_EARLY_DATA* = 278
-    ## Generated based on boringssl/include/openssl/ssl.h:6375:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6253:9
 else:
   let SSL_R_WRONG_VERSION_ON_EARLY_DATA* = 278
-    ## Generated based on boringssl/include/openssl/ssl.h:6375:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6253:9
 when 279 is static:
   const SSL_R_UNEXPECTED_EXTENSION_ON_EARLY_DATA* = 279
-    ## Generated based on boringssl/include/openssl/ssl.h:6376:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6254:9
 else:
   let SSL_R_UNEXPECTED_EXTENSION_ON_EARLY_DATA* = 279
-    ## Generated based on boringssl/include/openssl/ssl.h:6376:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6254:9
 when 280 is static:
   const SSL_R_NO_SUPPORTED_VERSIONS_ENABLED* = 280
-    ## Generated based on boringssl/include/openssl/ssl.h:6377:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6255:9
 else:
   let SSL_R_NO_SUPPORTED_VERSIONS_ENABLED* = 280
-    ## Generated based on boringssl/include/openssl/ssl.h:6377:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6255:9
 when 282 is static:
   const SSL_R_EMPTY_HELLO_RETRY_REQUEST* = 282
-    ## Generated based on boringssl/include/openssl/ssl.h:6378:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6256:9
 else:
   let SSL_R_EMPTY_HELLO_RETRY_REQUEST* = 282
-    ## Generated based on boringssl/include/openssl/ssl.h:6378:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6256:9
 when 283 is static:
   const SSL_R_EARLY_DATA_NOT_IN_USE* = 283
-    ## Generated based on boringssl/include/openssl/ssl.h:6379:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6257:9
 else:
   let SSL_R_EARLY_DATA_NOT_IN_USE* = 283
-    ## Generated based on boringssl/include/openssl/ssl.h:6379:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6257:9
 when 284 is static:
   const SSL_R_HANDSHAKE_NOT_COMPLETE* = 284
-    ## Generated based on boringssl/include/openssl/ssl.h:6380:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6258:9
 else:
   let SSL_R_HANDSHAKE_NOT_COMPLETE* = 284
-    ## Generated based on boringssl/include/openssl/ssl.h:6380:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6258:9
 when 285 is static:
   const SSL_R_NEGOTIATED_TB_WITHOUT_EMS_OR_RI* = 285
-    ## Generated based on boringssl/include/openssl/ssl.h:6381:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6259:9
 else:
   let SSL_R_NEGOTIATED_TB_WITHOUT_EMS_OR_RI* = 285
-    ## Generated based on boringssl/include/openssl/ssl.h:6381:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6259:9
 when 286 is static:
   const SSL_R_SERVER_ECHOED_INVALID_SESSION_ID* = 286
-    ## Generated based on boringssl/include/openssl/ssl.h:6382:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6260:9
 else:
   let SSL_R_SERVER_ECHOED_INVALID_SESSION_ID* = 286
-    ## Generated based on boringssl/include/openssl/ssl.h:6382:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6260:9
 when 287 is static:
   const SSL_R_PRIVATE_KEY_OPERATION_FAILED* = 287
-    ## Generated based on boringssl/include/openssl/ssl.h:6383:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6261:9
 else:
   let SSL_R_PRIVATE_KEY_OPERATION_FAILED* = 287
-    ## Generated based on boringssl/include/openssl/ssl.h:6383:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6261:9
 when 288 is static:
   const SSL_R_SECOND_SERVERHELLO_VERSION_MISMATCH* = 288
-    ## Generated based on boringssl/include/openssl/ssl.h:6384:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6262:9
 else:
   let SSL_R_SECOND_SERVERHELLO_VERSION_MISMATCH* = 288
-    ## Generated based on boringssl/include/openssl/ssl.h:6384:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6262:9
 when 289 is static:
   const SSL_R_OCSP_CB_ERROR* = 289
-    ## Generated based on boringssl/include/openssl/ssl.h:6385:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6263:9
 else:
   let SSL_R_OCSP_CB_ERROR* = 289
-    ## Generated based on boringssl/include/openssl/ssl.h:6385:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6263:9
 when 290 is static:
   const SSL_R_SSL_SESSION_ID_TOO_LONG* = 290
-    ## Generated based on boringssl/include/openssl/ssl.h:6386:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6264:9
 else:
   let SSL_R_SSL_SESSION_ID_TOO_LONG* = 290
-    ## Generated based on boringssl/include/openssl/ssl.h:6386:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6264:9
 when 291 is static:
   const SSL_R_APPLICATION_DATA_ON_SHUTDOWN* = 291
-    ## Generated based on boringssl/include/openssl/ssl.h:6387:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6265:9
 else:
   let SSL_R_APPLICATION_DATA_ON_SHUTDOWN* = 291
-    ## Generated based on boringssl/include/openssl/ssl.h:6387:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6265:9
 when 292 is static:
   const SSL_R_CERT_DECOMPRESSION_FAILED* = 292
-    ## Generated based on boringssl/include/openssl/ssl.h:6388:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6266:9
 else:
   let SSL_R_CERT_DECOMPRESSION_FAILED* = 292
-    ## Generated based on boringssl/include/openssl/ssl.h:6388:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6266:9
 when 293 is static:
   const SSL_R_UNCOMPRESSED_CERT_TOO_LARGE* = 293
-    ## Generated based on boringssl/include/openssl/ssl.h:6389:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6267:9
 else:
   let SSL_R_UNCOMPRESSED_CERT_TOO_LARGE* = 293
-    ## Generated based on boringssl/include/openssl/ssl.h:6389:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6267:9
 when 294 is static:
   const SSL_R_UNKNOWN_CERT_COMPRESSION_ALG* = 294
-    ## Generated based on boringssl/include/openssl/ssl.h:6390:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6268:9
 else:
   let SSL_R_UNKNOWN_CERT_COMPRESSION_ALG* = 294
-    ## Generated based on boringssl/include/openssl/ssl.h:6390:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6268:9
 when 295 is static:
   const SSL_R_INVALID_SIGNATURE_ALGORITHM* = 295
-    ## Generated based on boringssl/include/openssl/ssl.h:6391:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6269:9
 else:
   let SSL_R_INVALID_SIGNATURE_ALGORITHM* = 295
-    ## Generated based on boringssl/include/openssl/ssl.h:6391:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6269:9
 when 296 is static:
   const SSL_R_DUPLICATE_SIGNATURE_ALGORITHM* = 296
-    ## Generated based on boringssl/include/openssl/ssl.h:6392:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6270:9
 else:
   let SSL_R_DUPLICATE_SIGNATURE_ALGORITHM* = 296
-    ## Generated based on boringssl/include/openssl/ssl.h:6392:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6270:9
 when 297 is static:
   const SSL_R_TLS13_DOWNGRADE* = 297
-    ## Generated based on boringssl/include/openssl/ssl.h:6393:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6271:9
 else:
   let SSL_R_TLS13_DOWNGRADE* = 297
-    ## Generated based on boringssl/include/openssl/ssl.h:6393:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6271:9
 when 298 is static:
   const SSL_R_QUIC_INTERNAL_ERROR* = 298
-    ## Generated based on boringssl/include/openssl/ssl.h:6394:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6272:9
 else:
   let SSL_R_QUIC_INTERNAL_ERROR* = 298
-    ## Generated based on boringssl/include/openssl/ssl.h:6394:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6272:9
 when 299 is static:
   const SSL_R_WRONG_ENCRYPTION_LEVEL_RECEIVED* = 299
-    ## Generated based on boringssl/include/openssl/ssl.h:6395:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6273:9
 else:
   let SSL_R_WRONG_ENCRYPTION_LEVEL_RECEIVED* = 299
-    ## Generated based on boringssl/include/openssl/ssl.h:6395:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6273:9
 when 300 is static:
   const SSL_R_TOO_MUCH_READ_EARLY_DATA* = 300
-    ## Generated based on boringssl/include/openssl/ssl.h:6396:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6274:9
 else:
   let SSL_R_TOO_MUCH_READ_EARLY_DATA* = 300
-    ## Generated based on boringssl/include/openssl/ssl.h:6396:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6274:9
 when 301 is static:
   const SSL_R_INVALID_DELEGATED_CREDENTIAL* = 301
-    ## Generated based on boringssl/include/openssl/ssl.h:6397:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6275:9
 else:
   let SSL_R_INVALID_DELEGATED_CREDENTIAL* = 301
-    ## Generated based on boringssl/include/openssl/ssl.h:6397:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6275:9
 when 302 is static:
   const SSL_R_KEY_USAGE_BIT_INCORRECT* = 302
-    ## Generated based on boringssl/include/openssl/ssl.h:6398:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6276:9
 else:
   let SSL_R_KEY_USAGE_BIT_INCORRECT* = 302
-    ## Generated based on boringssl/include/openssl/ssl.h:6398:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6276:9
 when 303 is static:
   const SSL_R_INCONSISTENT_CLIENT_HELLO* = 303
-    ## Generated based on boringssl/include/openssl/ssl.h:6399:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6277:9
 else:
   let SSL_R_INCONSISTENT_CLIENT_HELLO* = 303
-    ## Generated based on boringssl/include/openssl/ssl.h:6399:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6277:9
 when 304 is static:
   const SSL_R_CIPHER_MISMATCH_ON_EARLY_DATA* = 304
-    ## Generated based on boringssl/include/openssl/ssl.h:6400:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6278:9
 else:
   let SSL_R_CIPHER_MISMATCH_ON_EARLY_DATA* = 304
-    ## Generated based on boringssl/include/openssl/ssl.h:6400:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6278:9
 when 305 is static:
   const SSL_R_QUIC_TRANSPORT_PARAMETERS_MISCONFIGURED* = 305
-    ## Generated based on boringssl/include/openssl/ssl.h:6401:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6279:9
 else:
   let SSL_R_QUIC_TRANSPORT_PARAMETERS_MISCONFIGURED* = 305
-    ## Generated based on boringssl/include/openssl/ssl.h:6401:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6279:9
 when 306 is static:
   const SSL_R_UNEXPECTED_COMPATIBILITY_MODE* = 306
-    ## Generated based on boringssl/include/openssl/ssl.h:6402:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6280:9
 else:
   let SSL_R_UNEXPECTED_COMPATIBILITY_MODE* = 306
-    ## Generated based on boringssl/include/openssl/ssl.h:6402:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6280:9
 when 307 is static:
   const SSL_R_NO_APPLICATION_PROTOCOL* = 307
-    ## Generated based on boringssl/include/openssl/ssl.h:6403:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6281:9
 else:
   let SSL_R_NO_APPLICATION_PROTOCOL* = 307
-    ## Generated based on boringssl/include/openssl/ssl.h:6403:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6281:9
 when 308 is static:
   const SSL_R_NEGOTIATED_ALPS_WITHOUT_ALPN* = 308
-    ## Generated based on boringssl/include/openssl/ssl.h:6404:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6282:9
 else:
   let SSL_R_NEGOTIATED_ALPS_WITHOUT_ALPN* = 308
-    ## Generated based on boringssl/include/openssl/ssl.h:6404:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6282:9
 when 309 is static:
   const SSL_R_ALPS_MISMATCH_ON_EARLY_DATA* = 309
-    ## Generated based on boringssl/include/openssl/ssl.h:6405:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6283:9
 else:
   let SSL_R_ALPS_MISMATCH_ON_EARLY_DATA* = 309
-    ## Generated based on boringssl/include/openssl/ssl.h:6405:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6283:9
 when 310 is static:
   const SSL_R_ECH_SERVER_CONFIG_AND_PRIVATE_KEY_MISMATCH* = 310
-    ## Generated based on boringssl/include/openssl/ssl.h:6406:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6284:9
 else:
   let SSL_R_ECH_SERVER_CONFIG_AND_PRIVATE_KEY_MISMATCH* = 310
-    ## Generated based on boringssl/include/openssl/ssl.h:6406:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6284:9
 when 311 is static:
   const SSL_R_ECH_SERVER_CONFIG_UNSUPPORTED_EXTENSION* = 311
-    ## Generated based on boringssl/include/openssl/ssl.h:6407:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6285:9
 else:
   let SSL_R_ECH_SERVER_CONFIG_UNSUPPORTED_EXTENSION* = 311
-    ## Generated based on boringssl/include/openssl/ssl.h:6407:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6285:9
 when 312 is static:
   const SSL_R_UNSUPPORTED_ECH_SERVER_CONFIG* = 312
-    ## Generated based on boringssl/include/openssl/ssl.h:6408:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6286:9
 else:
   let SSL_R_UNSUPPORTED_ECH_SERVER_CONFIG* = 312
-    ## Generated based on boringssl/include/openssl/ssl.h:6408:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6286:9
 when 313 is static:
   const SSL_R_ECH_SERVER_WOULD_HAVE_NO_RETRY_CONFIGS* = 313
-    ## Generated based on boringssl/include/openssl/ssl.h:6409:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6287:9
 else:
   let SSL_R_ECH_SERVER_WOULD_HAVE_NO_RETRY_CONFIGS* = 313
-    ## Generated based on boringssl/include/openssl/ssl.h:6409:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6287:9
 when 314 is static:
   const SSL_R_INVALID_CLIENT_HELLO_INNER* = 314
-    ## Generated based on boringssl/include/openssl/ssl.h:6410:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6288:9
 else:
   let SSL_R_INVALID_CLIENT_HELLO_INNER* = 314
-    ## Generated based on boringssl/include/openssl/ssl.h:6410:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6288:9
 when 315 is static:
   const SSL_R_INVALID_ALPN_PROTOCOL_LIST* = 315
-    ## Generated based on boringssl/include/openssl/ssl.h:6411:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6289:9
 else:
   let SSL_R_INVALID_ALPN_PROTOCOL_LIST* = 315
-    ## Generated based on boringssl/include/openssl/ssl.h:6411:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6289:9
 when 316 is static:
   const SSL_R_COULD_NOT_PARSE_HINTS* = 316
-    ## Generated based on boringssl/include/openssl/ssl.h:6412:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6290:9
 else:
   let SSL_R_COULD_NOT_PARSE_HINTS* = 316
-    ## Generated based on boringssl/include/openssl/ssl.h:6412:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6290:9
 when 317 is static:
   const SSL_R_INVALID_ECH_PUBLIC_NAME* = 317
-    ## Generated based on boringssl/include/openssl/ssl.h:6413:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6291:9
 else:
   let SSL_R_INVALID_ECH_PUBLIC_NAME* = 317
-    ## Generated based on boringssl/include/openssl/ssl.h:6413:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6291:9
 when 318 is static:
   const SSL_R_INVALID_ECH_CONFIG_LIST* = 318
-    ## Generated based on boringssl/include/openssl/ssl.h:6414:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6292:9
 else:
   let SSL_R_INVALID_ECH_CONFIG_LIST* = 318
-    ## Generated based on boringssl/include/openssl/ssl.h:6414:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6292:9
 when 319 is static:
   const SSL_R_ECH_REJECTED* = 319
-    ## Generated based on boringssl/include/openssl/ssl.h:6415:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6293:9
 else:
   let SSL_R_ECH_REJECTED* = 319
-    ## Generated based on boringssl/include/openssl/ssl.h:6415:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6293:9
 when 320 is static:
   const SSL_R_INVALID_OUTER_EXTENSION* = 320
-    ## Generated based on boringssl/include/openssl/ssl.h:6416:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6294:9
 else:
   let SSL_R_INVALID_OUTER_EXTENSION* = 320
-    ## Generated based on boringssl/include/openssl/ssl.h:6416:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6294:9
 when 321 is static:
   const SSL_R_INCONSISTENT_ECH_NEGOTIATION* = 321
-    ## Generated based on boringssl/include/openssl/ssl.h:6417:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6295:9
 else:
   let SSL_R_INCONSISTENT_ECH_NEGOTIATION* = 321
-    ## Generated based on boringssl/include/openssl/ssl.h:6417:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6295:9
 when 322 is static:
   const SSL_R_INVALID_ALPS_CODEPOINT* = 322
-    ## Generated based on boringssl/include/openssl/ssl.h:6418:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6296:9
 else:
   let SSL_R_INVALID_ALPS_CODEPOINT* = 322
-    ## Generated based on boringssl/include/openssl/ssl.h:6418:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6296:9
 when 323 is static:
   const SSL_R_NO_MATCHING_ISSUER* = 323
-    ## Generated based on boringssl/include/openssl/ssl.h:6419:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6297:9
 else:
   let SSL_R_NO_MATCHING_ISSUER* = 323
-    ## Generated based on boringssl/include/openssl/ssl.h:6419:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6297:9
 when 324 is static:
   const SSL_R_INVALID_SPAKE2PLUSV1_VALUE* = 324
-    ## Generated based on boringssl/include/openssl/ssl.h:6420:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6298:9
 else:
   let SSL_R_INVALID_SPAKE2PLUSV1_VALUE* = 324
-    ## Generated based on boringssl/include/openssl/ssl.h:6420:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6298:9
 when 325 is static:
   const SSL_R_PAKE_EXHAUSTED* = 325
-    ## Generated based on boringssl/include/openssl/ssl.h:6421:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6299:9
 else:
   let SSL_R_PAKE_EXHAUSTED* = 325
-    ## Generated based on boringssl/include/openssl/ssl.h:6421:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6299:9
 when 326 is static:
   const SSL_R_PEER_PAKE_MISMATCH* = 326
-    ## Generated based on boringssl/include/openssl/ssl.h:6422:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6300:9
 else:
   let SSL_R_PEER_PAKE_MISMATCH* = 326
-    ## Generated based on boringssl/include/openssl/ssl.h:6422:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6300:9
 when 327 is static:
   const SSL_R_UNSUPPORTED_CREDENTIAL_LIST* = 327
-    ## Generated based on boringssl/include/openssl/ssl.h:6423:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6301:9
 else:
   let SSL_R_UNSUPPORTED_CREDENTIAL_LIST* = 327
-    ## Generated based on boringssl/include/openssl/ssl.h:6423:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6301:9
 when 328 is static:
   const SSL_R_INVALID_TRUST_ANCHOR_LIST* = 328
-    ## Generated based on boringssl/include/openssl/ssl.h:6424:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6302:9
 else:
   let SSL_R_INVALID_TRUST_ANCHOR_LIST* = 328
-    ## Generated based on boringssl/include/openssl/ssl.h:6424:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6302:9
 when 329 is static:
   const SSL_R_INVALID_CERTIFICATE_PROPERTY_LIST* = 329
-    ## Generated based on boringssl/include/openssl/ssl.h:6425:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6303:9
 else:
   let SSL_R_INVALID_CERTIFICATE_PROPERTY_LIST* = 329
-    ## Generated based on boringssl/include/openssl/ssl.h:6425:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6303:9
 when 330 is static:
   const SSL_R_DUPLICATE_GROUP* = 330
-    ## Generated based on boringssl/include/openssl/ssl.h:6426:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6304:9
 else:
   let SSL_R_DUPLICATE_GROUP* = 330
-    ## Generated based on boringssl/include/openssl/ssl.h:6426:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6304:9
 when 331 is static:
   const SSL_R_INVALID_PSK_FOR_CONNECTION* = 331
-    ## Generated based on boringssl/include/openssl/ssl.h:6427:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6305:9
 else:
   let SSL_R_INVALID_PSK_FOR_CONNECTION* = 331
-    ## Generated based on boringssl/include/openssl/ssl.h:6427:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6305:9
 when 332 is static:
   const SSL_R_NO_SUPPORTED_PSK_MODE* = 332
-    ## Generated based on boringssl/include/openssl/ssl.h:6428:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6306:9
 else:
   let SSL_R_NO_SUPPORTED_PSK_MODE* = 332
-    ## Generated based on boringssl/include/openssl/ssl.h:6428:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6306:9
 when 333 is static:
   const SSL_R_INVALID_CERT_TYPES_LIST* = 333
-    ## Generated based on boringssl/include/openssl/ssl.h:6429:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6307:9
 else:
   let SSL_R_INVALID_CERT_TYPES_LIST* = 333
-    ## Generated based on boringssl/include/openssl/ssl.h:6429:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6307:9
 when 334 is static:
   const SSL_R_UNSUPPORTED_CERTIFICATE* = 334
-    ## Generated based on boringssl/include/openssl/ssl.h:6430:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6308:9
 else:
   let SSL_R_UNSUPPORTED_CERTIFICATE* = 334
-    ## Generated based on boringssl/include/openssl/ssl.h:6430:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6308:9
 when 335 is static:
   const SSL_R_MISSING_KEY* = 335
-    ## Generated based on boringssl/include/openssl/ssl.h:6431:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6309:9
 else:
   let SSL_R_MISSING_KEY* = 335
-    ## Generated based on boringssl/include/openssl/ssl.h:6431:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6309:9
 when 336 is static:
   const SSL_R_INVALID_RAW_PUBLIC_KEY* = 336
-    ## Generated based on boringssl/include/openssl/ssl.h:6432:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6310:9
 else:
   let SSL_R_INVALID_RAW_PUBLIC_KEY* = 336
-    ## Generated based on boringssl/include/openssl/ssl.h:6432:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6310:9
 when 337 is static:
   const SSL_R_UNUSABLE_ECH_CONFIG_LIST* = 337
-    ## Generated based on boringssl/include/openssl/ssl.h:6433:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6311:9
 else:
   let SSL_R_UNUSABLE_ECH_CONFIG_LIST* = 337
-    ## Generated based on boringssl/include/openssl/ssl.h:6433:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6311:9
 when 338 is static:
   const SSL_R_INVALID_CIPHER_FLAGS* = 338
-    ## Generated based on boringssl/include/openssl/ssl.h:6434:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6312:9
 else:
   let SSL_R_INVALID_CIPHER_FLAGS* = 338
-    ## Generated based on boringssl/include/openssl/ssl.h:6434:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6312:9
 when 339 is static:
   const SSL_R_DUPLICATE_CIPHER* = 339
-    ## Generated based on boringssl/include/openssl/ssl.h:6435:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6313:9
 else:
   let SSL_R_DUPLICATE_CIPHER* = 339
-    ## Generated based on boringssl/include/openssl/ssl.h:6435:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6313:9
 when 340 is static:
   const SSL_R_INVALID_TRUST_ANCHOR_ID* = 340
-    ## Generated based on boringssl/include/openssl/ssl.h:6436:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6314:9
 else:
   let SSL_R_INVALID_TRUST_ANCHOR_ID* = 340
-    ## Generated based on boringssl/include/openssl/ssl.h:6436:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6314:9
 when 1000 is static:
   const SSL_R_SSLV3_ALERT_CLOSE_NOTIFY* = 1000
-    ## Generated based on boringssl/include/openssl/ssl.h:6437:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6315:9
 else:
   let SSL_R_SSLV3_ALERT_CLOSE_NOTIFY* = 1000
-    ## Generated based on boringssl/include/openssl/ssl.h:6437:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6315:9
 when 1010 is static:
   const SSL_R_SSLV3_ALERT_UNEXPECTED_MESSAGE* = 1010
-    ## Generated based on boringssl/include/openssl/ssl.h:6438:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6316:9
 else:
   let SSL_R_SSLV3_ALERT_UNEXPECTED_MESSAGE* = 1010
-    ## Generated based on boringssl/include/openssl/ssl.h:6438:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6316:9
 when 1020 is static:
   const SSL_R_SSLV3_ALERT_BAD_RECORD_MAC* = 1020
-    ## Generated based on boringssl/include/openssl/ssl.h:6439:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6317:9
 else:
   let SSL_R_SSLV3_ALERT_BAD_RECORD_MAC* = 1020
-    ## Generated based on boringssl/include/openssl/ssl.h:6439:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6317:9
 when 1021 is static:
   const SSL_R_TLSV1_ALERT_DECRYPTION_FAILED* = 1021
-    ## Generated based on boringssl/include/openssl/ssl.h:6440:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6318:9
 else:
   let SSL_R_TLSV1_ALERT_DECRYPTION_FAILED* = 1021
-    ## Generated based on boringssl/include/openssl/ssl.h:6440:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6318:9
 when 1022 is static:
   const SSL_R_TLSV1_ALERT_RECORD_OVERFLOW* = 1022
-    ## Generated based on boringssl/include/openssl/ssl.h:6441:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6319:9
 else:
   let SSL_R_TLSV1_ALERT_RECORD_OVERFLOW* = 1022
-    ## Generated based on boringssl/include/openssl/ssl.h:6441:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6319:9
 when 1030 is static:
   const SSL_R_SSLV3_ALERT_DECOMPRESSION_FAILURE* = 1030
-    ## Generated based on boringssl/include/openssl/ssl.h:6442:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6320:9
 else:
   let SSL_R_SSLV3_ALERT_DECOMPRESSION_FAILURE* = 1030
-    ## Generated based on boringssl/include/openssl/ssl.h:6442:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6320:9
 when 1040 is static:
   const SSL_R_SSLV3_ALERT_HANDSHAKE_FAILURE* = 1040
-    ## Generated based on boringssl/include/openssl/ssl.h:6443:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6321:9
 else:
   let SSL_R_SSLV3_ALERT_HANDSHAKE_FAILURE* = 1040
-    ## Generated based on boringssl/include/openssl/ssl.h:6443:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6321:9
 when 1041 is static:
   const SSL_R_SSLV3_ALERT_NO_CERTIFICATE* = 1041
-    ## Generated based on boringssl/include/openssl/ssl.h:6444:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6322:9
 else:
   let SSL_R_SSLV3_ALERT_NO_CERTIFICATE* = 1041
-    ## Generated based on boringssl/include/openssl/ssl.h:6444:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6322:9
 when 1042 is static:
   const SSL_R_SSLV3_ALERT_BAD_CERTIFICATE* = 1042
-    ## Generated based on boringssl/include/openssl/ssl.h:6445:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6323:9
 else:
   let SSL_R_SSLV3_ALERT_BAD_CERTIFICATE* = 1042
-    ## Generated based on boringssl/include/openssl/ssl.h:6445:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6323:9
 when 1043 is static:
   const SSL_R_SSLV3_ALERT_UNSUPPORTED_CERTIFICATE* = 1043
-    ## Generated based on boringssl/include/openssl/ssl.h:6446:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6324:9
 else:
   let SSL_R_SSLV3_ALERT_UNSUPPORTED_CERTIFICATE* = 1043
-    ## Generated based on boringssl/include/openssl/ssl.h:6446:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6324:9
 when 1044 is static:
   const SSL_R_SSLV3_ALERT_CERTIFICATE_REVOKED* = 1044
-    ## Generated based on boringssl/include/openssl/ssl.h:6447:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6325:9
 else:
   let SSL_R_SSLV3_ALERT_CERTIFICATE_REVOKED* = 1044
-    ## Generated based on boringssl/include/openssl/ssl.h:6447:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6325:9
 when 1045 is static:
   const SSL_R_SSLV3_ALERT_CERTIFICATE_EXPIRED* = 1045
-    ## Generated based on boringssl/include/openssl/ssl.h:6448:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6326:9
 else:
   let SSL_R_SSLV3_ALERT_CERTIFICATE_EXPIRED* = 1045
-    ## Generated based on boringssl/include/openssl/ssl.h:6448:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6326:9
 when 1046 is static:
   const SSL_R_SSLV3_ALERT_CERTIFICATE_UNKNOWN* = 1046
-    ## Generated based on boringssl/include/openssl/ssl.h:6449:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6327:9
 else:
   let SSL_R_SSLV3_ALERT_CERTIFICATE_UNKNOWN* = 1046
-    ## Generated based on boringssl/include/openssl/ssl.h:6449:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6327:9
 when 1047 is static:
   const SSL_R_SSLV3_ALERT_ILLEGAL_PARAMETER* = 1047
-    ## Generated based on boringssl/include/openssl/ssl.h:6450:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6328:9
 else:
   let SSL_R_SSLV3_ALERT_ILLEGAL_PARAMETER* = 1047
-    ## Generated based on boringssl/include/openssl/ssl.h:6450:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6328:9
 when 1048 is static:
   const SSL_R_TLSV1_ALERT_UNKNOWN_CA* = 1048
-    ## Generated based on boringssl/include/openssl/ssl.h:6451:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6329:9
 else:
   let SSL_R_TLSV1_ALERT_UNKNOWN_CA* = 1048
-    ## Generated based on boringssl/include/openssl/ssl.h:6451:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6329:9
 when 1049 is static:
   const SSL_R_TLSV1_ALERT_ACCESS_DENIED* = 1049
-    ## Generated based on boringssl/include/openssl/ssl.h:6452:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6330:9
 else:
   let SSL_R_TLSV1_ALERT_ACCESS_DENIED* = 1049
-    ## Generated based on boringssl/include/openssl/ssl.h:6452:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6330:9
 when 1050 is static:
   const SSL_R_TLSV1_ALERT_DECODE_ERROR* = 1050
-    ## Generated based on boringssl/include/openssl/ssl.h:6453:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6331:9
 else:
   let SSL_R_TLSV1_ALERT_DECODE_ERROR* = 1050
-    ## Generated based on boringssl/include/openssl/ssl.h:6453:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6331:9
 when 1051 is static:
   const SSL_R_TLSV1_ALERT_DECRYPT_ERROR* = 1051
-    ## Generated based on boringssl/include/openssl/ssl.h:6454:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6332:9
 else:
   let SSL_R_TLSV1_ALERT_DECRYPT_ERROR* = 1051
-    ## Generated based on boringssl/include/openssl/ssl.h:6454:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6332:9
 when 1060 is static:
   const SSL_R_TLSV1_ALERT_EXPORT_RESTRICTION* = 1060
-    ## Generated based on boringssl/include/openssl/ssl.h:6455:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6333:9
 else:
   let SSL_R_TLSV1_ALERT_EXPORT_RESTRICTION* = 1060
-    ## Generated based on boringssl/include/openssl/ssl.h:6455:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6333:9
 when 1070 is static:
   const SSL_R_TLSV1_ALERT_PROTOCOL_VERSION* = 1070
-    ## Generated based on boringssl/include/openssl/ssl.h:6456:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6334:9
 else:
   let SSL_R_TLSV1_ALERT_PROTOCOL_VERSION* = 1070
-    ## Generated based on boringssl/include/openssl/ssl.h:6456:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6334:9
 when 1071 is static:
   const SSL_R_TLSV1_ALERT_INSUFFICIENT_SECURITY* = 1071
-    ## Generated based on boringssl/include/openssl/ssl.h:6457:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6335:9
 else:
   let SSL_R_TLSV1_ALERT_INSUFFICIENT_SECURITY* = 1071
-    ## Generated based on boringssl/include/openssl/ssl.h:6457:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6335:9
 when 1080 is static:
   const SSL_R_TLSV1_ALERT_INTERNAL_ERROR* = 1080
-    ## Generated based on boringssl/include/openssl/ssl.h:6458:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6336:9
 else:
   let SSL_R_TLSV1_ALERT_INTERNAL_ERROR* = 1080
-    ## Generated based on boringssl/include/openssl/ssl.h:6458:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6336:9
 when 1086 is static:
   const SSL_R_TLSV1_ALERT_INAPPROPRIATE_FALLBACK* = 1086
-    ## Generated based on boringssl/include/openssl/ssl.h:6459:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6337:9
 else:
   let SSL_R_TLSV1_ALERT_INAPPROPRIATE_FALLBACK* = 1086
-    ## Generated based on boringssl/include/openssl/ssl.h:6459:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6337:9
 when 1090 is static:
   const SSL_R_TLSV1_ALERT_USER_CANCELLED* = 1090
-    ## Generated based on boringssl/include/openssl/ssl.h:6460:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6338:9
 else:
   let SSL_R_TLSV1_ALERT_USER_CANCELLED* = 1090
-    ## Generated based on boringssl/include/openssl/ssl.h:6460:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6338:9
 when 1100 is static:
   const SSL_R_TLSV1_ALERT_NO_RENEGOTIATION* = 1100
-    ## Generated based on boringssl/include/openssl/ssl.h:6461:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6339:9
 else:
   let SSL_R_TLSV1_ALERT_NO_RENEGOTIATION* = 1100
-    ## Generated based on boringssl/include/openssl/ssl.h:6461:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6339:9
 when 1110 is static:
   const SSL_R_TLSV1_ALERT_UNSUPPORTED_EXTENSION* = 1110
-    ## Generated based on boringssl/include/openssl/ssl.h:6462:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6340:9
 else:
   let SSL_R_TLSV1_ALERT_UNSUPPORTED_EXTENSION* = 1110
-    ## Generated based on boringssl/include/openssl/ssl.h:6462:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6340:9
 when 1111 is static:
   const SSL_R_TLSV1_ALERT_CERTIFICATE_UNOBTAINABLE* = 1111
-    ## Generated based on boringssl/include/openssl/ssl.h:6463:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6341:9
 else:
   let SSL_R_TLSV1_ALERT_CERTIFICATE_UNOBTAINABLE* = 1111
-    ## Generated based on boringssl/include/openssl/ssl.h:6463:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6341:9
 when 1113 is static:
   const SSL_R_TLSV1_ALERT_BAD_CERTIFICATE_STATUS_RESPONSE* = 1113
-    ## Generated based on boringssl/include/openssl/ssl.h:6465:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6343:9
 else:
   let SSL_R_TLSV1_ALERT_BAD_CERTIFICATE_STATUS_RESPONSE* = 1113
-    ## Generated based on boringssl/include/openssl/ssl.h:6465:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6343:9
 when 1114 is static:
   const SSL_R_TLSV1_ALERT_BAD_CERTIFICATE_HASH_VALUE* = 1114
-    ## Generated based on boringssl/include/openssl/ssl.h:6466:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6344:9
 else:
   let SSL_R_TLSV1_ALERT_BAD_CERTIFICATE_HASH_VALUE* = 1114
-    ## Generated based on boringssl/include/openssl/ssl.h:6466:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6344:9
 when 1115 is static:
   const SSL_R_TLSV1_ALERT_UNKNOWN_PSK_IDENTITY* = 1115
-    ## Generated based on boringssl/include/openssl/ssl.h:6467:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6345:9
 else:
   let SSL_R_TLSV1_ALERT_UNKNOWN_PSK_IDENTITY* = 1115
-    ## Generated based on boringssl/include/openssl/ssl.h:6467:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6345:9
 when 1120 is static:
   const SSL_R_TLSV1_ALERT_NO_APPLICATION_PROTOCOL* = 1120
-    ## Generated based on boringssl/include/openssl/ssl.h:6469:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6347:9
 else:
   let SSL_R_TLSV1_ALERT_NO_APPLICATION_PROTOCOL* = 1120
-    ## Generated based on boringssl/include/openssl/ssl.h:6469:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6347:9
 when 1121 is static:
   const SSL_R_TLSV1_ALERT_ECH_REQUIRED* = 1121
-    ## Generated based on boringssl/include/openssl/ssl.h:6470:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6348:9
 else:
   let SSL_R_TLSV1_ALERT_ECH_REQUIRED* = 1121
-    ## Generated based on boringssl/include/openssl/ssl.h:6470:9
+    ## Generated based on boringssl/include/openssl/ssl.h:6348:9
 proc EVP_aead_aes_128_gcm*(): ptr EVP_AEAD {.cdecl, importc: "EVP_aead_aes_128_gcm".}
 proc EVP_aead_aes_192_gcm*(): ptr EVP_AEAD {.cdecl, importc: "EVP_aead_aes_192_gcm".}
 proc EVP_aead_aes_256_gcm*(): ptr EVP_AEAD {.cdecl, importc: "EVP_aead_aes_256_gcm".}
@@ -28285,7 +28278,9 @@ proc EVP_md5_sha1*(): ptr EVP_MD {.cdecl, importc: "EVP_md5_sha1".}
 proc EVP_sha3_256*(): ptr EVP_MD {.cdecl, importc: "EVP_sha3_256".}
 proc EVP_sha3_384*(): ptr EVP_MD {.cdecl, importc: "EVP_sha3_384".}
 proc EVP_sha3_512*(): ptr EVP_MD {.cdecl, importc: "EVP_sha3_512".}
+proc EVP_turboshake128*(): ptr EVP_MD {.cdecl, importc: "EVP_turboshake128".}
 proc EVP_turboshake256*(): ptr EVP_MD {.cdecl, importc: "EVP_turboshake256".}
+proc EVP_shake128*(): ptr EVP_MD {.cdecl, importc: "EVP_shake128".}
 proc EVP_shake256*(): ptr EVP_MD {.cdecl, importc: "EVP_shake256".}
 proc EVP_get_digestbynid*(
   nid: cint
@@ -34206,10 +34201,6 @@ proc X509_STORE_CTX_get_ex_data*(
   ctx: ptr X509_STORE_CTX, idx: cint
 ): pointer {.cdecl, importc: "X509_STORE_CTX_get_ex_data".}
 
-proc ASN1_digest*(
-  i2d: i2d_of_void, type_arg: ptr EVP_MD, data: cstring, md: ptr uint8, len: ptr cuint
-): cint {.cdecl, importc: "ASN1_digest".}
-
 proc ASN1_item_digest*(
   it: ptr ASN1_ITEM, type_arg: ptr EVP_MD, data: pointer, md: ptr uint8, len: ptr cuint
 ): cint {.cdecl, importc: "ASN1_item_digest".}
@@ -35168,6 +35159,10 @@ proc SSL_CTX_free*(ctx: ptr SSL_CTX): void {.cdecl, importc: "SSL_CTX_free".}
 proc SSL_new*(ctx: ptr SSL_CTX): ptr SSL {.cdecl, importc: "SSL_new".}
 proc SSL_free*(ssl: ptr SSL): void {.cdecl, importc: "SSL_free".}
 proc SSL_get_SSL_CTX*(ssl: ptr SSL): ptr SSL_CTX {.cdecl, importc: "SSL_get_SSL_CTX".}
+proc SSL_get0_session_cache_context*(
+  ssl: ptr SSL
+): ptr SSL_CTX {.cdecl, importc: "SSL_get0_session_cache_context".}
+
 proc SSL_set_connect_state*(
   ssl: ptr SSL
 ): void {.cdecl, importc: "SSL_set_connect_state".}
@@ -36991,22 +36986,6 @@ proc SSL_parse_client_hello*(
   ssl: ptr SSL, out_arg: ptr SSL_CLIENT_HELLO, in_arg: ptr uint8, len: csize_t
 ): cint {.cdecl, importc: "SSL_parse_client_hello".}
 
-proc SSL_CTX_set_compliance_policy*(
-  ctx: ptr SSL_CTX, policy: enum_ssl_compliance_policy_t
-): cint {.cdecl, importc: "SSL_CTX_set_compliance_policy".}
-
-proc SSL_CTX_get_compliance_policy*(
-  ctx: ptr SSL_CTX
-): enum_ssl_compliance_policy_t {.cdecl, importc: "SSL_CTX_get_compliance_policy".}
-
-proc SSL_set_compliance_policy*(
-  ssl: ptr SSL, policy: enum_ssl_compliance_policy_t
-): cint {.cdecl, importc: "SSL_set_compliance_policy".}
-
-proc SSL_get_compliance_policy*(
-  ssl: ptr SSL
-): enum_ssl_compliance_policy_t {.cdecl, importc: "SSL_get_compliance_policy".}
-
 proc SSL_set_server_padding_request*(
   ssl: ptr SSL, num_bytes: uint16
 ): void {.cdecl, importc: "SSL_set_server_padding_request".}
@@ -37357,6 +37336,22 @@ proc SSL_CTX_get_security_level*(
 proc SSL_CTX_set0_buffer_pool*(
   ctx: ptr SSL_CTX, pool: ptr CRYPTO_BUFFER_POOL
 ): void {.cdecl, importc: "SSL_CTX_set0_buffer_pool".}
+
+proc SSL_CTX_set_compliance_policy*(
+  ctx: ptr SSL_CTX, policy: enum_ssl_compliance_policy_t
+): cint {.cdecl, importc: "SSL_CTX_set_compliance_policy".}
+
+proc SSL_CTX_get_compliance_policy*(
+  ctx: ptr SSL_CTX
+): enum_ssl_compliance_policy_t {.cdecl, importc: "SSL_CTX_get_compliance_policy".}
+
+proc SSL_set_compliance_policy*(
+  ssl: ptr SSL, policy: enum_ssl_compliance_policy_t
+): cint {.cdecl, importc: "SSL_set_compliance_policy".}
+
+proc SSL_get_compliance_policy*(
+  ssl: ptr SSL
+): enum_ssl_compliance_policy_t {.cdecl, importc: "SSL_get_compliance_policy".}
 
 proc RAND_bytes*(buf: ptr uint8, len: csize_t): cint {.cdecl, importc: "RAND_bytes".}
 proc RAND_enable_fork_unsafe_buffering*(
