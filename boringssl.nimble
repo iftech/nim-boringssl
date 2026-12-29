@@ -3,7 +3,7 @@ version = "0.0.18"
 author = "Status Research & Development GmbH"
 description = "Nim ffi bindings for boringssl"
 license = "MIT"
-installDirs = @["boringssl", "boringssl_certs", "boringssl_units"]
+installDirs = @["boringssl", "boringssl_units"]
 installFiles = @["boringssl.nim", "boringssl_types.nim"]
 
 requires "nim >= 2.0.0"
