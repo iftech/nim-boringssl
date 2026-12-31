@@ -20,7 +20,7 @@ const
   # use rsplit as a workaround for cross compilation path separator issue
   srcPath = currentSourcePath.rsplit({DirSep, AltSep}, 1)[0]
 
-{.passc: "-I" & srcPath & "/boringssl/include".}
+{.passc: "-I\"" & srcPath & "/boringssl/include\"".}
 
 {.localPassC: "-DNDEBUG".}
 
@@ -37,8 +37,10 @@ when defined(i386):
 
 when defined(windows):
   {.passl: "-lws2_32".}
-  when defined(clang):
-    {.passl: "-lpthread".}
+  # Link the compiler's runtime statically, so that a program does not need the
+  # DLLs of the compiler to start.
+  when defined(gcc) or defined(clang):
+    {.passl: "-static-libgcc -static-libstdc++ -l:libpthread.a".}
 
 # {.localPassC.} above only applies to the C file generated from this Nim
 # module; it does NOT reach the files added with {.compile.} below. Pass the
@@ -49,9 +51,16 @@ when defined(windows):
 # (see logos-messaging/logos-delivery#4085).
 const boringsslPerFileFlags = when defined(windows): "" else: "-fvisibility=hidden"
 
-const BORINGSSL_USE_ASM {.booldefine.}: bool = true
+const BORINGSSL_USE_ASM {.booldefine.}: bool =
+  when defined(windows):
+    # The assembly files for Windows are x86_64 only and need NASM.
+    defined(amd64) and gorgeEx("nasm -v").exitCode == 0
+  else:
+    true
 when not BORINGSSL_USE_ASM:
   {.passc: "-DOPENSSL_NO_ASM".}
+  when defined(windows) and defined(amd64) and not defined(BORINGSSL_USE_ASM):
+    {.hint: "NASM is not on PATH: building BoringSSL without assembly (slower)".}
 
 # Zero TLS record buffers before they are freed (the fork's
 # BORINGSSL_ZERO_RECORD_BUFFERS, ssl/ssl_buffer.cc). Off by default: without it

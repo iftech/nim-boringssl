@@ -46,7 +46,7 @@ BoringSSL is a C++ library, so [`config.nims`](config.nims) overrides the linker
 
 | Define | Default | Effect |
 |--------|---------|--------|
-| `-d:BORINGSSL_USE_ASM=false` | `true` | Disable optimised assembly sources (portable C only) |
+| `-d:BORINGSSL_USE_ASM=false` | `true` (see [Windows](#platform-notes)) | Disable optimised assembly sources (portable C only) |
 | `-d:BORINGSSL_ZERO_RECORD_BUFFERS=true` | `false` | Zero TLS record buffers before they are freed (see below) |
 | `-d:fast` | off | Used by the test task; enables faster builds |
 
@@ -62,7 +62,7 @@ With `-d:BORINGSSL_ZERO_RECORD_BUFFERS=true` the fork allocates the record buffe
 
 ### Platform notes
 
-- **Windows**: builds with `clang` (llvm-mingw) and assembles `.asm` files with [NASM](https://www.nasm.us/). NASM must be on `PATH`.
+- **Windows**: builds with GCC (MinGW-w64) and `clang` (llvm-mingw). The assembly is x86_64 only and needs [NASM](https://www.nasm.us/) on `PATH`; without it, and on other CPUs, the portable C is built, which is slower.
 - **Threads**: bindings are built with `--threads:on` for testing; downstream consumers may build either way.
 
 ## Regenerating bindings
