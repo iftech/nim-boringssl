@@ -37,10 +37,8 @@ when defined(i386):
 
 when defined(windows):
   {.passl: "-lws2_32".}
-  # Link the compiler's runtime statically, so that a program does not need the
-  # DLLs of the compiler to start.
-  when defined(gcc) or defined(clang):
-    {.passl: "-static-libgcc -static-libstdc++ -l:libpthread.a".}
+  when defined(clang):
+    {.passl: "-lpthread".}
 
 # {.localPassC.} above only applies to the C file generated from this Nim
 # module; it does NOT reach the files added with {.compile.} below. Pass the
