@@ -20,7 +20,7 @@ const
   # use rsplit as a workaround for cross compilation path separator issue
   srcPath = currentSourcePath.rsplit({DirSep, AltSep}, 1)[0]
 
-{.passc: "-I" & srcPath & "/boringssl/include".}
+{.passc: "-I\"" & srcPath & "/boringssl/include\"".}
 
 {.localPassC: "-DNDEBUG".}
 
@@ -49,9 +49,16 @@ when defined(windows):
 # (see logos-messaging/logos-delivery#4085).
 const boringsslPerFileFlags = when defined(windows): "" else: "-fvisibility=hidden"
 
-const BORINGSSL_USE_ASM {.booldefine.}: bool = true
+const BORINGSSL_USE_ASM {.booldefine.}: bool =
+  when defined(windows):
+    # The assembly files for Windows are x86_64 only and need NASM.
+    defined(amd64) and gorgeEx("nasm -v").exitCode == 0
+  else:
+    true
 when not BORINGSSL_USE_ASM:
   {.passc: "-DOPENSSL_NO_ASM".}
+  when defined(windows) and defined(amd64) and not defined(BORINGSSL_USE_ASM):
+    {.hint: "NASM is not on PATH: building BoringSSL without assembly (slower)".}
 
 # Zero TLS record buffers before they are freed (the fork's
 # BORINGSSL_ZERO_RECORD_BUFFERS, ssl/ssl_buffer.cc). Off by default: without it
@@ -273,7 +280,20 @@ when BORINGSSL_USE_ASM:
   when defined(windows):
     import std/[compilesettings, macros, md5, pathnorm]
     const baseDir = srcPath
-    const outDir = querySetting(nimcacheDir) & "/nim_boringssl_asm"
+    const outDir = block:
+      var dir = querySetting(nimcacheDir) & "/nim_boringssl_asm"
+      if not dir.isAbsolute: # e.g. `--nimcache:build/nimcache/$projectName`
+        # https://github.com/nim-lang/Nim/issues/26296
+        # NASM does not run in the directory the compiler was started in, so it
+        # needs the absolute path.
+        let probe = dir & "/probe"
+        createDir(dir)
+        writeFile(probe, "")
+        if fileExists(probe): # `nim check` and nimsuggest do not write files
+          let n = newEmptyNode()
+          n.setLineInfo(probe, 1, 1) # Resolved by the compiler to an absolute path
+          dir = n.lineInfoObj.filename.parentDir
+      dir
     const asmFiles = [
       "./boringssl/gen/bcm/aes-gcm-avx2-x86_64-win.asm",
       "./boringssl/gen/bcm/aes-gcm-avx512-x86_64-win.asm",
